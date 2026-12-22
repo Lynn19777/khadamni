@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}{{ handyman.full_name }}{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <div class="profile-head">
+    {% avatar handyman 92 %}
+    <div>
+      <div class="kicker">Handyman · {{ handyman.city }}, {{ handyman.governorate }}</div>
+      <h1 style="margin-bottom:6px">{{ handyman.full_name }}</h1>
+      {% stars profile.average_rating profile.review_count %}
+      <span class="small muted"> · on Khadamni since {{ handyman.created_at|date:"F Y" }}</span>
+    </div>
+    <div class="right">
+      {% if user.is_authenticated and user.pk != handyman.pk %}<a class="small report-link" href="{% url 'moderation:report' 'user' handyman.pk %}?next={{ request.path }}">Report this profile</a>{% endif %}
+    </div>
+  </div>
+  <div class="detail-layout" style="grid-template-columns:1fr 330px">
+    <div>
+      {% if profile.bio %}<h2>About</h2><p class="prose">{{ profile.bio }}</p>{% endif %}
+      <h2 style="margin-top:26px">Listings</h2>
+      {% if listings %}<div class="cards">{% for l in listings %}{% include "listings/_card.html" %}{% endfor %}</div>
+      {% else %}<p class="muted">No listing online at the moment.</p>{% endif %}
+      <h2 style="margin-top:30px">Reviews <span class="muted small">({{ profile.review_count }})</span></h2>
+      <div class="sheet flat" style="padding-top:6px;padding-bottom:6px">
+        {% for r in reviews %}{% include "reviews/_review.html" %}{% empty %}<p class="muted" style="margin:14px 0">No review yet.</p>{% endfor %}
+      </div>
+    </div>
+    <aside class="side">
+      <div class="sheet">
+        <h3>Trades</h3>
+        {% for q in qualifications %}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--rule)">
+          <span style="display:flex;gap:9px;align-items:center">{% trade_icon q.trade 26 %}<span><b>{{ q.trade.name }}</b><br><span class="small muted">{{ q.years_of_experience }} year{{ q.years_of_experience|pluralize }} of experience</span></span></span>
+          {% if q.is_verified %}<span class="stamp verified">✓ Verified</span>{% else %}<span class="stamp unverified">Unverified</span>{% endif %}
+        </div>
+        {% endfor %}
+        <p class="small muted" style="margin:12px 0 0">“Verified” means an administrator checked a diploma, a professional licence or a portfolio for that trade.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

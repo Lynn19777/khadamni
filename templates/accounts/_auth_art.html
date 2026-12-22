@@ -1,0 +1,9 @@
+{% load static %}
+<aside class="auth-art">
+  <div>
+    <div class="kicker" style="color:#d58a6f">— khadamni</div>
+    <h2>{{ art_title|default:"Good work starts with the right hands." }}</h2>
+    <p>{{ art_text|default:"Clients find verified handymen near them. Handymen fill their calendar with jobs they can actually do." }}</p>
+  </div>
+  <img class="door" src="{% static 'img/door-dark.svg' %}" alt="">
+</aside>

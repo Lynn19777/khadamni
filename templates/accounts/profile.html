@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}My profile{% endblock %}
+{% block content %}
+<div class="wrap page">
+  {% if user.is_handyman %}{% include "partials/space_nav.html" %}{% endif %}
+  <div class="page-head">
+    <div style="display:flex;gap:16px;align-items:center">{% avatar user 64 %}<div><h1>{{ user.full_name }}</h1><p>{{ user.get_role_display }} since {{ user.created_at|date:"F Y" }} · {{ user.email }}</p></div></div>
+    {% if user.is_handyman %}<a class="btn ghost" href="{% url 'accounts:handyman_profile' user.pk %}">See my public profile</a>{% endif %}
+  </div>
+  <div class="grid2" style="grid-template-columns:1.3fr .7fr;align-items:start">
+    <div class="sheet">
+      <h2>Edit profile</h2>
+      <form method="post" novalidate>{% csrf_token %}
+        {% include "partials/errors.html" %}
+        <div class="row">{% include "partials/field.html" with f=form.first_name %}{% include "partials/field.html" with f=form.last_name %}</div>
+        {% include "partials/field.html" with f=form.phone %}
+        <div class="row">{% include "partials/field.html" with f=form.governorate %}{% include "partials/field.html" with f=form.city %}</div>
+        {% include "partials/cities.html" with cities=form.cities %}
+        {% if form.bio %}{% include "partials/field.html" with f=form.bio %}{% endif %}
+        <button class="btn">Save changes</button>
+      </form>
+    </div>
+    <div>
+      <div class="sheet flat">
+        <h3>Security</h3>
+        <p class="small muted">Your e-mail address is your sign-in name: <b>{{ user.email }}</b></p>
+        <a class="btn ghost small" href="{% url 'accounts:change_password' %}">Change my password</a>
+      </div>
+      <div class="sheet flat">
+        <h3>Shortcuts</h3>
+        <p><a href="{% url 'bookings:list' %}">My bookings</a><br><a href="{% url 'messaging:inbox' %}">My messages</a><br><a href="{% url 'notifications:list' %}">My notifications</a></p>
+      </div>
+      <div class="sheet flat" style="border-color:#e2bcae">
+        <h3 style="color:var(--danger)">Delete my account</h3>
+        <p class="small muted">Your active bookings are cancelled and your listings removed. Past bookings stay anonymous for the other party.</p>
+        <a class="btn danger small" href="{% url 'accounts:delete' %}">Delete my account…</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

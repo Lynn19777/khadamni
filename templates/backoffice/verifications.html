@@ -1,0 +1,17 @@
+{% extends "backoffice/base.html" %}{% load kh %}
+{% block title %}Verification requests{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Verification requests</h1><p>Check each proof, then approve the trade or reject it with a reason.</p></div></div>
+<div class="subtabs">
+  <a class="{% if status == 'pending' %}on{% endif %}" href="?status=pending">Waiting</a><a class="{% if status == 'approved' %}on{% endif %}" href="?status=approved">Approved</a><a class="{% if status == 'rejected' %}on{% endif %}" href="?status=rejected">Rejected</a><a class="{% if status == 'all' %}on{% endif %}" href="?status=all">All</a></div>
+<table class="ledger">
+  <thead><tr><th>#</th><th>Handyman</th><th>Trade</th><th>Experience</th><th>Proofs</th><th>Sent</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr><td class="mono">{{ r.pk }}</td><td><div class="t">{% avatar r.qualification.handyman 28 %}{{ r.qualification.handyman.full_name }}</div></td>
+  <td>{% trade_icon r.qualification.trade 20 %} {{ r.qualification.trade.name }}</td><td>{{ r.qualification.years_of_experience }} yrs</td><td class="mono">{{ r.docs }}</td>
+  <td class="small">{{ r.submitted_at|date:"j M Y" }}</td><td>{{ r|status_tag }}</td><td class="right"><a class="btn small {% if r.status == 'pending' %}{% else %}ghost{% endif %}" href="{% url 'backoffice:verification_detail' r.pk %}">{% if r.status == 'pending' %}Review{% else %}Open{% endif %}</a></td></tr>
+  {% empty %}<tr><td colspan="8" class="muted center" style="padding:30px">Nothing to process.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

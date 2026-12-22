@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}Book {{ listing.title }}{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <p class="small"><a href="{% url 'listings:detail' listing.pk %}">← {{ listing.title }}</a></p>
+  <div class="page-head"><div><h1>Book a slot</h1><p>{{ listing.handyman.full_name }} · {{ listing.trade.name }} · <span class="mono">{{ listing.price_label }}</span></p></div></div>
+  <form method="post" enctype="multipart/form-data" novalidate class="grid2" style="grid-template-columns:1.2fr .8fr;align-items:start">{% csrf_token %}
+    <div class="sheet">
+      <h2><span class="mono" style="color:var(--brick)">1.</span> Choose a free slot</h2>
+      {% for e in form.slot.errors %}<div class="err" style="margin-bottom:10px">{{ e }}</div>{% endfor %}
+      {% if form.free_slots %}
+      <div class="slot-days">
+        {% for day, slots in form.slots_by_day %}
+        <div class="slot-day"><h4>{{ day|date:"D j M" }}</h4><ul>
+          {% for s in slots %}<li><label><input type="radio" name="slot" value="{{ s.pk }}" {% if form.slot.value|stringformat:'s' == s.pk|stringformat:'s' %}checked{% endif %}> {{ s.start_time|time:"H:i" }}–{{ s.end_time|time:"H:i" }}</label></li>{% endfor %}
+        </ul></div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty"><h3>No free slot in the next three weeks</h3><p>Send {{ listing.handyman.first_name }} a message to find a date together.</p><a class="btn ghost" href="{% url 'messaging:start' listing.pk %}">Send a message</a></div>
+      {% endif %}
+    </div>
+    <div>
+      <div class="sheet">
+        <h2><span class="mono" style="color:var(--brick)">2.</span> The job</h2>
+        {% include "partials/field.html" with f=form.address %}
+        {% include "partials/field.html" with f=form.problem %}
+        <div class="field"><label>Photos <span class="faint small" style="font-weight:400">(optional, up to 5)</span></label>{{ form.photos }}<div class="photo-grid" data-preview style="margin-top:10px"></div>{% for e in form.photos.errors %}<div class="err">{{ e }}</div>{% endfor %}</div>
+      </div>
+      <div class="sheet flat">
+        <p class="small" style="margin-top:0">The request stays <b>pending</b> and the slot is held for you while {{ listing.handyman.first_name }} answers — within 48 hours. Payment is made directly to the handyman after the job.</p>
+        <button class="btn brick block" {% if not form.free_slots %}disabled{% endif %}>Send my booking request</button>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "backoffice/base.html" %}{% load kh %}
+{% block title %}{{ u.full_name }}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'backoffice:users' %}">← Accounts</a></p>
+<div class="page-head"><div style="display:flex;gap:14px;align-items:center">{% avatar u 56 %}<div><h1>{{ u.full_name }}</h1><p>{{ u.get_role_display }} · joined {{ u.created_at|date:"j F Y" }}</p></div></div>{{ u|status_tag }}</div>
+<div class="grid2" style="grid-template-columns:1.3fr .7fr;align-items:start">
+  <div>
+    <div class="sheet"><dl class="kv"><dt>E-mail</dt><dd>{{ u.email }}</dd><dt>Phone</dt><dd class="mono">{{ u.phone }}</dd><dt>Area</dt><dd>{{ u.area }}</dd>
+    {% if u.is_handyman %}<dt>Rating</dt><dd>{% stars u.handyman_profile.average_rating u.handyman_profile.review_count %}</dd>{% endif %}</dl></div>
+    {% if quals %}<div class="sheet"><h3>Trades</h3>{% for q in quals %}<p style="margin:0 0 8px">{% trade_icon q.trade 20 %} {{ q.trade.name }} · {{ q.years_of_experience }} yrs <span class="stamp st-{{ q.verification_status }}">{{ q.get_verification_status_display }}</span></p>{% endfor %}</div>{% endif %}
+    {% if listings %}<div class="sheet"><h3>Listings</h3>{% for l in listings %}<p style="margin:0 0 8px"><a href="{% url 'listings:detail' l.pk %}" target="_blank">{{ l.title }}</a> {{ l|status_tag }}</p>{% endfor %}</div>{% endif %}
+    <div class="sheet"><h3>Latest bookings</h3>
+      {% for b in bookings %}<p class="small" style="margin:0 0 8px"><span class="mono">{{ b.reference }}</span> · {{ b.time_slot.date|date:"j M Y" }} · {{ b.listing.title|truncatechars:40 }} {{ b|status_tag }}</p>{% empty %}<p class="muted small">None.</p>{% endfor %}</div>
+  </div>
+  <div>
+    <div class="sheet">
+      <h3>Account status</h3>
+      <form method="post">{% csrf_token %}
+        <label for="reason">Reason (sent to the user)</label>
+        <textarea id="reason" name="reason" rows="3" placeholder="e.g. Repeated reports for insulting messages."></textarea>
+        <div class="actions" style="margin-top:10px">
+          {% if u.status != 'active' %}<button class="btn olive" name="action" value="reactivate">Reactivate</button>{% endif %}
+          {% if u.status != 'suspended' %}<button class="btn ghost" name="action" value="suspend">Suspend</button>{% endif %}
+          {% if u.status != 'banned' %}<button class="btn danger" name="action" value="ban">Ban</button>{% endif %}
+        </div>
+      </form>
+      <p class="tiny muted" style="margin:10px 0 0">Suspending or banning signs the user out, hides his listings and cancels his active bookings.</p>
+    </div>
+    {% if reports_about %}<div class="sheet flat"><h3>Reports about this user</h3>{% for r in reports_about %}<p class="small" style="margin:0 0 6px"><a href="{% url 'backoffice:report_detail' r.pk %}">#{{ r.pk }}</a> {{ r.reason|truncatechars:60 }} {{ r|status_tag }}</p>{% endfor %}</div>{% endif %}
+  </div>
+</div>
+{% endblock %}

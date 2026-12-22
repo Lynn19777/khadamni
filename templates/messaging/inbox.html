@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}Messages{% endblock %}
+{% block content %}
+<div class="wrap-narrow page">
+  <div class="page-head"><div><h1>Messages</h1><p>Conversations with {% if user.is_handyman %}your clients and the handymen you contacted{% else %}handymen{% endif %}.</p></div></div>
+  <div class="sheet flat" style="padding:0">
+    {% for r in rows %}
+    <a class="conv{% if r.unread %} unread{% endif %}" href="{% url 'messaging:conversation' r.c.pk %}">
+      {% avatar r.other 44 %}
+      <div class="txt">
+        <div style="display:flex;justify-content:space-between;gap:8px"><b>{{ r.other.full_name }}</b><span class="tiny mono faint">{% if r.last %}{{ r.last.sent_at|date:"j M H:i" }}{% endif %}</span></div>
+        <span class="tiny muted">{% if r.c.listing %}About “{{ r.c.listing.title }}”{% endif %}</span>
+        <p>{% if r.last %}{% if r.last.sender_id == user.pk %}You: {% endif %}{% if r.last.is_removed %}[message removed]{% else %}{{ r.last.content|default:"📷 picture" }}{% endif %}{% else %}No message yet{% endif %}</p>
+      </div>
+      {% if r.unread %}<span class="count">{{ r.unread }}</span>{% endif %}
+    </a>
+    {% empty %}
+    <div class="empty" style="border:0"><h3>No conversation yet</h3><p>Open a listing and press “Message” to ask the handyman a question.</p></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

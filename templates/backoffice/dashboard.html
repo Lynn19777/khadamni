@@ -1,0 +1,42 @@
+{% extends "backoffice/base.html" %}{% load kh %}
+{% block title %}Statistics{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Platform activity</h1><p>{% now "l j F Y" %}</p></div></div>
+<div class="kpis">
+  <div class="kpi"><div class="k">Clients</div><div class="v">{{ clients }}</div><div class="s">+{{ new_users }} accounts in 30 days</div></div>
+  <div class="kpi"><div class="k">Handymen</div><div class="v">{{ handymen }}</div><div class="s">{{ verified_share }}% of declared trades verified</div></div>
+  <div class="kpi"><div class="k">Published listings</div><div class="v">{{ published }}</div><div class="s">{{ suspended }} suspended or banned account{{ suspended|pluralize }}</div></div>
+  <div class="kpi"><div class="k">Bookings</div><div class="v">{{ bookings }}</div><div class="s">{{ completed }} completed · {{ volume|money }}</div></div>
+</div>
+<div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+  <a class="kpi{% if pending_verifications %} alert{% endif %}" style="text-decoration:none;color:var(--ink)" href="{% url 'backoffice:verifications' %}"><div class="k">Verification requests waiting</div><div class="v">{{ pending_verifications }}</div><div class="s">Process them →</div></a>
+  <a class="kpi{% if open_reports %} alert{% endif %}" style="text-decoration:none;color:var(--ink)" href="{% url 'backoffice:reports' %}"><div class="k">Open reports</div><div class="v">{{ open_reports }}</div><div class="s">Moderate →</div></a>
+  <div class="kpi"><div class="k">Average rating</div><div class="v">{{ avg_rating|floatformat:2 }} <span style="font-size:1rem">/ 5</span></div><div class="s">{% stars avg_rating %}</div></div>
+</div>
+<div class="grid2">
+  <div class="sheet">
+    <h3>Bookings by status</h3>
+    <div class="bars">
+      {% for label, n, key in statuses %}
+      <div class="b"><span>{{ label }}</span><div class="track2"><div class="fill {% if key == 'completed' %}olive{% elif key == 'accepted' or key == 'in_progress' %}slate{% elif key == 'pending' or key == 'awaiting_confirmation' %}ochre{% elif key == 'expired' %}faint{% endif %}" style="width:{% widthratio n max_status 100 %}%"></div></div><span class="mono right">{{ n }}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="sheet">
+    <h3>New bookings, last 14 days</h3>
+    <div class="cols">{% for d, n in series %}<div class="c"><span>{% if n %}{{ n }}{% endif %}</span><i style="height:{% widthratio n max_day 100 %}%"></i></div>{% endfor %}</div>
+    <div class="cols-x">{% for d, n in series %}<span>{{ d|date:"j" }}</span>{% endfor %}</div>
+  </div>
+  <div class="sheet">
+    <h3>Most booked trades</h3>
+    <table class="ledger" style="border:0"><thead><tr><th>Trade</th><th class="right">Listings</th><th class="right">Bookings</th></tr></thead><tbody>
+    {% for t in trades %}<tr><td>{% trade_icon t 20 %} {{ t.name }}</td><td class="right mono">{{ t.n }}</td><td class="right mono">{{ t.b }}</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+  <div class="sheet">
+    <h3>Latest administrator actions</h3>
+    {% for a in recent_actions %}<p class="small" style="margin:0 0 9px"><span class="mono faint">{{ a.performed_at|date:"j M H:i" }}</span> · <b>{{ a.action_type }}</b> — {{ a.details|truncatechars:70 }}</p>{% empty %}<p class="muted small">No action yet.</p>{% endfor %}
+    <a class="small" href="{% url 'backoffice:log' %}">Full log →</a>
+  </div>
+</div>
+{% endblock %}

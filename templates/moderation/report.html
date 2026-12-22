@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Report{% endblock %}
+{% block content %}
+<div class="wrap-narrow page" style="max-width:600px">
+  <div class="sheet">
+    <div class="kicker">Report a {{ target_type }}</div>
+    <h1>What's the problem?</h1>
+    <div class="note slate" style="margin-bottom:18px"><p>
+      {% if target_type == 'listing' %}Listing “{{ target.title }}” by {{ target.handyman.full_name }}
+      {% elif target_type == 'user' %}User {{ target.full_name }}
+      {% elif target_type == 'message' %}Message from {{ target.sender.full_name }}: “{{ target.content|truncatechars:120 }}”
+      {% else %}Review by {{ target.author.short_name }}: “{{ target.comment|truncatechars:120 }}”{% endif %}
+    </p></div>
+    <form method="post" novalidate>{% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% include "partials/field.html" with f=form.kind %}
+      {% include "partials/field.html" with f=form.details %}
+      <div class="actions"><button class="btn brick">Send the report</button><a href="{{ next|default:'/' }}">Cancel</a></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

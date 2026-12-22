@@ -1,0 +1,7 @@
+{% load kh %}
+<div class="review">
+  <div class="head">{% avatar r.booking.client 30 %}<b>{{ r.booking.client.short_name }}</b>{% stars r.rating %}<span class="small muted">· {{ r.created_at|date:"j M Y" }} · {{ r.booking.listing.trade.name|default:r.booking.listing.title }}</span>
+  {% if user.is_authenticated and user.pk != r.booking.client_id %}<a class="report-link" style="margin-left:auto" href="{% url 'moderation:report' 'review' r.pk %}?next={{ request.path }}">Report</a>{% endif %}</div>
+  <p style="margin:0">{{ r.comment }}</p>
+  {% if r.reply %}<div class="reply"><b class="small">Reply from {{ r.booking.listing.handyman.first_name }}</b><br>{{ r.reply }}</div>{% endif %}
+</div>

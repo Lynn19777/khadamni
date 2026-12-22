@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}Create an account{% endblock %}
+{% block content %}
+<div class="auth">
+  {% include "accounts/_auth_art.html" with art_title="One account to book, chat and review." art_text="Handymen use the same account to publish listings, run their calendar and get each trade verified." %}
+  <div class="auth-form"><div class="inner" style="width:min(560px,100%)">
+    <h1>Create an account</h1>
+    <form method="post" novalidate id="signup">{% csrf_token %}
+      {% include "partials/errors.html" %}
+      {% include "partials/field.html" with f=form.role %}
+      <div class="row">{% include "partials/field.html" with f=form.first_name %}{% include "partials/field.html" with f=form.last_name %}</div>
+      <div class="row">{% include "partials/field.html" with f=form.email %}{% include "partials/field.html" with f=form.phone %}</div>
+      <div class="row">{% include "partials/field.html" with f=form.governorate %}{% include "partials/field.html" with f=form.city %}</div>
+      {% include "partials/cities.html" with cities=form.cities %}
+      <div class="row">{% include "partials/field.html" with f=form.password1 %}{% include "partials/field.html" with f=form.password2 %}</div>
+
+      <fieldset id="handyman-part" style="border:1.5px dashed var(--rule);border-radius:3px;padding:14px 16px 4px;margin:4px 0 18px">
+        <legend class="kicker" style="padding:0 6px;margin:0">Your trades</legend>
+        <p class="small muted" style="margin-top:0">Tick each trade you practise and give your years of experience. You will be able to get each one verified later.</p>
+        <div class="trade-pick">
+          {% for r in form.trade_rows %}
+          <div class="tp">
+            <label><input type="checkbox" name="trade_{{ r.trade.pk }}" {% if r.checked %}checked{% endif %}> {% trade_icon r.trade 20 %} {{ r.trade.name }}</label>
+            <input type="number" name="years_{{ r.trade.pk }}" value="{{ r.years }}" min="0" max="60" placeholder="years" aria-label="Years of experience in {{ r.trade.name }}">
+          </div>
+          {% endfor %}
+        </div>
+        <div style="margin-top:14px">{% include "partials/field.html" with f=form.bio %}</div>
+      </fieldset>
+
+      {% include "partials/field.html" with f=form.activation_channel %}
+      <button class="btn brick block">Create my account</button>
+      <p class="small muted" style="margin-top:12px">Your exact address and phone number are never shown on a listing.</p>
+    </form>
+    <p class="small">Already registered? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+  </div></div>
+</div>
+{% endblock %}

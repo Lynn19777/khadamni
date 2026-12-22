@@ -1,0 +1,32 @@
+# Render Blueprint: one web service + one PostgreSQL database.
+# Render dashboard → New → Blueprint → pick this repository.
+databases:
+  - name: khadamni-db
+    plan: free
+    databaseName: khadamni
+    user: khadamni
+
+services:
+  - type: web
+    name: khadamni
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: ./build.sh
+    startCommand: gunicorn khadamni.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: khadamni-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: KHADAMNI_DEBUG
+        value: "0"
+      - key: KHADAMNI_DEMO_MODE
+        value: "1"
+      - key: KHADAMNI_RESEED
+        value: "0"
+      - key: WEB_CONCURRENCY
+        value: "2"

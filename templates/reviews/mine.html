@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}My reviews{% endblock %}
+{% block content %}
+<div class="wrap page">
+  {% include "partials/space_nav.html" %}
+  <div class="page-head"><div><h1>Reviews about my work</h1><p>{% stars profile.average_rating profile.review_count %} — you can reply once to each review.</p></div></div>
+  <div class="sheet" style="padding-top:4px">
+  {% for r in reviews %}
+    <div class="review">
+      <div class="head">{% avatar r.booking.client 30 %}<b>{{ r.booking.client.short_name }}</b>{% stars r.rating %}<span class="small muted">· {{ r.created_at|date:"j M Y" }} · <a href="{% url 'bookings:detail' r.booking_id %}">{{ r.booking.reference }}</a></span></div>
+      <p style="margin:0">{{ r.comment }}</p>
+      {% if r.reply %}<div class="reply"><b class="small">Your reply</b><br>{{ r.reply }}</div>
+      {% else %}
+      <details class="inline" style="margin-top:8px"><summary class="btn ghost small">Reply</summary>
+        <form class="panel" method="post" action="{% url 'reviews:reply' r.pk %}">{% csrf_token %}{{ form.reply }}<button class="btn small" style="margin-top:8px">Publish my reply</button></form>
+      </details>{% endif %}
+    </div>
+  {% empty %}<p class="muted" style="margin:16px 0">No review yet. Reviews arrive after completed jobs.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

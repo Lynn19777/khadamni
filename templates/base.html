@@ -1,0 +1,65 @@
+{% load static kh %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Khadamni{% endblock %} · Khadamni</title>
+  <link rel="icon" href="{% static 'img/logo.svg' %}">
+  <link rel="stylesheet" href="{% static 'css/khadamni.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="{% url 'core:home' %}"><img src="{% static 'img/logo.svg' %}" alt=""><span><b>khadamni</b><small>HANDYMEN · TUNISIA</small></span></a>
+    {% with p=request.path %}
+    <nav class="nav" aria-label="Main">
+      <a href="{% url 'listings:search' %}" class="{% if p == '/listings/' %}on{% endif %}">Find a handyman</a>
+      {% if user.is_authenticated %}
+        {% if user.is_admin %}
+          <a href="{% url 'backoffice:dashboard' %}">Back-office</a>
+        {% else %}
+          {% if user.is_handyman %}<a href="{% url 'listings:my_listings' %}" class="{% if '/mine/' in p or '/availability/' in p or '/reviews/mine' in p %}on{% endif %}">My workshop</a>{% endif %}
+          <a href="{% url 'bookings:list' %}" class="{% if p == '/bookings/' %}on{% endif %}">Bookings{% if pending_requests %}<span class="count">{{ pending_requests }}</span>{% endif %}</a>
+          <a href="{% url 'messaging:inbox' %}" class="{% if p|slice:':10' == '/messages/' %}on{% endif %}">Messages{% if unread_messages %}<span class="count">{{ unread_messages }}</span>{% endif %}</a>
+          <a href="{% url 'notifications:list' %}" class="{% if p == '/notifications/' %}on{% endif %}" title="Notifications">Alerts{% if unread_notifications %}<span class="count">{{ unread_notifications }}</span>{% endif %}</a>
+        {% endif %}
+        <span class="who">
+          <a href="{% url 'accounts:profile' %}" style="display:flex;gap:8px;align-items:center;padding:4px">{% avatar user 30 %}<span>{{ user.first_name }}</span></a>
+          <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="linkbtn" title="Sign out">Sign out</button></form>
+        </span>
+      {% else %}
+        <a href="{% url 'accounts:sign_up' %}?as=handyman">Offer your services</a>
+        <a href="{% url 'accounts:login' %}">Sign in</a>
+        <a class="btn small" style="margin-left:6px;color:var(--sheet)" href="{% url 'accounts:sign_up' %}">Create an account</a>
+      {% endif %}
+    </nav>
+    {% endwith %}
+  </div>
+</header>
+
+{% if messages %}
+<ul class="flash wrap">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>
+{% endif %}
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span><b style="font-family:var(--serif);color:var(--ink)">khadamni</b> — book a qualified handyman near you. Payment is made directly with the handyman.</span>
+    <span class="mono">Prototype · conception de systèmes informatiques · 2026</span>
+  </div>
+</footer>
+
+{% with p=request.path %}
+<nav class="tabbar" aria-label="App">
+  <a href="{% url 'core:home' %}" class="{% if p == '/' %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5a2 2 0 0 1 4 0v5"/></svg>Home</a>
+  <a href="{% url 'listings:search' %}" class="{% if p == '/listings/' %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg>Search</a>
+  <a href="{% url 'bookings:list' %}" class="{% if p == '/bookings/' %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Bookings{% if pending_requests %}<span class="count">{{ pending_requests }}</span>{% endif %}</a>
+  <a href="{% url 'messaging:inbox' %}" class="{% if p|slice:':10' == '/messages/' %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages{% if unread_messages %}<span class="count">{{ unread_messages }}</span>{% endif %}</a>
+  <a href="{% if user.is_authenticated %}{% if user.is_handyman %}{% url 'listings:my_listings' %}{% else %}{% url 'accounts:profile' %}{% endif %}{% else %}{% url 'accounts:login' %}{% endif %}" class="{% if '/account/' in p or '/mine/' in p %}on{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg>{% if user.is_handyman %}Workshop{% else %}Me{% endif %}</a>
+</nav>
+{% endwith %}
+<script src="{% static 'js/khadamni.js' %}" defer></script>
+</body>
+</html>

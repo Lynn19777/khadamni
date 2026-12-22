@@ -1,0 +1,32 @@
+{% load static kh %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Back-office{% endblock %} · Khadamni back-office</title>
+<link rel="icon" href="{% static 'img/logo.svg' %}"><link rel="stylesheet" href="{% static 'css/khadamni.css' %}"></head>
+<body>
+<div class="bo">
+  <aside class="bo-side">
+    <a class="brand" href="{% url 'backoffice:dashboard' %}"><img src="{% static 'img/logo-light.svg' %}" alt="" style="width:32px;height:32px"><span><b>khadamni</b><small>BACK-OFFICE</small></span></a>
+    {% with p=request.path %}
+    <nav>
+      <a href="{% url 'backoffice:dashboard' %}" class="{% if p == '/backoffice/' %}on{% endif %}">Statistics</a>
+      <div class="grp">To process</div>
+      <a href="{% url 'backoffice:verifications' %}" class="{% if '/verifications' in p %}on{% endif %}">Verification requests {% if bo_pending_verifications %}<span class="count">{{ bo_pending_verifications }}</span>{% endif %}</a>
+      <a href="{% url 'backoffice:reports' %}" class="{% if '/reports' in p %}on{% endif %}">Reports {% if bo_open_reports %}<span class="count">{{ bo_open_reports }}</span>{% endif %}</a>
+      <div class="grp">Platform</div>
+      <a href="{% url 'backoffice:users' %}" class="{% if '/users' in p %}on{% endif %}">Accounts</a>
+      <a href="{% url 'backoffice:content' %}" class="{% if '/content' in p %}on{% endif %}">Listings & reviews</a>
+      <a href="{% url 'backoffice:trades' %}" class="{% if '/trades' in p %}on{% endif %}">Trades</a>
+      <a href="{% url 'backoffice:log' %}" class="{% if '/log' in p %}on{% endif %}">Actions log</a>
+      <div class="grp">Site</div>
+      <a href="{% url 'core:home' %}">Open the public site ↗</a>
+    </nav>
+    {% endwith %}
+    <div class="me">{% avatar user 32 %}<span>{{ user.full_name }}<br><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="linkbtn">Sign out</button></form></span></div>
+  </aside>
+  <main class="bo-main">
+    {% if messages %}<ul class="flash" style="margin-top:0">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<script src="{% static 'js/khadamni.js' %}" defer></script>
+</body></html>

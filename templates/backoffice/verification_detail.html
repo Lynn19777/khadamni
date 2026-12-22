@@ -1,0 +1,40 @@
+{% extends "backoffice/base.html" %}{% load kh %}
+{% block title %}Request #{{ vr.pk }}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'backoffice:verifications' %}">← Verification requests</a></p>
+<div class="page-head"><div><div class="kicker">Request #{{ vr.pk }} · sent {{ vr.submitted_at|date:"j F Y, H:i" }}</div><h1>{{ vr.qualification.handyman.full_name }} — {{ vr.qualification.trade.name }}</h1></div>{{ vr|status_tag }}</div>
+<div class="grid2" style="grid-template-columns:1.35fr .65fr;align-items:start">
+  <div>
+    <h3>Proofs ({{ docs|length }})</h3>
+    <div style="display:grid;gap:14px">
+    {% for d in docs %}
+      <div class="proof">
+        {% if d.is_image %}<img src="{% url 'trades:proof_file' d.pk %}" alt="{{ d.get_type_display }}">{% else %}<div style="padding:30px;text-align:center" class="muted">PDF document</div>{% endif %}
+        <div class="cap"><span><b>{{ d.get_type_display }}</b> · {{ d.original_name }}</span><a href="{% url 'trades:proof_file' d.pk %}" target="_blank">Open ↗</a></div>
+      </div>
+    {% endfor %}
+    </div>
+  </div>
+  <div>
+    <div class="sheet">
+      <h3>Handyman</h3>
+      <dl class="kv"><dt>E-mail</dt><dd>{{ vr.qualification.handyman.email }}</dd><dt>Phone</dt><dd class="mono">{{ vr.qualification.handyman.phone }}</dd><dt>Area</dt><dd>{{ vr.qualification.handyman.area }}</dd><dt>Experience</dt><dd>{{ vr.qualification.years_of_experience }} years</dd><dt>Account</dt><dd>{{ vr.qualification.handyman|status_tag }}</dd></dl>
+      <p style="margin:12px 0 0"><a class="small" href="{% url 'backoffice:user_detail' vr.qualification.handyman_id %}">Account details →</a></p>
+    </div>
+    {% if vr.status == 'pending' %}
+    <div class="sheet">
+      <h3>Decision</h3>
+      <form method="post">{% csrf_token %}<button class="btn olive block" name="decision" value="approve">Approve — the trade becomes verified</button></form>
+      <form method="post" style="margin-top:14px">{% csrf_token %}
+        <label for="reason">Or reject, with a reason the handyman will read</label>
+        <textarea id="reason" name="reason" rows="3" placeholder="e.g. The certificate is not legible. Please send a clearer scan."></textarea>
+        <button class="btn danger block" style="margin-top:8px" name="decision" value="reject">Reject the request</button>
+      </form>
+    </div>
+    {% else %}
+    <div class="sheet flat"><p class="small">Processed on {{ vr.processed_at|date:"j M Y, H:i" }} by {{ vr.processed_by.full_name|default:"—" }}.</p>{% if vr.rejection_reason %}<p class="small">Reason: “{{ vr.rejection_reason }}”</p>{% endif %}</div>
+    {% endif %}
+    {% if history %}<div class="sheet flat"><h3>Earlier requests</h3>{% for h in history %}<p class="small" style="margin:0 0 6px">{{ h.submitted_at|date:"j M Y" }} {{ h|status_tag }} {{ h.rejection_reason|truncatechars:60 }}</p>{% endfor %}</div>{% endif %}
+  </div>
+</div>
+{% endblock %}

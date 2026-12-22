@@ -1,0 +1,87 @@
+{% extends "base.html" %}{% load static kh %}
+{% block title %}Book a qualified handyman{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">— Plumbers, electricians, painters & co.</div>
+      <h1>The right handyman,<br>at your door, <em>on time.</em></h1>
+      <p class="lede">Compare listings from handymen across Tunisia, see who is verified for which trade, read what clients say — then book a free slot in their calendar.</p>
+      <form class="searchbar" action="{% url 'listings:search' %}" method="get">
+        <select name="trade" aria-label="Trade">
+          <option value="">What do you need?</option>
+          {% for t in trades %}<option value="{{ t.pk }}">{{ t.name }}</option>{% endfor %}
+        </select>
+        <select name="governorate" aria-label="Governorate">
+          <option value="">All of Tunisia</option>
+          {% for g in governorates %}<option>{{ g }}</option>{% endfor %}
+        </select>
+        <button class="btn brick">Search</button>
+      </form>
+      <div class="hero-facts">
+        <span><b>{{ listing_count }}</b> listings online</span>
+        <span><b>{{ trades|length }}</b> trades</span>
+        <span>Every trade checked <b>one by one</b></span>
+      </div>
+    </div>
+    <img class="hero-art" src="{% static 'img/door.svg' %}" alt="">
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2><span class="underlined">Browse by trade</span></h2><a href="{% url 'listings:search' %}">All listings →</a></div>
+    <div class="trades-grid">
+      {% for t in trades %}
+      <a class="trade-tile" href="{% url 'listings:search' %}?trade={{ t.pk }}">{% trade_icon t 34 %}<span><b>{{ t.name }}</b><span>{{ t.n }} listing{{ t.n|pluralize }}</span></span></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if recent %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>New on Khadamni</h2><a href="{% url 'listings:search' %}?sort=recent">See more →</a></div>
+    <div class="cards">{% for l in recent %}{% include "listings/_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>How it works</h2></div>
+    <ol class="steps">
+      <li><span class="n">1</span><b>Find</b><p>Filter by trade, place, price and rating. “Verified” means an administrator checked a diploma, licence or past work.</p></li>
+      <li><span class="n">2</span><b>Book a slot</b><p>Pick a free slot, give the address and describe the problem, with photos if you like.</p></li>
+      <li><span class="n">3</span><b>Talk it through</b><p>The handyman has 48 hours to answer. Once accepted, settle the details in the chat.</p></li>
+      <li><span class="n">4</span><b>Pay & rate</b><p>Pay the handyman directly after the job, then leave a review for the next client.</p></li>
+    </ol>
+  </div>
+</section>
+
+{% if top %}
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Clients' favourites</h2></div>
+    <div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+      {% for h in top %}
+      <a class="sheet flat hm-card" style="text-decoration:none;color:var(--ink)" href="{% url 'accounts:handyman_profile' h.pk %}">
+        {% avatar h 48 %}
+        <span><b>{{ h.full_name }}</b><span class="small muted">{{ h.city }}, {{ h.governorate }}</span><br>{% stars h.handyman_profile.average_rating h.handyman_profile.review_count %}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="wrap">
+    <div class="sheet" style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:4px 4px 0 var(--brick)">
+      <div><h2 style="color:var(--paper);margin-bottom:6px">You are a handyman?</h2><p style="margin:0;color:#cfc6b6">Publish your listings for free, manage one calendar for all of them and get your trades verified.</p></div>
+      <a class="btn brick" href="{% url 'accounts:sign_up' %}?as=handyman">Offer my services</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

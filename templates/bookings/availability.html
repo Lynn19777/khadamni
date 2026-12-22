@@ -1,0 +1,47 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}Availability{% endblock %}
+{% block content %}
+<div class="wrap page">
+  {% include "partials/space_nav.html" %}
+  <div class="page-head">
+    <div><h1>Availability calendar</h1><p>One calendar for all your listings, so nobody can book you twice at the same time. {{ upcoming }} slot{{ upcoming|pluralize }} from today.</p></div>
+    <div class="actions">
+      {% if week > 0 %}<a class="btn ghost small" href="?week={{ week|add:'-1' }}">← Previous week</a>{% endif %}
+      <a class="btn ghost small" href="?week={{ week|add:'1' }}">Next week →</a>
+    </div>
+  </div>
+  <div class="legend" style="margin-bottom:12px"><span><i style="border-color:var(--olive);background:var(--olive-wash)"></i>Free</span><span><i style="border-color:var(--ochre);background:var(--ochre-wash)"></i>Held by a pending request</span><span><i style="border-color:var(--slate);background:var(--slate-wash)"></i>Booked</span></div>
+  <div class="week">
+    {% for day, slots in days %}
+    <div class="day{% if day == today %} today{% elif day < today %} past{% endif %}">
+      <h4>{{ day|date:"D" }}<span>{{ day|date:"j M" }}</span></h4>
+      <div class="slots">
+        {% for s in slots %}
+          {% if s.current %}
+            <a class="slot {% if s.current.status == 'pending' or s.current.status == 'awaiting_confirmation' %}held{% else %}taken{% endif %}" style="text-decoration:none" href="{% url 'bookings:detail' s.current.pk %}">{{ s.start_time|time:"H:i" }}–{{ s.end_time|time:"H:i" }}<small>{{ s.current.client.short_name }}</small></a>
+          {% else %}
+            <div class="slot">{{ s.start_time|time:"H:i" }}–{{ s.end_time|time:"H:i" }}
+              {% if day >= today %}<form method="post" action="{% url 'bookings:delete_slot' s.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button title="Remove this slot">×</button></form>{% endif %}</div>
+          {% endif %}
+        {% empty %}<span class="tiny faint" style="padding:4px">day off</span>{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="grid2" style="margin-top:24px;grid-template-columns:1.3fr .7fr;align-items:start">
+    <form class="sheet" method="post" action="{% url 'bookings:add_slots' %}" novalidate>{% csrf_token %}
+      <h3>Add working hours</h3>
+      <div class="row">{% include "partials/field.html" with f=gen.date_from %}{% include "partials/field.html" with f=gen.date_to %}</div>
+      {% include "partials/field.html" with f=gen.weekdays %}
+      <div class="row c3">{% include "partials/field.html" with f=gen.start %}{% include "partials/field.html" with f=gen.end %}{% include "partials/field.html" with f=gen.length %}</div>
+      <button class="btn">Add the slots</button>
+    </form>
+    <form class="sheet flat" method="post" action="{% url 'bookings:day_off' %}" novalidate>{% csrf_token %}
+      <h3>Take a day off</h3>
+      <p class="small muted">Removes the free slots of that day. Booked slots stay until you cancel the booking.</p>
+      {% include "partials/field.html" with f=dayoff.date %}
+      <button class="btn ghost">Mark as day off</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

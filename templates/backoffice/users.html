@@ -1,0 +1,22 @@
+{% extends "backoffice/base.html" %}{% load kh %}
+{% block title %}Accounts{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Accounts</h1><p>Suspend or ban accounts that break the rules.</p></div></div>
+<form method="get" class="actions" style="margin-bottom:16px">
+  <input type="search" name="q" value="{{ q }}" placeholder="Name, e-mail or phone" style="max-width:280px">
+  <select name="role" style="max-width:170px"><option value="">All roles</option><option value="client" {% if role == 'client' %}selected{% endif %}>Clients</option><option value="handyman" {% if role == 'handyman' %}selected{% endif %}>Handymen</option></select>
+  <select name="status" style="max-width:170px"><option value="">All statuses</option><option value="active" {% if status == 'active' %}selected{% endif %}>Active</option><option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option><option value="suspended" {% if status == 'suspended' %}selected{% endif %}>Suspended</option><option value="banned" {% if status == 'banned' %}selected{% endif %}>Banned</option></select>
+  <button class="btn">Filter</button>
+</form>
+<table class="ledger">
+  <thead><tr><th>Name</th><th>Role</th><th>E-mail</th><th>Phone</th><th>Area</th><th>Joined</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for u in page.object_list %}
+  <tr><td><div class="t">{% avatar u 28 %}<b>{{ u.full_name }}</b></div></td><td>{{ u.get_role_display }}{% if u.is_handyman and u.handyman_profile.review_count %}<br>{% stars u.handyman_profile.average_rating %}{% endif %}</td>
+  <td class="small">{{ u.email }}</td><td class="mono small">{{ u.phone }}</td><td class="small">{{ u.area }}</td><td class="small">{{ u.created_at|date:"j M Y" }}</td><td>{{ u|status_tag }}</td>
+  <td class="right"><a class="btn ghost small" href="{% url 'backoffice:user_detail' u.pk %}">Open</a></td></tr>
+  {% empty %}<tr><td colspan="8" class="muted center" style="padding:30px">No account found.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% if page.paginator.num_pages > 1 %}<nav class="pager">{% for n in page.paginator.page_range %}{% if n == page.number %}<span class="cur">{{ n }}</span>{% else %}<a href="?page={{ n }}&q={{ q }}&role={{ role }}&status={{ status }}">{{ n }}</a>{% endif %}{% endfor %}</nav>{% endif %}
+{% endblock %}

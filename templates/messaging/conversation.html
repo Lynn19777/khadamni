@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}{{ other.full_name }}{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <p class="small"><a href="{% url 'messaging:inbox' %}">← Messages</a></p>
+  <div class="chat">
+    <div class="chat-box">
+      <div class="chat-head">{% avatar other 40 %}<div><b style="font-family:var(--serif)">{{ other.full_name }}</b><br><span class="tiny muted">{% if other.is_handyman and other.pk == conv.handyman_id %}Handyman · {{ other.city }}{% else %}Client · {{ other.city }}{% endif %}</span></div>
+      <a class="report-link" style="margin-left:auto" href="{% url 'moderation:report' 'user' other.pk %}?next={{ request.path }}">Report</a></div>
+      <div class="chat-feed" id="feed">
+        {% for m in msgs %}
+          {% ifchanged m.sent_at.date %}<span class="day-sep">{{ m.sent_at|date:"l j F" }}</span>{% endifchanged %}
+          <div class="bubble{% if m.sender_id == user.pk %} me{% endif %}{% if m.is_removed %} removed{% endif %}">
+            {% if m.is_removed %}This message was removed by the moderation team.{% else %}
+            {% if m.image %}<a href="{{ m.image.url }}" target="_blank"><img src="{{ m.image.url }}" alt=""></a>{% endif %}
+            {% if m.content %}<span class="prose">{{ m.content }}</span>{% endif %}{% endif %}
+            <time>{{ m.sent_at|time:"H:i" }}{% if m.sender_id == user.pk and m.is_read %} · seen{% endif %}{% if m.sender_id != user.pk and not m.is_removed %} · <a class="report-link" href="{% url 'moderation:report' 'message' m.pk %}?next={{ request.path }}">report</a>{% endif %}</time>
+          </div>
+        {% empty %}<p class="muted center" style="margin:auto">Say hello and describe what you need.</p>{% endfor %}
+        <span id="bottom"></span>
+      </div>
+      <form class="chat-form" method="post" enctype="multipart/form-data">{% csrf_token %}
+        <label class="attach" title="Attach a picture"><input type="file" name="photo" accept="image/*"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5 12.7 20.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg></label>
+        <textarea name="text" rows="1" placeholder="Write a message…" aria-label="Message"></textarea>
+        <button class="btn brick">Send</button>
+      </form>
+    </div>
+    <aside>
+      <div class="sheet flat">
+        <h3>About</h3>
+        {% if conv.listing %}<p class="small" style="margin-bottom:10px">Started from <a href="{% url 'listings:detail' conv.listing_id %}">{{ conv.listing.title }}</a> on {{ conv.started_at|date:"j M Y" }}.</p>{% endif %}
+        {% if bookings %}
+          <div class="label">Bookings between you</div>
+          {% for b in bookings %}<p class="small" style="margin:0 0 6px"><a href="{% url 'bookings:detail' b.pk %}">{{ b.time_slot.date|date:"j M" }} · {{ b.listing.title|truncatechars:28 }}</a> {{ b|status_tag }}</p>{% endfor %}
+        {% elif user.pk == conv.client_id and conv.listing %}
+          <a class="btn brick block" href="{% url 'bookings:book' conv.listing_id %}">Book a slot</a>
+        {% endif %}
+        <hr><p class="privacy">Keep phone numbers and addresses for the booking form — never share bank details in the chat.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+<script>document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementById("feed");if(f)f.scrollTop=f.scrollHeight;});</script>
+{% endblock %}

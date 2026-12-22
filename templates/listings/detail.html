@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}{{ listing.title }}{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <p class="small"><a href="{% url 'listings:search' %}">Listings</a> / <a href="{% url 'listings:search' %}?trade={{ listing.trade_id }}">{{ listing.trade.name }}</a></p>
+  {% if listing.status != 'published' %}<div class="note" style="margin-bottom:16px"><p>This listing is <b>{{ listing.get_status_display|lower }}</b>: only you{% if not owner %} and the administrators{% endif %} can see it.</p></div>{% endif %}
+  <div class="detail-layout">
+    <div>
+      <div class="kicker">{% trade_icon listing.trade 18 %} {{ listing.trade.name }}</div>
+      <h1>{{ listing.title }}</h1>
+      <div class="gallery" data-gallery>
+        <div class="main">{% if photos %}<img src="{{ photos.0.image.url }}" alt="" data-main>{% endif %}</div>
+        {% if photos|length > 1 %}{% for p in photos %}<button class="thumb{% if forloop.first %} on{% endif %}" type="button" data-src="{{ p.image.url }}"><img src="{{ p.image.url }}" alt="Picture {{ forloop.counter }}"></button>{% endfor %}{% endif %}
+      </div>
+      <dl class="facts">
+        <div><dt>Price range</dt><dd class="mono">{{ listing.price_label }}</dd></div>
+        <div><dt>Service area</dt><dd>{{ listing.city }}, {{ listing.governorate }}<br><span class="small muted">within {{ listing.radius_km }} km</span></dd></div>
+        <div><dt>Trade status</dt><dd>{% if qualification.is_verified %}<span class="stamp verified">✓ Verified</span>{% else %}<span class="stamp unverified">Unverified</span>{% endif %}</dd></div>
+      </dl>
+      <h2>Work specification</h2>
+      <p class="prose">{{ listing.description }}</p>
+      <p class="small muted">Updated {{ listing.updated_at|date:"j F Y" }}{% if user.is_authenticated and not owner %} · <a class="report-link" href="{% url 'moderation:report' 'listing' listing.pk %}?next={{ request.path }}">Report this listing</a>{% endif %}</p>
+      <h2 style="margin-top:28px">What clients say about {{ listing.handyman.first_name }}</h2>
+      <div class="sheet flat" style="padding-top:6px;padding-bottom:6px">
+        {% for r in reviews %}{% include "reviews/_review.html" %}{% empty %}<p class="muted" style="margin:14px 0">No review yet — be the first after your job.</p>{% endfor %}
+      </div>
+      {% if others %}<h2 style="margin-top:28px">Other listings by {{ listing.handyman.first_name }}</h2>
+      <div class="cards">{% for l in others %}{% include "listings/_card.html" %}{% endfor %}</div>{% endif %}
+    </div>
+    <aside class="side">
+      <div class="sheet">
+        <div class="price-big">{{ listing.min_price|floatformat:0 }}{% if listing.max_price != listing.min_price %}–{{ listing.max_price|floatformat:0 }}{% endif %} TND</div>
+        <p class="small muted" style="margin-top:2px">{{ listing.get_pricing_unit_display }} · indicative, the final price is agreed on site</p>
+        {% if owner %}
+          <a class="btn block" href="{% url 'listings:edit' listing.pk %}">Edit my listing</a>
+        {% elif can_book %}
+          <a class="btn brick block" href="{% url 'bookings:book' listing.pk %}">Book a slot</a>
+          <a class="btn ghost block" style="margin-top:8px" href="{% url 'messaging:start' listing.pk %}">Message {{ listing.handyman.first_name }}</a>
+        {% elif not user.is_authenticated %}
+          <a class="btn brick block" href="{% url 'bookings:book' listing.pk %}">Book a slot</a>
+          <a class="btn ghost block" style="margin-top:8px" href="{% url 'messaging:start' listing.pk %}">Message {{ listing.handyman.first_name }}</a>
+          <p class="small muted" style="margin:10px 0 0">You'll be asked to sign in first.</p>
+        {% endif %}
+        <hr>
+        <a class="hm-card" style="text-decoration:none;color:var(--ink)" href="{% url 'accounts:handyman_profile' listing.handyman_id %}">
+          {% avatar listing.handyman 50 %}
+          <span><b>{{ listing.handyman.full_name }}</b>{% stars profile.average_rating profile.review_count %}<br><span class="small muted">{{ qualification.years_of_experience }} years as {{ listing.trade.name|lower }}</span></span>
+        </a>
+        <hr>
+        <p class="privacy">The handyman's exact address and phone number are never shown. Talk through the Khadamni chat.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

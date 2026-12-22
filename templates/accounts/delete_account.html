@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Delete my account{% endblock %}
+{% block content %}
+<div class="wrap-narrow page" style="max-width:560px">
+  <div class="sheet" style="border-color:#e2bcae">
+    <h1>Delete my account</h1>
+    <div class="note brick"><p>This can't be undone. Your pending and accepted bookings will be cancelled, the other party will be told, and your listings will disappear.</p></div>
+    <form method="post" novalidate style="margin-top:18px">{% csrf_token %}
+      {% include "partials/field.html" with f=form.password %}
+      {% include "partials/field.html" with f=form.confirm %}
+      <div class="actions"><button class="btn danger">Delete my account</button><a href="{% url 'accounts:profile' %}">Keep my account</a></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

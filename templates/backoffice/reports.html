@@ -1,0 +1,17 @@
+{% extends "backoffice/base.html" %}{% load kh %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Reports</h1><p>Listings, users, messages and reviews reported by signed-in users.</p></div></div>
+<div class="subtabs"><a class="{% if status == 'open' %}on{% endif %}" href="?status=open">Open</a><a class="{% if status == 'closed' %}on{% endif %}" href="?status=closed">Closed</a><a class="{% if status == 'all' %}on{% endif %}" href="?status=all">All</a></div>
+<table class="ledger">
+  <thead><tr><th>#</th><th>About</th><th>Reason</th><th>Reported by</th><th>Date</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+  <tr><td class="mono">{{ r.pk }}</td><td><span class="stamp" style="transform:none">{{ r.get_target_type_display }}</span></td><td class="small">{{ r.reason|truncatechars:70 }}</td>
+  <td>{{ r.reporter.short_name }}</td><td class="small">{{ r.created_at|date:"j M Y" }}</td>
+  <td>{{ r|status_tag }}{% if r.decision %}<br><span class="tiny muted">{{ r.get_decision_display }}</span>{% endif %}</td>
+  <td class="right"><a class="btn small {% if r.status != 'open' %}ghost{% endif %}" href="{% url 'backoffice:report_detail' r.pk %}">{% if r.status == 'open' %}Process{% else %}Open{% endif %}</a></td></tr>
+  {% empty %}<tr><td colspan="7" class="muted center" style="padding:30px">No report.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}
