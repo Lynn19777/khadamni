@@ -1,0 +1,46 @@
+"""Reference data shared by the whole application."""
+
+# The 24 governorates of Tunisia
+GOVERNORATES = [
+    "Ariana", "Béja", "Ben Arous", "Bizerte", "Gabès", "Gafsa", "Jendouba",
+    "Kairouan", "Kasserine", "Kébili", "Le Kef", "Mahdia", "La Manouba",
+    "Médenine", "Monastir", "Nabeul", "Sfax", "Sidi Bouzid", "Siliana",
+    "Sousse", "Tataouine", "Tozeur", "Tunis", "Zaghouan",
+]
+GOVERNORATE_CHOICES = [(g, g) for g in GOVERNORATES]
+
+# A few cities per governorate, offered as suggestions in the forms
+CITIES = {
+    "Ariana": ["Ariana", "La Soukra", "Raoued", "Ettadhamen", "Mnihla"],
+    "Ben Arous": ["Ben Arous", "Ezzahra", "Hammam Lif", "Radès", "Mégrine", "El Mourouj"],
+    "Tunis": ["Tunis", "La Marsa", "Le Bardo", "Carthage", "La Goulette", "El Menzah", "Lac 2"],
+    "La Manouba": ["Manouba", "Den Den", "Douar Hicher", "Oued Ellil"],
+    "Nabeul": ["Nabeul", "Hammamet", "Kélibia", "Korba", "Dar Chaabane"],
+    "Sousse": ["Sousse", "Hammam Sousse", "Msaken", "Akouda", "Kalâa Kebira"],
+    "Monastir": ["Monastir", "Ksar Hellal", "Moknine", "Jemmal", "Sahline"],
+    "Mahdia": ["Mahdia", "El Jem", "Ksour Essef", "Chebba"],
+    "Sfax": ["Sfax", "Sakiet Ezzit", "Sakiet Eddaier", "El Ain", "Thyna"],
+    "Kairouan": ["Kairouan", "Haffouz", "Sbikha"],
+    "Bizerte": ["Bizerte", "Menzel Bourguiba", "Mateur", "Ras Jebel"],
+    "Gabès": ["Gabès", "El Hamma", "Mareth"],
+    "Médenine": ["Médenine", "Djerba Houmt Souk", "Zarzis"],
+}
+ALL_CITIES = sorted({c for cities in CITIES.values() for c in cities})
+
+# Line icons drawn for each trade (static/img/trades/<key>.svg)
+TRADE_ICON_CHOICES = [
+    ("carpenter", "Carpentry"),
+    ("electrician", "Electricity"),
+    ("mechanic", "Mechanics"),
+    ("welder", "Welding"),
+    ("ironworker", "Ironwork"),
+    ("decorator", "Decoration"),
+    ("plumber", "Plumbing"),
+    ("painter", "Painting"),
+    ("glazier", "Glazing"),
+    ("tiler", "Tiling"),
+    ("builder", "Masonry"),
+    ("hvac", "Air conditioning"),
+    ("locksmith", "Locks"),
+    ("generic", "Other"),
+]

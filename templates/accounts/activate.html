@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Activate your account{% endblock %}
+{% block content %}
+<div class="wrap-narrow page" style="max-width:520px">
+  <div class="sheet">
+    <div class="kicker">Step 2 of 2</div>
+    <h1>Enter your code</h1>
+    <p class="muted">We sent a 6-digit code {% if pending_user.activation_channel == 'sms' %}by SMS to <b>{{ pending_user.phone }}</b>{% else %}to <b>{{ pending_user.email }}</b>{% endif %}. Type it below to activate your account.</p>
+    {% if SHOW_DEMO_CODES %}<p class="demo-code">Demo mode — no real {% if pending_user.activation_channel == 'sms' %}SMS{% else %}e-mail{% endif %} is sent. Your code is <b>{{ pending_user.activation_code }}</b></p>{% endif %}
+    <form method="post" novalidate>{% csrf_token %}
+      {% include "partials/field.html" with f=form.code %}
+      <div class="actions"><button class="btn brick">Activate</button><button class="btn ghost" name="resend" value="1">Send a new code</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

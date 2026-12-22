@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}My listings{% endblock %}
+{% block content %}
+<div class="wrap page">
+  {% include "partials/space_nav.html" %}
+  <div class="page-head">
+    <div><h1>My listings</h1><p>Drafts stay private. Only published listings can be found and booked.</p></div>
+    <a class="btn brick" href="{% url 'listings:create' %}">+ New listing</a>
+  </div>
+  {% if not has_trades %}<div class="note"><p>Declare at least one trade before you publish a listing. <a href="{% url 'trades:my_trades' %}">Go to my trades</a></p></div>{% endif %}
+  {% if listings %}
+  <table class="ledger">
+    <thead><tr><th>Listing</th><th>Trade</th><th>Price</th><th>Status</th><th>Active bookings</th><th class="right">Actions</th></tr></thead>
+    <tbody>
+    {% for l in listings %}
+      <tr>
+        <td><div class="t">{% with c=l.photos.all.0 %}{% if c %}<img class="thumb" src="{{ c.image.url }}" alt="">{% endif %}{% endwith %}<span><a href="{% url 'listings:detail' l.pk %}"><b>{{ l.title }}</b></a><br><span class="small muted">{{ l.city }} · {{ l.photos.all|length }} picture{{ l.photos.all|length|pluralize }}</span></span></div></td>
+        <td>{% trade_icon l.trade 20 %} {{ l.trade.name }}</td>
+        <td class="mono small">{{ l.price_label }}</td>
+        <td>{{ l|status_tag }}</td>
+        <td class="mono">{{ l.active_bookings }}</td>
+        <td class="right"><div class="actions" style="justify-content:flex-end">
+          <a class="btn ghost small" href="{% url 'listings:edit' l.pk %}">Edit</a>
+          {% if l.status == 'published' %}
+            <form method="post" action="{% url 'listings:set_status' l.pk 'unpublish' %}">{% csrf_token %}<button class="btn ghost small">Unpublish</button></form>
+          {% else %}
+            <form method="post" action="{% url 'listings:set_status' l.pk 'publish' %}">{% csrf_token %}<button class="btn olive small">Publish</button></form>
+          {% endif %}
+          <form method="post" action="{% url 'listings:set_status' l.pk 'delete' %}" data-confirm="Delete “{{ l.title }}”?">{% csrf_token %}<button class="btn danger small" {% if l.active_bookings %}disabled title="This listing has active bookings"{% endif %}>Delete</button></form>
+        </div></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty"><h3>No listing yet</h3><p>Describe one service you offer, your area and your prices.</p><a class="btn" href="{% url 'listings:create' %}">Create my first listing</a></div>
+  {% endif %}
+</div>
+{% endblock %}

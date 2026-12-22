@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}Bookings{% endblock %}
+{% block content %}
+<div class="wrap page">
+  {% if user.is_handyman %}{% include "partials/space_nav.html" %}{% endif %}
+  <div class="page-head"><div><h1>{% if side == 'jobs' %}Requests & jobs{% else %}My bookings{% endif %}</h1>
+  <p>{% if side == 'jobs' %}Bookings clients made on your listings. Answer new requests within 48 hours.{% else %}The handymen you booked.{% endif %}</p></div>
+  {% if user.is_handyman %}<div class="subtabs" style="margin:0"><a class="{% if side == 'jobs' %}on{% endif %}" href="?side=jobs">As a handyman</a><a class="{% if side == 'mine' %}on{% endif %}" href="?side=mine">As a client</a></div>{% endif %}
+  </div>
+  <div class="tabs">
+    <a class="{% if show == 'open' %}on{% endif %}" href="?side={{ side }}&show=open">Ongoing<span class="n">{{ counts.open }}</span></a>
+    <a class="{% if show == 'done' %}on{% endif %}" href="?side={{ side }}&show=done">Completed<span class="n">{{ counts.done }}</span></a>
+    <a class="{% if show == 'closed' %}on{% endif %}" href="?side={{ side }}&show=closed">Cancelled, refused, expired<span class="n">{{ counts.closed }}</span></a>
+  </div>
+  <div class="blist">
+    {% for b in bookings %}
+    <a class="bitem" href="{% url 'bookings:detail' b.pk %}">
+      <div class="date"><span>{{ b.time_slot.date|date:"D" }}</span><b>{{ b.time_slot.date|date:"j" }}</b><span>{{ b.time_slot.date|date:"M" }}</span></div>
+      <div>
+        <h3>{{ b.listing.title }}</h3>
+        <span class="small muted">{% if side == 'jobs' %}{{ b.client.full_name }}{% else %}{{ b.listing.handyman.full_name }}{% endif %} · {{ b.time_slot.start_time|time:"H:i" }}–{{ b.time_slot.end_time|time:"H:i" }} · <span class="mono">{{ b.reference }}</span></span>
+        {% if b.status == 'pending' and side == 'jobs' %}<br><span class="deadline">⏳ answer within {{ b.hours_left }} h</span>{% endif %}
+        {% if b.status == 'awaiting_confirmation' and side == 'mine' %}<br><span class="deadline">The terms changed — your answer is needed</span>{% endif %}
+      </div>
+      <div>{{ b|status_tag }}</div>
+    </a>
+    {% empty %}
+    <div class="empty"><h3>Nothing here</h3>{% if side == 'mine' %}<p>Find a handyman and book a free slot in his calendar.</p><a class="btn ghost" href="{% url 'listings:search' %}">Find a handyman</a>{% else %}<p>Requests appear here when clients book your listings.</p>{% endif %}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

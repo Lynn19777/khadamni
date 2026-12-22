@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}Review {{ b.listing.handyman.first_name }}{% endblock %}
+{% block content %}
+<div class="wrap-narrow page" style="max-width:600px">
+  <div class="sheet">
+    <div class="kicker">{{ b.reference }} · {{ b.time_slot.date|date:"j F Y" }}</div>
+    <h1>How did {{ b.listing.handyman.first_name }} do?</h1>
+    <p class="muted">{{ b.listing.title }} — final price {{ b.final_price|money }}. You can leave one review per booking.</p>
+    <form method="post" novalidate>{% csrf_token %}
+      <div class="field"><label>Your rating</label>
+        <div class="rate">{% for opt in form.rating %}{{ opt.tag }}<label for="{{ opt.id_for_label }}" title="{{ opt.choice_label }} star{{ opt.choice_label|pluralize }}">★</label>{% endfor %}</div>
+        {% for e in form.rating.errors %}<div class="err">{{ e }}</div>{% endfor %}
+      </div>
+      {% include "partials/field.html" with f=form.comment %}
+      <div class="actions"><button class="btn brick">Publish my review</button><a href="{% url 'bookings:detail' b.pk %}">Later</a></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

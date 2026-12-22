@@ -1,0 +1,53 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}Find a handyman{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <div class="page-head">
+    <div><h1>Find a handyman</h1><p>{{ page.paginator.count }} listing{{ page.paginator.count|pluralize }} match{{ page.paginator.count|pluralize:"es," }} your search</p></div>
+  </div>
+  <div class="search-layout">
+    <form class="filters sheet flat" method="get" id="filters">
+      <h3>Filters</h3>
+      {% include "partials/field.html" with f=form.q %}
+      {% include "partials/field.html" with f=form.trade %}
+      {% include "partials/field.html" with f=form.governorate %}
+      {% include "partials/field.html" with f=form.city %}
+      {% include "partials/cities.html" %}
+      <div class="field"><label>Price range (TND)</label><div class="row">{{ form.min_price }}{{ form.max_price }}</div></div>
+      {% include "partials/field.html" with f=form.pricing_unit %}
+      {% include "partials/field.html" with f=form.rating %}
+      <div class="field"><label style="display:flex;gap:8px;align-items:center;font-weight:600">{{ form.verified }} Verified handymen only</label></div>
+      <input type="hidden" name="sort" value="{{ form.sort.value|default:'' }}">
+      <div class="actions"><button class="btn block">Apply</button><a class="small" href="{% url 'listings:search' %}">Reset</a></div>
+    </form>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+        <div class="chips">
+          {% with d=form.cleaned_data %}{% if d %}
+            {% if d.trade %}<a class="chip" href="{% qs trade='' page='' %}">{{ d.trade }} ✕</a>{% endif %}
+            {% if d.governorate %}<a class="chip" href="{% qs governorate='' page='' %}">{{ d.governorate }} ✕</a>{% endif %}
+            {% if d.city %}<a class="chip" href="{% qs city='' page='' %}">{{ d.city }} ✕</a>{% endif %}
+            {% if d.verified %}<a class="chip" href="{% qs verified='' page='' %}">Verified only ✕</a>{% endif %}
+            {% if d.rating %}<a class="chip" href="{% qs rating='' page='' %}">{{ d.rating }}★ + ✕</a>{% endif %}
+            {% if d.q %}<a class="chip" href="{% qs q='' page='' %}">“{{ d.q }}” ✕</a>{% endif %}
+          {% endif %}{% endwith %}
+        </div>
+        <div class="subtabs" style="margin:0">
+          {% for val, lab in form.fields.sort.choices %}<a class="{% if form.sort.value == val or not form.sort.value and val == 'recent' %}on{% endif %}" href="{% qs sort=val page='' %}">{{ lab }}</a>{% endfor %}
+        </div>
+      </div>
+      {% if page.object_list %}
+        <div class="cards">{% for l in page.object_list %}{% include "listings/_card.html" %}{% endfor %}</div>
+        {% if page.paginator.num_pages > 1 %}
+        <nav class="pager">
+          {% if page.has_previous %}<a href="{% qs page=page.previous_page_number %}">←</a>{% endif %}
+          {% for n in page.paginator.page_range %}{% if n == page.number %}<span class="cur">{{ n }}</span>{% else %}<a href="{% qs page=n %}">{{ n }}</a>{% endif %}{% endfor %}
+          {% if page.has_next %}<a href="{% qs page=page.next_page_number %}">→</a>{% endif %}
+        </nav>{% endif %}
+      {% else %}
+        <div class="empty"><h3>No listing matches</h3><p>Try another city, a wider price range, or remove the “verified only” filter.</p><a class="btn ghost" href="{% url 'listings:search' %}">Clear the filters</a></div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

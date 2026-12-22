@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}{% if creating %}New listing{% else %}Edit listing{% endif %}{% endblock %}
+{% block content %}
+<div class="wrap page">
+  {% include "partials/space_nav.html" %}
+  <div class="page-head"><div><h1>{% if creating %}New listing{% else %}Edit “{{ listing.title }}”{% endif %}</h1>
+  <p>{% if creating %}A listing belongs to one of your trades and can't change trade later.{% else %}{{ listing|status_tag }}{% endif %}</p></div></div>
+  {% if impacted %}
+  <div class="note" style="margin-bottom:20px"><p><b>{{ impacted }} booking{{ impacted|pluralize }} pending or accepted.</b> If you change the description, the prices, the pricing unit or the service area, {{ impacted|pluralize:"it,they" }} will be put on hold until the client accepts the new terms (48 h, at the latest 24 h before the appointment). Changing only the title or the pictures just notifies the client.</p></div>
+  {% endif %}
+  <form method="post" enctype="multipart/form-data" novalidate class="grid2" style="grid-template-columns:1.25fr .75fr;align-items:start">{% csrf_token %}
+    <div class="sheet">
+      {% include "partials/errors.html" %}
+      {% include "partials/field.html" with f=form.trade %}
+      {% include "partials/field.html" with f=form.title %}
+      {% include "partials/field.html" with f=form.description %}
+      <h3 style="margin-top:8px">Service area</h3>
+      <div class="row c3">{% include "partials/field.html" with f=form.governorate %}{% include "partials/field.html" with f=form.city %}{% include "partials/field.html" with f=form.radius_km %}</div>
+      {% include "partials/cities.html" with cities=form.cities %}
+      <h3>Indicative price</h3>
+      <div class="row c3">{% include "partials/field.html" with f=form.min_price %}{% include "partials/field.html" with f=form.max_price %}{% include "partials/field.html" with f=form.pricing_unit %}</div>
+    </div>
+    <div>
+      <div class="sheet">
+        <h3>Pictures <span class="small muted" style="font-weight:400">(1 to 10)</span></h3>
+        {% if photos %}
+        <div class="photo-grid" style="margin-bottom:12px">
+          {% for p in photos %}<div class="p"><img src="{{ p.image.url }}" alt=""><label><input type="checkbox" name="remove_photo" value="{{ p.pk }}"> remove</label></div>{% endfor %}
+        </div>{% endif %}
+        <div class="drop">
+          {{ form.new_photos }}
+          <div class="help small muted" style="margin-top:6px">JPG, PNG or WEBP, 5 MB max each. Show real work you did.</div>
+          <div class="photo-grid" data-preview style="margin-top:10px"></div>
+        </div>
+        {% for e in form.new_photos.errors %}<div class="err">{{ e }}</div>{% endfor %}
+      </div>
+      <div class="sheet flat">
+        <p class="privacy">Never write your exact address or phone number in a listing — clients contact you through the chat.</p>
+        <div class="actions">
+          {% if creating or listing.status != 'published' %}<button class="btn brick" name="publish" value="1">Save & publish</button>{% endif %}
+          <button class="btn {% if creating or listing.status != 'published' %}ghost{% else %}brick{% endif %}" name="save" value="1">{% if creating %}Save as draft{% else %}Save changes{% endif %}</button>
+          <a href="{% url 'listings:my_listings' %}">Cancel</a>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

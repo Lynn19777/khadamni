@@ -1,0 +1,122 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}Booking {{ b.reference }}{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <p class="small"><a href="{% url 'bookings:list' %}{% if is_handyman %}?side=jobs{% endif %}">← All bookings</a></p>
+  <div class="grid2" style="grid-template-columns:1.4fr .6fr;align-items:start">
+  <article class="order">
+    <header class="order-head">
+      <div><div class="no">WORK ORDER · {{ b.reference }}</div><h1>{{ b.terms.title|default:b.listing.title }}</h1></div>
+      {{ b|status_tag }}
+    </header>
+    {% with s=b.status %}
+    {% if s in 'pending accepted in_progress completed' %}
+    <ol class="track">
+      <li class="{% if s == 'pending' %}now{% else %}done{% endif %}">Requested<br><span class="tiny">{{ b.created_at|date:"j M, H:i" }}</span></li>
+      <li class="{% if s == 'accepted' %}now{% elif s == 'in_progress' or s == 'completed' %}done{% endif %}">Accepted</li>
+      <li class="{% if s == 'in_progress' %}now{% elif s == 'completed' %}done{% endif %}">In progress</li>
+      <li class="{% if s == 'completed' %}now{% endif %}">Completed</li>
+    </ol>
+    {% endif %}
+    {% endwith %}
+    <div class="order-grid">
+      <div><div class="lab">Appointment</div><b>{{ b.time_slot.date|date:"l j F Y" }}</b><br><span class="mono">{{ b.time_slot.start_time|time:"H:i" }}–{{ b.time_slot.end_time|time:"H:i" }}</span></div>
+      <div><div class="lab">Client</div>{{ b.client.full_name }}<br><span class="small muted">{{ b.client.city }}</span></div>
+      <div><div class="lab">Handyman</div><a href="{% url 'accounts:handyman_profile' b.listing.handyman_id %}">{{ b.listing.handyman.full_name }}</a><br><span class="small muted">{{ b.listing.trade.name }}</span></div>
+      <div><div class="lab">Address of the job</div>{{ b.address }}</div>
+      <div><div class="lab">Agreed terms</div><span class="mono">{{ b.terms.price_label }}</span><br><span class="small muted">{{ b.terms.service_area }}</span></div>
+      <div><div class="lab">Final price</div>{% if b.final_price is not None %}<b class="mono" style="font-size:1.15rem">{{ b.final_price|money }}</b><br><span class="small muted">paid directly to the handyman</span>{% else %}<span class="faint">recorded at the end of the job</span>{% endif %}</div>
+    </div>
+    <section class="order-sec"><h3>The problem, as described</h3><p class="prose" style="margin:0">{{ b.problem_description }}</p>
+      {% if b.photos.all %}<div class="thumbs" style="margin-top:12px">{% for p in b.photos.all %}<a href="{{ p.image.url }}" target="_blank"><img src="{{ p.image.url }}" alt=""></a>{% endfor %}</div>{% endif %}
+    </section>
+    <section class="order-sec"><h3>Terms kept with this booking</h3>
+      <p class="small muted" style="margin-top:-4px">Copy of the listing's terms taken on {{ b.terms.taken_at|date:"j M Y, H:i" }}.</p>
+      <p class="prose small" style="margin:0">{{ b.terms.description|truncatechars:420 }}</p>
+    </section>
+    {% if b.status == 'cancelled' or b.status == 'refused' %}
+    <section class="order-sec"><h3>{% if b.status == 'refused' %}Refused{% else %}Cancelled{% endif %}{% if b.cancelled_by %} by {{ b.cancelled_by.short_name }}{% endif %}</h3><p style="margin:0">{{ b.cancellation_reason|default:"No reason given." }}</p></section>
+    {% endif %}
+    {% if review %}
+    <section class="order-sec"><h3>Review</h3>{% include "reviews/_review.html" with r=review %}</section>
+    {% endif %}
+  </article>
+
+  <aside class="side">
+    {% if b.status == 'pending' %}
+      {% if is_handyman %}
+      <div class="sheet">
+        <h3>New request</h3>
+        <p class="small">Answer before <b>{{ b.response_deadline|date:"D j M, H:i" }}</b> <span class="deadline">({{ b.hours_left }} h left)</span>. Without an answer the request expires and the slot is freed.</p>
+        <form method="post" action="{% url 'bookings:accept' b.pk %}">{% csrf_token %}<button class="btn olive block">Accept the booking</button></form>
+        <details class="inline" style="margin-top:8px"><summary class="btn ghost block">Refuse…</summary>
+          <form class="panel" method="post" action="{% url 'bookings:refuse' b.pk %}">{% csrf_token %}<label for="rr">Reason (optional)</label><textarea id="rr" name="reason" rows="2"></textarea><button class="btn danger small" style="margin-top:8px">Refuse the request</button></form>
+        </details>
+      </div>
+      {% else %}
+      <div class="sheet"><h3>Waiting for {{ b.listing.handyman.first_name }}</h3><p class="small">The slot is held for you. {{ b.listing.handyman.first_name }} has until <b>{{ b.response_deadline|date:"D j M, H:i" }}</b> to answer.</p></div>
+      {% endif %}
+    {% endif %}
+
+    {% if b.status == 'awaiting_confirmation' %}
+      <div class="sheet" style="border-color:#e1cd9c">
+        <h3>The listing's terms changed</h3>
+        {% if is_client %}
+          <p class="small">{{ b.listing.handyman.first_name }} changed the description, prices or area of this listing. The booking can't go ahead until you answer — before <b>{{ b.response_deadline|date:"D j M, H:i" }}</b>.</p>
+          <div class="note" style="font-size:.88rem;margin-bottom:12px"><p><b>New terms:</b> <span class="mono">{{ b.listing.price_label }}</span><br>{{ b.listing.service_area }}<br>{{ b.listing.description|truncatechars:200 }}</p></div>
+          <form method="post" action="{% url 'bookings:answer_terms' b.pk %}">{% csrf_token %}
+            <button class="btn olive block" name="answer" value="accept">Accept the new terms</button>
+            <button class="btn danger block" style="margin-top:8px" name="answer" value="refuse">Refuse (cancels the booking)</button>
+          </form>
+        {% else %}
+          <p class="small">The client has to accept your new terms before <b>{{ b.response_deadline|date:"D j M, H:i" }}</b>, otherwise the booking is cancelled automatically.</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if b.status == 'accepted' and is_handyman %}
+      <div class="sheet">
+        <h3>On the day</h3>
+        {% if can_start %}
+          <form method="post" action="{% url 'bookings:start' b.pk %}">{% csrf_token %}<button class="btn brick block">Mark the job as started</button></form>
+        {% else %}<p class="small muted">You can mark the job as started on {{ b.time_slot.date|date:"l j F" }}.</p>{% endif %}
+      </div>
+    {% endif %}
+
+    {% if b.status == 'in_progress' and is_handyman %}
+      <div class="sheet">
+        <h3>Finish the job</h3>
+        <form method="post" action="{% url 'bookings:complete' b.pk %}" novalidate>{% csrf_token %}
+          {% include "partials/field.html" with f=complete_form.final_price %}
+          <button class="btn olive block">Mark as completed</button>
+        </form>
+      </div>
+    {% endif %}
+
+    {% if can_review %}
+      <div class="sheet" style="background:var(--ink);color:var(--paper);border-color:var(--ink)">
+        <h3 style="color:var(--paper)">How did it go?</h3>
+        <p class="small" style="color:#cfc6b6">Rate {{ b.listing.handyman.first_name }} from 1 to 5 stars. Your review helps the next client.</p>
+        <a class="btn brick block" href="{% url 'reviews:write' b.pk %}">Leave a review</a>
+      </div>
+    {% endif %}
+
+    {% if b.is_party %}{% endif %}
+    {% if is_client or is_handyman %}
+    <div class="sheet flat">
+      <a class="btn ghost block" href="{% if is_client %}{% url 'messaging:start' b.listing_id %}{% else %}{% url 'messaging:inbox' %}{% endif %}">Open the chat</a>
+      {% if b.is_cancellable %}
+      <details class="inline" style="margin-top:8px"><summary class="btn danger block">Cancel the booking…</summary>
+        <form class="panel" method="post" action="{% url 'bookings:cancel' b.pk %}" novalidate>{% csrf_token %}
+          <label for="cr">Why are you cancelling?</label><textarea id="cr" name="reason" rows="3" required></textarea>
+          <button class="btn danger small" style="margin-top:8px">Cancel the booking</button>
+        </form>
+      </details>
+      <p class="tiny muted" style="margin:8px 0 0">Either side can cancel before the job starts, giving a reason.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+  </aside>
+  </div>
+</div>
+{% endblock %}

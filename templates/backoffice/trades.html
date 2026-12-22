@@ -1,0 +1,27 @@
+{% extends "backoffice/base.html" %}{% load kh %}
+{% block title %}Trades{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Trades</h1><p>The list of trades handymen can declare. Deactivating a trade hides its listings from search.</p></div></div>
+<div class="grid2" style="grid-template-columns:1.45fr .55fr;align-items:start">
+  <table class="ledger">
+    <thead><tr><th>Trade</th><th class="right">Handymen</th><th class="right">Verified</th><th class="right">Listings</th><th>Status</th><th class="right">Rename / status</th></tr></thead>
+    <tbody>
+    {% for t in rows %}
+    <tr><td><div class="t">{% trade_icon t 24 %}<b>{{ t.name }}</b></div></td><td class="right mono">{{ t.handymen }}</td><td class="right mono">{{ t.verified }}</td><td class="right mono">{{ t.listings_n }}</td>
+    <td>{% if t.active %}<span class="stamp st-active">Active</span>{% else %}<span class="stamp st-unpublished">Inactive</span>{% endif %}</td>
+    <td class="right"><form method="post" action="{% url 'backoffice:trade_action' t.pk %}" class="actions" style="justify-content:flex-end;flex-wrap:nowrap">{% csrf_token %}
+      <input type="text" name="name" placeholder="New name" style="width:130px;padding:6px 8px">
+      <button class="btn ghost small" name="action" value="rename">Rename</button>
+      {% if t.active %}<button class="btn danger small" name="action" value="deactivate">Deactivate</button>{% else %}<button class="btn olive small" name="action" value="reactivate">Reactivate</button>{% endif %}
+    </form></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <form class="sheet" method="post" novalidate>{% csrf_token %}
+    <h3>Add a trade</h3>
+    {% include "partials/field.html" with f=form.name %}
+    {% include "partials/field.html" with f=form.icon %}
+    <button class="btn brick">Add</button>
+  </form>
+</div>
+{% endblock %}

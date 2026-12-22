@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<div class="wrap-narrow page center">
+  <img src="{% static 'img/trades/generic.svg' %}" width="72" style="margin:0 auto 14px" alt="">
+  <h1>Nothing here</h1>
+  <p class="muted">This page doesn't exist, or the listing is no longer online.</p>
+  <a class="btn" href="{% url 'listings:search' %}">Back to the listings</a>
+</div>
+{% endblock %}

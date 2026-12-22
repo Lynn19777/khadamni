@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load kh %}
+{% block title %}My trades{% endblock %}
+{% block content %}
+<div class="wrap page">
+  {% include "partials/space_nav.html" %}
+  <div class="page-head"><div><h1>My trades</h1><p>Each trade is verified separately. Unverified listings still show, with an “Unverified” label.</p></div></div>
+  <div class="grid2" style="grid-template-columns:1.35fr .65fr;align-items:start">
+    <div class="sheet">
+      {% for q in qualifications %}
+      <div class="qual">
+        <span class="ico">{% trade_icon q.trade 30 %}</span>
+        <div>
+          <b style="font-family:var(--serif);font-size:1.08rem">{{ q.trade.name }}</b> <span class="small muted">· {{ q.years_of_experience }} year{{ q.years_of_experience|pluralize }} of experience</span><br>
+          {% with r=q.last_request %}
+            {% if q.verification_status == 'pending' %}<span class="small">Request sent {{ r.submitted_at|date:"j M Y" }} with {{ r.documents.count }} proof{{ r.documents.count|pluralize }} — an administrator is checking it.</span>
+            {% elif q.verification_status == 'rejected' %}<span class="small" style="color:var(--danger)">Rejected on {{ r.processed_at|date:"j M Y" }}: “{{ r.rejection_reason }}”</span>
+            {% elif q.verification_status == 'verified' %}<span class="small muted">Verified on {{ r.processed_at|date:"j M Y" }}.</span>
+            {% else %}<span class="small muted">Send a diploma, a licence or photos of past work to get this trade verified.</span>{% endif %}
+          {% endwith %}
+        </div>
+        <div style="text-align:right">
+          <span class="stamp st-{{ q.verification_status }}">{{ q.get_verification_status_display }}</span>
+          {% if q.can_request_verification %}<br><a class="btn small {% if q.verification_status == 'rejected' %}brick{% else %}ghost{% endif %}" style="margin-top:8px" href="{% url 'trades:request_verification' q.pk %}">{% if q.verification_status == 'rejected' %}Send a new request{% else %}Get verified{% endif %}</a>{% endif %}
+        </div>
+      </div>
+      {% empty %}<p class="muted">No trade declared yet.</p>{% endfor %}
+    </div>
+    <div class="sheet flat">
+      <h3>Declare another trade</h3>
+      {% if form.fields.trade.queryset %}
+      <form method="post" action="{% url 'trades:declare' %}" novalidate>{% csrf_token %}
+        {% include "partials/field.html" with f=form.trade %}
+        {% include "partials/field.html" with f=form.years_of_experience %}
+        <button class="btn">Add the trade</button>
+      </form>
+      {% else %}<p class="small muted">You have declared every trade available.</p>{% endif %}
+      <hr>
+      <p class="small muted">Your proofs are only visible to you and to the administrators.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}
