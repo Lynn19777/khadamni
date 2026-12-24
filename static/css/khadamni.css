@@ -86,6 +86,11 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 1.5rem 0; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4 C 12 1, 22 5.5, 33 3 S 52 1.5, 59 3.5' fill='none' stroke='%23a4472b' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%; }
 .count { display: inline-block; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--brick);
   color: #fff; font: 700 .72rem/18px var(--sans); text-align: center; margin-left: 4px; vertical-align: 1px; }
+.nav a.bell { display: inline-flex; align-items: center; padding: 7px 9px; }
+.nav a.bell svg { width: 21px; height: 21px; display: block; }
+.nav a.bell .count { position: absolute; top: 0; right: -1px; min-width: 16px; height: 16px; padding: 0 4px;
+  font-size: .66rem; line-height: 16px; margin: 0; }
+.nav a.bell.on::after { left: 8px; right: 8px; }
 .nav .who { display: flex; align-items: center; gap: 8px; padding-left: 12px; margin-left: 6px; border-left: 1px solid var(--rule); }
 .nav form { display: inline; }
 .linkbtn { background: none; border: 0; padding: 7px 10px; font: inherit; color: var(--muted); cursor: pointer; }

@@ -22,7 +22,7 @@
           {% if user.is_handyman %}<a href="{% url 'listings:my_listings' %}" class="{% if '/mine/' in p or '/availability/' in p or '/reviews/mine' in p %}on{% endif %}">My workshop</a>{% endif %}
           <a href="{% url 'bookings:list' %}" class="{% if p == '/bookings/' %}on{% endif %}">Bookings{% if pending_requests %}<span class="count">{{ pending_requests }}</span>{% endif %}</a>
           <a href="{% url 'messaging:inbox' %}" class="{% if p|slice:':10' == '/messages/' %}on{% endif %}">Messages{% if unread_messages %}<span class="count">{{ unread_messages }}</span>{% endif %}</a>
-          <a href="{% url 'notifications:list' %}" class="{% if p == '/notifications/' %}on{% endif %}" title="Notifications">Alerts{% if unread_notifications %}<span class="count">{{ unread_notifications }}</span>{% endif %}</a>
+          <a href="{% url 'notifications:list' %}" class="bell{% if p == '/notifications/' %} on{% endif %}" title="Notifications" aria-label="Notifications{% if unread_notifications %}, {{ unread_notifications }} unread{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><path d="M12 5V3.6"/></svg>{% if unread_notifications %}<span class="count">{{ unread_notifications }}</span>{% endif %}</a>
         {% endif %}
         <span class="who">
           <a href="{% url 'accounts:profile' %}" style="display:flex;gap:8px;align-items:center;padding:4px">{% avatar user 30 %}<span>{{ user.first_name }}</span></a>
