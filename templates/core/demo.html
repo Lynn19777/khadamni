@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}About this demo{% endblock %}
+{% block content %}
+<div class="wrap-narrow page">
+  <div class="page-head"><div>
+    <div class="kicker">Demo mode</div>
+    <h1>About this demo</h1>
+    <p>Khadamni is the prototype of a university project. It runs on a real database, but no e-mail, SMS or push
+       service is connected, so a few features are simulated or limited.</p>
+  </div></div>
+
+  <div class="sheet">
+    <h3 style="margin-top:0">What does not work, or only partly</h3>
+    <ul class="limits">
+      <li><b>E-mails are not sent.</b> Activation codes, password-reset links and e-mail notifications are not delivered.
+          The code or the link appears on the page instead{% if not on_render %}, and the e-mail is printed in the server's terminal{% endif %}.</li>
+      <li><b>SMS are not sent.</b> If you choose SMS for your activation code, the code also appears on screen.</li>
+      <li><b>No notifications on your phone.</b> Notifications are only kept in the Alerts page of the site.</li>
+      <li><b>No online payment.</b> As in the project concept, the client pays the handyman directly; the site only records the final price.</li>
+      <li><b>Timed rules run when the site is used.</b> The 48-hour expiry of requests, the cancellation of unanswered changes
+          and the 24-hour reminders are applied at the next visit, not at the exact minute.</li>
+      {% if on_render %}
+      <li><b>Uploaded files are temporary.</b> On the free hosting, pictures and documents you upload (listing pictures,
+          booking photos, chat images, proofs) are deleted when the server restarts. The demo pictures come back by themselves.</li>
+      <li><b>Test data can be reset.</b> Accounts, bookings and messages you create may disappear when the server restarts
+          or when the demo data is reloaded.</li>
+      <li><b>Slow first visit.</b> After 15 minutes without visitors the free server goes to sleep; the next page takes about a minute.</li>
+      {% else %}
+      <li><b>Test data can be reset.</b> Reloading the demo data (<span class="mono">seed_demo --reset</span>) removes what you created.</li>
+      {% endif %}
+    </ul>
+  </div>
+
+  <div class="sheet">
+    <h3 style="margin-top:0">Everything else works</h3>
+    <p style="margin:0">Sign-up and sign-in, search and filters, listings, the availability calendar, bookings with the 48-hour rule,
+       changed terms, chat, reviews and replies, reports, trade verification and the whole back-office.</p>
+  </div>
+
+  <div class="sheet">
+    <h3 style="margin-top:0">Try it with a demo account</h3>
+    <p>Every demo account uses the password <b class="mono">khadamni2026</b>.</p>
+    <ul class="limits">
+      <li><b>Administrator</b> <span class="mono">admin@khadamni.tn</span>: the back-office.</li>
+      <li><b>Handyman</b> <span class="mono">mohamed.bensalah@demo.tn</span>: listings, a request to answer, jobs, calendar.</li>
+      <li><b>Client</b> <span class="mono">amira.khelifi@demo.tn</span>: bookings, chat, a finished job to review.</li>
+    </ul>
+    <p class="small muted" style="margin-bottom:0">The full list of demo accounts is in the project's report and README.</p>
+  </div>
+</div>
+{% endblock %}

@@ -7,6 +7,31 @@ and get each trade verified. Administrators run a separate web back-office.
 This prototype implements the conception documents of the project: the use case diagram,
 the level 1 DFD, the class diagram and the two sequence diagrams.
 
+**Live demo:** <https://khadamni-7ikr.onrender.com>. It runs in **demo mode**: see the list below.
+
+## Demo mode: what does not work
+
+The site runs in demo mode (`KHADAMNI_DEMO_MODE=1`, the default). A banner on every page says so
+and links to the page `/demo/`, which lists the same limits:
+
+- **E-mails are not sent.** Activation codes, password-reset links and e-mail notifications are not
+  delivered: the code or the link appears on the page instead (and the e-mail is printed in the terminal).
+- **SMS are not sent.** An activation code asked for by SMS also appears on screen.
+- **No notifications on the phone.** Notifications are only kept in the Alerts page of the site.
+- **No online payment.** As in the project concept, the client pays the handyman directly; the site
+  only records the final price.
+- **Timed rules run when the site is used.** The 48-hour expiry of requests, the cancellation of
+  unanswered changes and the 24-hour reminders are applied at the next visit, not at the exact minute
+  (in production, schedule `python manage.py run_scheduled_tasks` every few minutes).
+- **On Render's free plan:** uploaded pictures and documents are deleted when the server restarts (the
+  demo pictures come back by themselves), test data can be reset, and the first visit after 15 minutes
+  without visitors takes about a minute.
+
+Everything else works: sign-up and sign-in, search and filters, listings, the availability calendar,
+bookings with the 48-hour rule, changed terms, chat, reviews and replies, reports, trade verification
+and the whole back-office. Once a real e-mail and SMS gateway is connected, set `KHADAMNI_DEMO_MODE=0`
+to hide the banner and the on-screen codes.
+
 ---
 
 ## 1. Run it on your computer (Windows)
