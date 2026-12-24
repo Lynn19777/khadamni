@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth import views as auth_views
@@ -77,6 +78,8 @@ def sign_in(request):
                                  f"You can't sign in. Contact support@khadamni.tn.")
         else:
             login(request, user, backend="accounts.backends.EmailOrPhoneBackend")
+            # Remember me: keep the sign-in cookie for 30 days; otherwise it ends with the browser
+            request.session.set_expiry(settings.SESSION_COOKIE_AGE if form.cleaned_data["remember"] else 0)
             if nxt and url_has_allowed_host_and_scheme(nxt, {request.get_host()}):
                 return redirect(nxt)
             if user.is_admin:

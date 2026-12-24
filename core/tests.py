@@ -300,3 +300,29 @@ class DemoNotice(TestCase):
     @override_settings(KHADAMNI={**settings.KHADAMNI, "SHOW_DEMO_CODES": False})
     def test_no_banner_outside_demo_mode(self):
         self.assertNotContains(self.client.get("/"), "What is limited?")
+
+
+class RememberMe(Base):
+    def sign_in(self, remember):
+        data = {"identifier": "c@t.tn", "password": "pw-123456!"}
+        if remember:
+            data["remember"] = "on"
+        return self.client.post(reverse("accounts:login"), data)
+
+    def test_remember_me_keeps_the_cookie_for_30_days(self):
+        r = self.sign_in(remember=True)
+        cookie = r.cookies[settings.SESSION_COOKIE_NAME]
+        self.assertEqual(int(cookie["max-age"]), 30 * 24 * 3600)
+        self.assertEqual(self.client.get(reverse("accounts:profile")).status_code, 200)
+
+    def test_without_remember_me_the_cookie_ends_with_the_browser(self):
+        r = self.sign_in(remember=False)
+        cookie = r.cookies[settings.SESSION_COOKIE_NAME]
+        self.assertEqual(cookie["max-age"], "")
+        self.assertEqual(self.client.get(reverse("accounts:profile")).status_code, 200)
+
+    def test_signing_out_forgets_the_account(self):
+        self.sign_in(remember=True)
+        r = self.client.post(reverse("accounts:logout"))
+        self.assertEqual(r.cookies[settings.SESSION_COOKIE_NAME].value, "")
+        self.assertNotEqual(self.client.get(reverse("accounts:profile")).status_code, 200)

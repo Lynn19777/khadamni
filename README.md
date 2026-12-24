@@ -133,6 +133,8 @@ manage trades (add, rename, deactivate). Every action is written to the actions 
 ## 4. Business rules that are enforced
 
 - E-mail and phone number are unique; an account is inactive until its code is entered.
+- "Remember me" on the sign-in page keeps the user signed in on that device for 30 days; without it
+  the sign-in ends when the browser closes. Signing out always ends it.
 - A booking is *pending* and holds its slot; without an answer in 48 h it *expires* and the slot is freed.
 - A slot can only have one active booking; a handyman can't be booked twice at the same time.
 - Each booking keeps a copy of the listing's terms (`ListingDescription`).
@@ -201,5 +203,7 @@ changed terms, one review per booking, private proofs, suspension…).
 - In production: Gunicorn serves the app, WhiteNoise the static files (compressed, cache-busting names).
 - No CSS framework: the interface is a hand-written stylesheet, the icons and illustrations are
   hand-drawn SVG. Fonts (Bitter, Source Sans 3, Anonymous Pro, under the SIL Open Font License) are bundled.
+- Sign-ins are kept in a signed cookie (Django's `signed_cookies` session engine), so they survive a
+  restart of the server; nothing about the session is stored in the database.
 - E-mails are printed in the terminal and SMS are written to the log (simulated gateway).
 - The demo pictures are illustrations generated for the prototype, not real photos.

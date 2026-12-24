@@ -138,6 +138,13 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = "Khadamni <no-reply@khadamni.tn>"
 
+# Sign-in is kept in a signed cookie (nothing stored on the server), so it survives a restart of the
+# free Render server. Without "Remember me" the cookie ends when the browser closes; with it, it lasts
+# REMEMBER_ME_DAYS. Signing out deletes it.
+SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
+REMEMBER_ME_DAYS = 30
+SESSION_COOKIE_AGE = REMEMBER_ME_DAYS * 24 * 3600
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = True
 X_FRAME_OPTIONS = "DENY"
