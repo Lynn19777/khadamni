@@ -17,7 +17,7 @@ and links to the page `/demo/`, which lists the same limits:
 - **E-mails are not sent.** Activation codes, password-reset links and e-mail notifications are not
   delivered: the code or the link appears on the page instead (and the e-mail is printed in the terminal).
 - **SMS are not sent.** An activation code asked for by SMS also appears on screen.
-- **No notifications on the phone.** Notifications are only kept in the Alerts page of the site.
+- **No notifications on the phone.** Notifications are only kept on the site, under the bell icon.
 - **No online payment.** As in the project concept, the client pays the handyman directly; the site
   only records the final price.
 - **Timed rules run when the site is used.** The 48-hour expiry of requests, the cancellation of
