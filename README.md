@@ -123,8 +123,9 @@ the account.
 **Handyman**: everything a client does (but never on his own listings), plus: declare trades
 with years of experience, request a verification with proofs (diploma, licence, portfolio),
 manage listings (draft / published / unpublished, 1–10 pictures, trade fixed after creation),
-manage one availability calendar, accept or refuse requests within 48 h, start and complete a
-job with the final price, reply once to each review.
+manage one availability calendar (working hours over a period, or one slot on a single day at
+any time and length; slots never overlap), accept or refuse requests within 48 h, start and
+complete a job with the final price, reply once to each review.
 
 **Administrator** (`/backoffice/`): statistics, process verification requests (approve, or
 reject with a reason), process reports, suspend or ban accounts, remove listings and reviews,
@@ -194,8 +195,8 @@ templates/       HTML templates      static/   CSS, fonts, icons, script
 python manage.py test core
 ```
 
-21 tests cover the main rules and the main screens (activation, unique e-mail/phone, 48 h expiry, slot holding,
-changed terms, one review per booking, private proofs, suspension…).
+32 tests cover the main rules and the main screens (activation, unique e-mail/phone, 48 h expiry, slot holding,
+single slots without overlaps, changed terms, one review per booking, private proofs, suspension, Remember me…).
 
 ## 8. Technical notes
 

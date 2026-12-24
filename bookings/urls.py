@@ -15,6 +15,7 @@ urlpatterns = [
     path("<int:pk>/terms/", views.answer_terms, name="answer_terms"),
     path("availability/", views.availability, name="availability"),
     path("availability/add/", views.add_slots, name="add_slots"),
+    path("availability/add-one/", views.add_slot, name="add_slot"),
     path("availability/day-off/", views.day_off, name="day_off"),
     path("availability/slot/<int:pk>/delete/", views.delete_slot, name="delete_slot"),
 ]

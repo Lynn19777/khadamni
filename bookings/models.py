@@ -11,6 +11,12 @@ from django.utils import timezone
 from listings.models import Listing, PricingUnit
 
 
+class TimeSlotQuerySet(models.QuerySet):
+    def overlapping(self, handyman, date, start, end):
+        """Slots of this handyman on that day that share some time with [start, end)."""
+        return self.filter(handyman=handyman, date=date, start_time__lt=end, end_time__gt=start)
+
+
 class TimeSlot(models.Model):
     """A slot of the handyman's single availability calendar (shared by all his listings)."""
 
@@ -18,6 +24,8 @@ class TimeSlot(models.Model):
     date = models.DateField()
     start_time = models.TimeField()
     end_time = models.TimeField()
+
+    objects = TimeSlotQuerySet.as_manager()
 
     class Meta:
         db_table = "time_slot"
