@@ -8,6 +8,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils.encoding import force_bytes
 from django.utils.http import url_has_allowed_host_and_scheme, urlsafe_base64_encode
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
 from core.decorators import signed_in
@@ -21,6 +22,7 @@ from .forms import (ActivationForm, DeleteAccountForm, PasswordResetRequestForm,
 from .models import User
 
 
+@never_cache  # no stale copy with an old security token (Back button, old tabs)
 def sign_up(request):
     if request.user.is_authenticated:
         return redirect("core:home")
@@ -34,6 +36,7 @@ def sign_up(request):
     return render(request, "accounts/sign_up.html", {"form": form})
 
 
+@never_cache  # no stale copy with an old security token (Back button, old tabs)
 def activate(request):
     user = User.objects.filter(pk=request.session.get("activation_user")).first()
     if user is None:
@@ -59,6 +62,7 @@ def activate(request):
     return render(request, "accounts/activate.html", {"form": form, "pending_user": user})
 
 
+@never_cache  # no stale copy with an old security token (Back button, old tabs)
 def sign_in(request):
     if request.user.is_authenticated:
         return redirect("core:home")
@@ -95,6 +99,7 @@ def sign_out(request):
     return redirect("core:home")
 
 
+@never_cache  # no stale copy with an old security token (Back button, old tabs)
 def password_reset(request):
     form = PasswordResetRequestForm(request.POST or None)
     demo_link = None
