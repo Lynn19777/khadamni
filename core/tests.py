@@ -6,7 +6,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase, override_settings
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -383,3 +383,38 @@ class OneSlot(Base):
             "start": "08:00", "end": "14:00", "length": 2})
         times = list(TimeSlot.objects.filter(handyman=self.h, date=self.day).values_list("start_time", "end_time"))
         self.assertEqual(times, [(dt.time(8, 30), dt.time(9, 30)), (dt.time(10), dt.time(12)), (dt.time(12), dt.time(14))])
+
+
+class StaleForms(Base):
+    """A form loaded before signing in or out (old tab, Back button) reloads with a message, not a bare 403."""
+
+    def token(self, c, url):
+        import re
+        return re.search(rb'name="csrfmiddlewaretoken" value="([^"]+)"', c.get(url).content).group(1).decode()
+
+    def sign_in(self, c, token, email="h@t.tn", **extra):
+        return c.post(reverse("accounts:login"), {"csrfmiddlewaretoken": token, "identifier": email,
+                                                    "password": "pw-123456!"}, **extra)
+
+    def test_sign_in_pages_are_not_kept_by_the_browser(self):
+        for name in ("accounts:login", "accounts:sign_up", "accounts:password_reset"):
+            self.assertIn("no-store", self.client.get(reverse(name))["Cache-Control"])
+
+    def test_sign_in_from_an_old_tab_reloads_the_page(self):
+        c = Client(enforce_csrf_checks=True)
+        page = reverse("accounts:login") + "?next=/bookings/"
+        old_tab = self.token(c, page)
+        self.assertEqual(self.sign_in(c, self.token(c, page), "c@t.tn").status_code, 302)  # other tab
+        c.post(reverse("accounts:logout"), {"csrfmiddlewaretoken": self.token(c, "/")})
+        r = self.sign_in(c, old_tab, HTTP_REFERER="http://testserver" + page)
+        self.assertRedirects(r, page, fetch_redirect_response=False)
+        r = c.get(page)
+        self.assertContains(r, "This page was out of date")
+        self.assertEqual(self.sign_in(c, self.token(c, page)).status_code, 302)  # the reloaded page works
+
+    def test_without_the_cookie_the_message_mentions_cookies(self):
+        c = Client(enforce_csrf_checks=True)
+        r = c.post(reverse("accounts:login"), {"identifier": "h@t.tn", "password": "x"},
+                   HTTP_REFERER="https://evil.example/")
+        self.assertRedirects(r, "/", fetch_redirect_response=False)  # never sent to another site
+        self.assertContains(c.get("/"), "security cookie")

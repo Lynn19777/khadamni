@@ -195,12 +195,15 @@ templates/       HTML templates      static/   CSS, fonts, icons, script
 python manage.py test core
 ```
 
-32 tests cover the main rules and the main screens (activation, unique e-mail/phone, 48 h expiry, slot holding,
-single slots without overlaps, changed terms, one review per booking, private proofs, suspension, Remember me…).
+35 tests cover the main rules and the main screens (activation, unique e-mail/phone, 48 h expiry, slot holding,
+single slots without overlaps, changed terms, one review per booking, private proofs, suspension, Remember me,
+out-of-date forms…).
 
 ## 8. Technical notes
 
 - Django 5.2; SQLite locally, PostgreSQL on Render (read from `DATABASE_URL`).
+- Sign-in pages are never cached, and a form sent with an out-of-date security token (CSRF), from an old tab
+  or after the Back button, reloads with a message instead of Django's 403 page (`core.views.csrf_failure`).
 - In production: Gunicorn serves the app, WhiteNoise the static files (compressed, cache-busting names).
 - No CSS framework: the interface is a hand-written stylesheet, the icons and illustrations are
   hand-drawn SVG. Fonts (Bitter, Source Sans 3, Anonymous Pro, under the SIL Open Font License) are bundled.
