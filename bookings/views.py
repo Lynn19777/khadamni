@@ -4,13 +4,14 @@ from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from core.decorators import handyman_required, signed_in
 from listings.models import Listing
 
-from .forms import BookingForm, CompleteForm, DayOffForm, ReasonForm, SlotGeneratorForm
+from .forms import BookingForm, CompleteForm, DayOffForm, ReasonForm, SingleSlotForm, SlotGeneratorForm
 from .models import Booking, TimeSlot
 from .services import BookingManager
 
@@ -142,14 +143,15 @@ def answer_terms(request, pk):
 
 
 # --- « Manage availability calendar » -----------------------------------------
-@handyman_required
-def availability(request):
+def _week_of(day):
+    """Which page of the week view (0 = this week) shows that day."""
     today = timezone.localdate()
-    try:
-        week = int(request.GET.get("week", 0))
-    except ValueError:
-        week = 0
-    week = max(0, min(week, 8))
+    return max(0, (day - (today - dt.timedelta(days=today.weekday()))).days // 7)
+
+
+def _availability_page(request, week=0, one=None):
+    today = timezone.localdate()
+    week = max(0, min(week, SingleSlotForm.WEEKS_AHEAD))
     monday = today - dt.timedelta(days=today.weekday()) + dt.timedelta(weeks=week)
     days = [monday + dt.timedelta(days=i) for i in range(7)]
     slots = (TimeSlot.objects.filter(handyman=request.user, date__in=days)
@@ -159,12 +161,45 @@ def availability(request):
         b = next((x for x in s.bookings.all() if x.status in Booking.ACTIVE_STATUSES), None)
         s.current = b
         by_day[s.date].append(s)
+    if one is None:
+        try:
+            day = dt.date.fromisoformat(request.GET.get("day", ""))
+        except ValueError:
+            day = today + dt.timedelta(days=1)
+        one = SingleSlotForm(request.user, initial={"date": day, "start": dt.time(9, 0), "end": dt.time(11, 0)})
     gen = SlotGeneratorForm(initial={"date_from": today, "date_to": today + dt.timedelta(days=13)})
     return render(request, "bookings/availability.html", {
-        "days": [(d, by_day[d]) for d in days], "week": week, "today": today, "gen": gen,
+        "days": [(d, by_day[d]) for d in days], "week": week, "today": today, "gen": gen, "one": one,
+        "last_week": SingleSlotForm.WEEKS_AHEAD,
         "dayoff": DayOffForm(initial={"date": today + dt.timedelta(days=1)}),
         "upcoming": TimeSlot.objects.filter(handyman=request.user, date__gte=today).count(),
     })
+
+
+@handyman_required
+def availability(request):
+    try:
+        week = int(request.GET.get("week", 0))
+    except ValueError:
+        week = 0
+    return _availability_page(request, week)
+
+
+@handyman_required
+@require_POST
+def add_slot(request):
+    """Add one slot on one day, at any time and of any length."""
+    form = SingleSlotForm(request.user, request.POST)
+    if not form.is_valid():
+        try:
+            week = int(request.POST.get("week", 0))
+        except ValueError:
+            week = 0
+        return _availability_page(request, week, one=form)
+    d = form.cleaned_data
+    TimeSlot.objects.create(handyman=request.user, date=d["date"], start_time=d["start"], end_time=d["end"])
+    messages.success(request, f"Slot added on {d['date']:%A %d %B}, {d['start']:%H:%M}–{d['end']:%H:%M}.")
+    return redirect(f"{reverse('bookings:availability')}?week={_week_of(d['date'])}")
 
 
 @handyman_required
@@ -176,20 +211,25 @@ def add_slots(request):
             messages.error(request, " ".join(errs))
         return redirect("bookings:availability")
     d = form.cleaned_data
-    created = 0
+    created = skipped = 0
     day = d["date_from"]
     while day <= d["date_to"]:
         if day.weekday() in d["weekdays"]:
             t = dt.datetime.combine(day, d["start"])
             end = dt.datetime.combine(day, d["end"])
             while t + dt.timedelta(hours=d["length"]) <= end:
-                _, made = TimeSlot.objects.get_or_create(
-                    handyman=request.user, date=day, start_time=t.time(),
-                    defaults={"end_time": (t + dt.timedelta(hours=d["length"])).time()})
-                created += made
+                s, e = t.time(), (t + dt.timedelta(hours=d["length"])).time()
+                if TimeSlot.objects.overlapping(request.user, day, s, e).exists():
+                    skipped += 1  # keeps the slots he already has, including ones added by hand
+                else:
+                    TimeSlot.objects.create(handyman=request.user, date=day, start_time=s, end_time=e)
+                    created += 1
                 t += dt.timedelta(hours=d["length"])
         day += dt.timedelta(days=1)
-    messages.success(request, f"{created} new slot(s) added to your calendar.")
+    msg = f"{created} new slot(s) added to your calendar."
+    if skipped:
+        msg += f" {skipped} skipped because they overlap slots you already have."
+    messages.success(request, msg)
     return redirect("bookings:availability")
 
 

@@ -7,7 +7,7 @@
     <div><h1>Availability calendar</h1><p>One calendar for all your listings, so nobody can book you twice at the same time. {{ upcoming }} slot{{ upcoming|pluralize }} from today.</p></div>
     <div class="actions">
       {% if week > 0 %}<a class="btn ghost small" href="?week={{ week|add:'-1' }}">← Previous week</a>{% endif %}
-      <a class="btn ghost small" href="?week={{ week|add:'1' }}">Next week →</a>
+      {% if week < last_week %}<a class="btn ghost small" href="?week={{ week|add:'1' }}">Next week →</a>{% endif %}
     </div>
   </div>
   <div class="legend" style="margin-bottom:12px"><span><i style="border-color:var(--olive);background:var(--olive-wash)"></i>Free</span><span><i style="border-color:var(--ochre);background:var(--ochre-wash)"></i>Held by a pending request</span><span><i style="border-color:var(--slate);background:var(--slate-wash)"></i>Booked</span></div>
@@ -24,6 +24,7 @@
               {% if day >= today %}<form method="post" action="{% url 'bookings:delete_slot' s.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button title="Remove this slot">×</button></form>{% endif %}</div>
           {% endif %}
         {% empty %}<span class="tiny faint" style="padding:4px">day off</span>{% endfor %}
+        {% if day >= today %}<a class="add-one" href="?week={{ week }}&amp;day={{ day|date:'Y-m-d' }}#one-slot" title="Add one slot on {{ day|date:'l j F' }}">+ Add a slot</a>{% endif %}
       </div>
     </div>
     {% endfor %}
@@ -36,12 +37,23 @@
       <div class="row c3">{% include "partials/field.html" with f=gen.start %}{% include "partials/field.html" with f=gen.end %}{% include "partials/field.html" with f=gen.length %}</div>
       <button class="btn">Add the slots</button>
     </form>
-    <form class="sheet flat" method="post" action="{% url 'bookings:day_off' %}" novalidate>{% csrf_token %}
-      <h3>Take a day off</h3>
-      <p class="small muted">Removes the free slots of that day. Booked slots stay until you cancel the booking.</p>
-      {% include "partials/field.html" with f=dayoff.date %}
-      <button class="btn ghost">Mark as day off</button>
-    </form>
+    <div>
+      <form class="sheet" id="one-slot" method="post" action="{% url 'bookings:add_slot' %}" novalidate>{% csrf_token %}
+        <h3>Add one slot</h3>
+        <p class="small muted">A single slot on one day, at any time and of any length.</p>
+        <input type="hidden" name="week" value="{{ week }}">
+        {% include "partials/errors.html" with form=one %}
+        {% include "partials/field.html" with f=one.date %}
+        <div class="row">{% include "partials/field.html" with f=one.start %}{% include "partials/field.html" with f=one.end %}</div>
+        <button class="btn">Add this slot</button>
+      </form>
+      <form class="sheet flat" method="post" action="{% url 'bookings:day_off' %}" novalidate>{% csrf_token %}
+        <h3>Take a day off</h3>
+        <p class="small muted">Removes the free slots of that day. Booked slots stay until you cancel the booking.</p>
+        {% include "partials/field.html" with f=dayoff.date %}
+        <button class="btn ghost">Mark as day off</button>
+      </form>
+    </div>
   </div>
 </div>
 {% endblock %}

@@ -44,19 +44,28 @@ class CompleteForm(forms.Form):
                                      max_digits=8, decimal_places=2)
 
 
+def date_input():
+    # <input type="date"> only accepts ISO dates; the en-GB format (24/12/2026) would leave it empty
+    return forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"})
+
+
+def time_input():
+    return forms.TimeInput(format="%H:%M", attrs={"type": "time"})
+
+
 WEEKDAYS = [(0, "Mon"), (1, "Tue"), (2, "Wed"), (3, "Thu"), (4, "Fri"), (5, "Sat"), (6, "Sun")]
 
 
 class SlotGeneratorForm(forms.Form):
     """Working days and hours → slots in the single calendar."""
 
-    date_from = forms.DateField(label="From", widget=forms.DateInput(attrs={"type": "date"}))
-    date_to = forms.DateField(label="To", widget=forms.DateInput(attrs={"type": "date"}))
+    date_from = forms.DateField(label="From", widget=date_input())
+    date_to = forms.DateField(label="To", widget=date_input())
     weekdays = forms.TypedMultipleChoiceField(label="Working days", choices=WEEKDAYS, coerce=int,
                                               widget=forms.CheckboxSelectMultiple, initial=[0, 1, 2, 3, 4, 5])
     start = forms.TimeField(label="Day starts at", initial=dt.time(8, 0),
-                            widget=forms.TimeInput(attrs={"type": "time"}))
-    end = forms.TimeField(label="Day ends at", initial=dt.time(17, 0), widget=forms.TimeInput(attrs={"type": "time"}))
+                            widget=time_input())
+    end = forms.TimeField(label="Day ends at", initial=dt.time(17, 0), widget=time_input())
     length = forms.TypedChoiceField(label="Length of a slot", coerce=int, initial=2,
                                     choices=[(1, "1 hour"), (2, "2 hours"), (3, "3 hours"), (4, "4 hours")])
 
@@ -75,5 +84,52 @@ class SlotGeneratorForm(forms.Form):
         return d
 
 
+class SingleSlotForm(forms.Form):
+    """One slot on one day, at any time and of any length."""
+
+    WEEKS_AHEAD = 8  # same horizon as the week view of the calendar
+
+    date = forms.DateField(label="Day", widget=date_input())
+    start = forms.TimeField(label="Starts at", widget=time_input())
+    end = forms.TimeField(label="Ends at", widget=time_input())
+
+    def __init__(self, handyman, *args, **kwargs):
+        kwargs.setdefault("auto_id", "one_%s")  # the page has other forms with date/start/end fields
+        super().__init__(*args, **kwargs)
+        self.handyman = handyman
+
+    @classmethod
+    def last_day(cls):
+        today = timezone.localdate()
+        return today - dt.timedelta(days=today.weekday()) + dt.timedelta(weeks=cls.WEEKS_AHEAD, days=6)
+
+    def clean(self):
+        d = super().clean()
+        day, start, end = d.get("date"), d.get("start"), d.get("end")
+        if not (day and start and end):
+            return d
+        now = timezone.localtime()
+        if day < now.date():
+            self.add_error("date", "Pick today or a later day.")
+        elif day > self.last_day():
+            self.add_error("date", f"You can plan up to {self.WEEKS_AHEAD} weeks ahead.")
+        elif day == now.date() and start <= now.time():
+            self.add_error("start", "This time has already passed today.")
+        if start >= end:
+            self.add_error("end", "The slot must end after it starts.")
+        elif dt.datetime.combine(day, end) - dt.datetime.combine(day, start) < dt.timedelta(minutes=15):
+            self.add_error("end", "A slot lasts at least 15 minutes.")
+        if not self.errors:
+            clash = TimeSlot.objects.overlapping(self.handyman, day, start, end).first()
+            if clash:
+                raise forms.ValidationError(
+                    f"This overlaps your slot {clash.start_time:%H:%M}–{clash.end_time:%H:%M} on that day.")
+        return d
+
+
 class DayOffForm(forms.Form):
-    date = forms.DateField(label="Day off", widget=forms.DateInput(attrs={"type": "date"}))
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("auto_id", "off_%s")
+        super().__init__(*args, **kwargs)
+
+    date = forms.DateField(label="Day off", widget=date_input())

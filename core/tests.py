@@ -326,3 +326,60 @@ class RememberMe(Base):
         r = self.client.post(reverse("accounts:logout"))
         self.assertEqual(r.cookies[settings.SESSION_COOKIE_NAME].value, "")
         self.assertNotEqual(self.client.get(reverse("accounts:profile")).status_code, 200)
+
+
+class OneSlot(Base):
+    """A handyman adds a single slot on one day, at any time and of any length."""
+
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(self.h)
+        self.day = self.slot.date  # already holds 10:00 to 12:00
+
+    def add(self, day, start, end):
+        return self.client.post(reverse("bookings:add_slot"), {"date": day, "start": start, "end": end, "week": 0})
+
+    def test_adds_one_slot_of_any_length(self):
+        r = self.add(self.day, "14:30", "15:15")
+        self.assertEqual(r.status_code, 302)
+        s = TimeSlot.objects.get(handyman=self.h, date=self.day, start_time=dt.time(14, 30))
+        self.assertEqual(s.end_time, dt.time(15, 15))
+        self.assertTrue(s.is_free())
+        page = self.client.get(r.url)
+        self.assertContains(page, "14:30")
+        self.assertContains(page, "Slot added on")
+
+    def test_refuses_an_overlap_and_keeps_what_was_typed(self):
+        r = self.add(self.day, "11:00", "13:00")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "This overlaps your slot 10:00–12:00 on that day.")
+        self.assertContains(r, 'value="13:00"')
+        self.assertFalse(TimeSlot.objects.filter(handyman=self.h, start_time=dt.time(11)).exists())
+        self.assertEqual(self.add(self.day, "12:00", "13:00").status_code, 302)  # touching is fine
+
+    def test_refuses_past_times_wrong_order_and_far_dates(self):
+        yesterday = timezone.localdate() - dt.timedelta(days=1)
+        self.assertContains(self.add(yesterday, "09:00", "10:00"), "Pick today or a later day.")
+        self.assertContains(self.add(self.day, "16:00", "15:00"), "The slot must end after it starts.")
+        self.assertContains(self.add(self.day, "16:00", "16:10"), "A slot lasts at least 15 minutes.")
+        far = timezone.localdate() + dt.timedelta(weeks=12)
+        self.assertContains(self.add(far, "09:00", "10:00"), "You can plan up to 8 weeks ahead.")
+        self.assertEqual(TimeSlot.objects.filter(handyman=self.h).count(), 1)
+
+    def test_only_handymen_can_add_slots(self):
+        self.client.force_login(self.c)
+        self.add(self.day, "14:00", "15:00")
+        self.assertFalse(TimeSlot.objects.filter(start_time=dt.time(14)).exists())
+
+    def test_day_link_prefills_the_form(self):
+        r = self.client.get(reverse("bookings:availability") + f"?day={self.day:%Y-%m-%d}")
+        self.assertContains(r, f'value="{self.day:%Y-%m-%d}"')
+        self.assertContains(r, "+ Add a slot")
+
+    def test_working_hours_skip_slots_added_by_hand(self):
+        self.add(self.day, "08:30", "09:30")
+        self.client.post(reverse("bookings:add_slots"), {
+            "date_from": self.day, "date_to": self.day, "weekdays": [self.day.weekday()],
+            "start": "08:00", "end": "14:00", "length": 2})
+        times = list(TimeSlot.objects.filter(handyman=self.h, date=self.day).values_list("start_time", "end_time"))
+        self.assertEqual(times, [(dt.time(8, 30), dt.time(9, 30)), (dt.time(10), dt.time(12)), (dt.time(12), dt.time(14))])
