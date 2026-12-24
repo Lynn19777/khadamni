@@ -3,6 +3,7 @@ import datetime as dt
 import tempfile
 from decimal import Decimal
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
@@ -286,3 +287,16 @@ class KhadamniScreens(Base):
         self.assertTrue(AdminAction.objects.filter(action_type="report closed").exists())
         self.client.post(reverse("backoffice:trades"), {"name": "Roofer", "icon": "builder"})
         self.assertTrue(Trade.objects.filter(name="Roofer").exists())
+
+
+class DemoNotice(TestCase):
+    def test_demo_page_and_banner(self):
+        home = self.client.get("/")
+        self.assertContains(home, "What is limited?")
+        page = self.client.get("/demo/")
+        self.assertContains(page, "E-mails are not sent.")
+        self.assertContains(page, "khadamni2026")
+
+    @override_settings(KHADAMNI={**settings.KHADAMNI, "SHOW_DEMO_CODES": False})
+    def test_no_banner_outside_demo_mode(self):
+        self.assertNotContains(self.client.get("/"), "What is limited?")

@@ -185,6 +185,15 @@ input[type=file] { font: inherit; font-size: .92rem; }
 .flash .error { background: var(--brick-wash); border-color: #e2bcae; color: var(--danger); }
 .flash .error::before { content: "×"; }
 .demo-code { border: 1.5px dashed var(--ochre); background: var(--ochre-wash); padding: 10px 14px; border-radius: var(--r); font-size: .92rem; }
+.demo-banner { background: var(--ochre-wash); border-bottom: 1.5px dashed var(--ochre); color: var(--ink-2);
+  font-size: .86rem; padding: 7px 16px; text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; }
+.demo-banner b { font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; font-size: .78rem; color: var(--ochre); }
+.demo-banner a { color: var(--brick); font-weight: 600; }
+.bo-main > .demo-banner { margin: -8px 0 18px; border: 1.5px dashed var(--ochre); border-radius: var(--r); }
+.limits { list-style: none; padding: 0; margin: 0; }
+.limits li { padding: 12px 0; border-bottom: 1px dashed var(--rule); }
+.limits li:last-child { border-bottom: 0; }
+.limits b { display: block; color: var(--ink); margin-bottom: 2px; }
 .demo-code b { font-family: var(--mono); font-size: 1.2rem; letter-spacing: .2em; }
 
 /* ---------- home ---------- */

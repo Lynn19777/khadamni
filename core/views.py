@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.db.models import Count, Q
 from django.shortcuts import render
 
@@ -20,6 +21,11 @@ def home(request):
         "trades": trades, "recent": recent, "top": top, "governorates": GOVERNORATES,
         "listing_count": Listing.objects.visible().count(),
     })
+
+
+def demo(request):
+    """What the demo version does not do, with the demo accounts to try."""
+    return render(request, "core/demo.html", {"on_render": settings.ON_RENDER})
 
 
 def not_found(request, exception=None):

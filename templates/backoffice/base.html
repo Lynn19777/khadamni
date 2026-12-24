@@ -24,6 +24,7 @@
     <div class="me">{% avatar user 32 %}<span>{{ user.full_name }}<br><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="linkbtn">Sign out</button></form></span></div>
   </aside>
   <main class="bo-main">
+    {% if SHOW_DEMO_CODES %}<div class="demo-banner" role="note"><span><b>Demo version</b> · no real e-mails, SMS or phone notifications · test data can be reset</span> <a href="{% url 'core:demo' %}">What is limited?</a></div>{% endif %}
     {% if messages %}<ul class="flash" style="margin-top:0">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
     {% block content %}{% endblock %}
   </main>
