@@ -97,7 +97,7 @@ class Booking(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"Booking {self.reference} – {self.listing}"
+        return f"Booking {self.reference}: {self.listing}"
 
     def get_absolute_url(self):
         return reverse("bookings:detail", args=[self.pk])

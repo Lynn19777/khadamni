@@ -55,7 +55,7 @@ class Notification(models.Model):
         self.save()
         if self.channel == self.Channel.EMAIL and self.user.email:
             send_mail(
-                subject=f"Khadamni – {self.get_type_display()}",
+                subject=f"Khadamni: {self.get_type_display()}",
                 message=self.content,
                 from_email=None,
                 recipient_list=[self.user.email],

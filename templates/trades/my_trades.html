@@ -12,7 +12,7 @@
         <div>
           <b style="font-family:var(--serif);font-size:1.08rem">{{ q.trade.name }}</b> <span class="small muted">· {{ q.years_of_experience }} year{{ q.years_of_experience|pluralize }} of experience</span><br>
           {% with r=q.last_request %}
-            {% if q.verification_status == 'pending' %}<span class="small">Request sent {{ r.submitted_at|date:"j M Y" }} with {{ r.documents.count }} proof{{ r.documents.count|pluralize }} — an administrator is checking it.</span>
+            {% if q.verification_status == 'pending' %}<span class="small">Request sent {{ r.submitted_at|date:"j M Y" }} with {{ r.documents.count }} proof{{ r.documents.count|pluralize }}. An administrator is checking it.</span>
             {% elif q.verification_status == 'rejected' %}<span class="small" style="color:var(--danger)">Rejected on {{ r.processed_at|date:"j M Y" }}: “{{ r.rejection_reason }}”</span>
             {% elif q.verification_status == 'verified' %}<span class="small muted">Verified on {{ r.processed_at|date:"j M Y" }}.</span>
             {% else %}<span class="small muted">Send a diploma, a licence or photos of past work to get this trade verified.</span>{% endif %}

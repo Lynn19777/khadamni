@@ -8,7 +8,7 @@
   <form class="sheet" method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
     {% include "partials/errors.html" %}
     <table class="ledger" style="margin-bottom:16px">
-      <thead><tr><th style="width:42%">Kind of proof</th><th>File (PDF, JPG, PNG — 5 MB max)</th></tr></thead>
+      <thead><tr><th style="width:42%">Kind of proof</th><th>File (PDF, JPG or PNG, 5 MB max)</th></tr></thead>
       <tbody>{% for kind, f in form.rows %}<tr><td>{{ kind }}{% for e in kind.errors %}<div class="err">{{ e }}</div>{% endfor %}</td><td>{{ f }}{% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}</td></tr>{% endfor %}</tbody>
     </table>
     <div class="note slate"><p>Accepted: an official diploma or training certificate, a professional licence, or a portfolio of past work. Only you and the administrators can open these files.</p></div>
@@ -17,7 +17,7 @@
   {% if previous %}
   <h3 style="margin-top:26px">Previous requests</h3>
   <table class="ledger"><thead><tr><th>Sent</th><th>Status</th><th>Reason</th></tr></thead><tbody>
-  {% for r in previous %}<tr><td>{{ r.submitted_at|date:"j M Y" }}</td><td>{{ r|status_tag }}</td><td class="small">{{ r.rejection_reason|default:"—" }}</td></tr>{% endfor %}
+  {% for r in previous %}<tr><td>{{ r.submitted_at|date:"j M Y" }}</td><td>{{ r|status_tag }}</td><td class="small">{{ r.rejection_reason|default:"None" }}</td></tr>{% endfor %}
   </tbody></table>{% endif %}
   </div>
 </div>

@@ -20,7 +20,7 @@
         <h3>{{ b.listing.title }}</h3>
         <span class="small muted">{% if side == 'jobs' %}{{ b.client.full_name }}{% else %}{{ b.listing.handyman.full_name }}{% endif %} · {{ b.time_slot.start_time|time:"H:i" }}–{{ b.time_slot.end_time|time:"H:i" }} · <span class="mono">{{ b.reference }}</span></span>
         {% if b.status == 'pending' and side == 'jobs' %}<br><span class="deadline">⏳ answer within {{ b.hours_left }} h</span>{% endif %}
-        {% if b.status == 'awaiting_confirmation' and side == 'mine' %}<br><span class="deadline">The terms changed — your answer is needed</span>{% endif %}
+        {% if b.status == 'awaiting_confirmation' and side == 'mine' %}<br><span class="deadline">The terms changed: your answer is needed</span>{% endif %}
       </div>
       <div>{{ b|status_tag }}</div>
     </a>

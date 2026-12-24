@@ -66,7 +66,7 @@ class Qualification(models.Model):
         ordering = ["trade__name"]
 
     def __str__(self):
-        return f"{self.handyman} – {self.trade}"
+        return f"{self.handyman}, {self.trade}"
 
     def is_verified(self):
         return self.verification_status == self.VerificationStatus.VERIFIED
@@ -101,7 +101,7 @@ class VerificationRequest(models.Model):
         ordering = ["-submitted_at"]
 
     def __str__(self):
-        return f"Request #{self.pk} – {self.qualification}"
+        return f"Request #{self.pk}: {self.qualification}"
 
     def approve(self, admin):
         from notifications.models import Notification, notify

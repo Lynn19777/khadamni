@@ -64,6 +64,6 @@ def qs(context, **kwargs):
 @register.filter
 def money(v):
     if v is None:
-        return "—"
+        return "not set"
     v = float(v)
     return f"{v:,.0f} TND".replace(",", " ") if v == int(v) else f"{v:,.2f} TND".replace(",", " ")

@@ -1,4 +1,4 @@
-// Khadamni — small progressive enhancements. Every page works without this file.
+// Khadamni: small progressive enhancements. Every page works without this file.
 document.addEventListener("DOMContentLoaded", () => {
   // Listing gallery: click a thumbnail to show it big
   document.querySelectorAll("[data-gallery]").forEach((g) => {

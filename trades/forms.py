@@ -28,7 +28,7 @@ class VerificationRequestForm(forms.Form):
         for i in range(self.ROWS):
             self.fields[f"type_{i}"] = forms.ChoiceField(
                 label="Kind of proof", required=False,
-                choices=[("", "—")] + list(ProofDocument.ProofType.choices))
+                choices=[("", "Choose…")] + list(ProofDocument.ProofType.choices))
             self.fields[f"file_{i}"] = forms.FileField(label="File", required=False)
 
     def rows(self):
