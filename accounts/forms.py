@@ -108,6 +108,8 @@ class ActivationForm(forms.Form):
 class SignInForm(forms.Form):
     identifier = forms.CharField(label="E-mail or phone number")
     password = forms.CharField(label="Password", widget=forms.PasswordInput, strip=False)
+    remember = forms.BooleanField(label="Remember me", required=False,
+                                  help_text="Stay signed in on this device for 30 days, until you sign out.")
 
 
 class ProfileForm(forms.ModelForm):

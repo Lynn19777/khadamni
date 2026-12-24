@@ -11,6 +11,7 @@
       {% include "partials/errors.html" %}
       {% include "partials/field.html" with f=form.identifier %}
       {% include "partials/field.html" with f=form.password %}
+      {% include "partials/field.html" with f=form.remember %}
       <div class="actions" style="justify-content:space-between">
         <button class="btn">Sign in</button>
         <a class="small" href="{% url 'accounts:password_reset' %}">Forgot your password?</a>
