@@ -370,18 +370,18 @@ class Command(BaseCommand):
         # verification proofs shown in the back-office are created in _verification_history
         # reports
         Report.objects.create(reporter=users["karim.trabelsi@demo.tn"], target_type="message", target_id=spam.pk,
-                              reason="Spam or advertising — asks for my card number.", status="closed",
+                              reason="Spam or advertising: asks for my card number.", status="closed",
                               decision="user_suspended", closed_at=now - dt.timedelta(days=10), processed_by=admin,
                               created_at=now - dt.timedelta(days=11))
         Report.objects.create(reporter=C["sarra"], target_type="listing", target_id=L[13].pk,
-                              reason="Fake or misleading — the price shown is much lower than what he asked on the phone.",
+                              reason="Fake or misleading: the price shown is much lower than what he asked on the phone.",
                               created_at=now - dt.timedelta(days=1, hours=5))
         Report.objects.create(reporter=users["sami.gharbi@demo.tn"], target_type="review",
                               target_id=completed[4][1].pk,
-                              reason="Something else — the client agreed I would come back to clean, the review is unfair.",
+                              reason="Something else: the client agreed I would come back to clean, the review is unfair.",
                               created_at=now - dt.timedelta(hours=20))
         Report.objects.create(reporter=C["youssef"], target_type="user", target_id=users["anis.bouazizi@demo.tn"].pk,
-                              reason="Asks to pay outside the agreed price — wanted a deposit in cash before coming.",
+                              reason="Asks to pay outside the agreed price: wanted a deposit in cash before coming.",
                               created_at=now - dt.timedelta(hours=6))
 
         # notifications
@@ -405,9 +405,9 @@ class Command(BaseCommand):
 
         for days, kind, details in [(150, "trade added", "Interior decorator"), (40, "verification approved", "Mohamed Ben Salah verified as Plumber"),
                                     (32, "verification approved", "Karim Trabelsi verified as Electrician"),
-                                    (10, "account suspended", "Fake Offers (spam.account@demo.tn) – spam in the chat"),
+                                    (10, "account suspended", "Fake Offers (spam.account@demo.tn): spam in the chat"),
                                     (10, "report closed", "Report #1: User suspended"),
-                                    (5, "verification rejected", "Anis Bouazizi – Tile installer: the photos don't show tiling work")]:
+                                    (5, "verification rejected", "Anis Bouazizi, Tile installer: the photos don't show tiling work")]:
             AdminAction.objects.create(admin=admin, action_type=kind, details=details,
                                        performed_at=now - dt.timedelta(days=days))
 

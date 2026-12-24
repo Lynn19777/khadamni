@@ -28,7 +28,7 @@
         <div class="field"><label>Photos <span class="faint small" style="font-weight:400">(optional, up to 5)</span></label>{{ form.photos }}<div class="photo-grid" data-preview style="margin-top:10px"></div>{% for e in form.photos.errors %}<div class="err">{{ e }}</div>{% endfor %}</div>
       </div>
       <div class="sheet flat">
-        <p class="small" style="margin-top:0">The request stays <b>pending</b> and the slot is held for you while {{ listing.handyman.first_name }} answers — within 48 hours. Payment is made directly to the handyman after the job.</p>
+        <p class="small" style="margin-top:0">The request stays <b>pending</b> and the slot is held for you while {{ listing.handyman.first_name }} answers, within 48 hours. Payment is made directly to the handyman after the job.</p>
         <button class="btn brick block" {% if not form.free_slots %}disabled{% endif %}>Send my booking request</button>
       </div>
     </div>

@@ -35,7 +35,7 @@ def report(request, target_type, target_id):
     if request.method == "POST" and form.is_valid():
         reason = form.cleaned_data["kind"]
         if form.cleaned_data["details"]:
-            reason += f" — {form.cleaned_data['details']}"
+            reason += f": {form.cleaned_data['details']}"
         Report.objects.create(reporter=request.user, target_type=target_type, target_id=target_id, reason=reason)
         messages.success(request, "Thank you. An administrator will look at your report.")
         nxt = request.POST.get("next") or "core:home"

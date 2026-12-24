@@ -1,4 +1,4 @@
-# Khadamni — handyman booking platform (Django prototype)
+# Khadamni: handyman booking platform (Django prototype)
 
 Khadamni helps clients find a qualified handyman in Tunisia, book a free slot in his calendar,
 chat with him, and review the job. Handymen publish listings, manage one availability calendar
@@ -85,23 +85,23 @@ terminal), because no real e-mail or SMS is sent.
 
 ## 3. What each actor can do
 
-**Visitor** — browse and search listings (trade, governorate, city, price range, rating,
+**Visitor**: browse and search listings (trade, governorate, city, price range, rating,
 verified only), view a listing and the handyman's public profile with reviews. Booking,
 contacting, reviewing or reporting asks him to sign in.
 
-**Client** — everything a visitor does, plus: sign up with an activation code, book a listing
+**Client**: everything a visitor does, plus: sign up with an activation code, book a listing
 (choose a free slot, address, problem, photos), cancel with a reason, accept or refuse changed
 terms, chat with handymen (text and pictures), review a completed job (1–5 stars, once),
 report a listing, a user, a message or a review, edit the profile, reset the password, delete
 the account.
 
-**Handyman** — everything a client does (but never on his own listings), plus: declare trades
+**Handyman**: everything a client does (but never on his own listings), plus: declare trades
 with years of experience, request a verification with proofs (diploma, licence, portfolio),
 manage listings (draft / published / unpublished, 1–10 pictures, trade fixed after creation),
 manage one availability calendar, accept or refuse requests within 48 h, start and complete a
 job with the final price, reply once to each review.
 
-**Administrator** (`/backoffice/`) — statistics, process verification requests (approve, or
+**Administrator** (`/backoffice/`): statistics, process verification requests (approve, or
 reject with a reason), process reports, suspend or ban accounts, remove listings and reviews,
 manage trades (add, rename, deactivate). Every action is written to the actions log.
 
@@ -175,6 +175,6 @@ changed terms, one review per booking, private proofs, suspension…).
 - Django 5.2; SQLite locally, PostgreSQL on Render (read from `DATABASE_URL`).
 - In production: Gunicorn serves the app, WhiteNoise the static files (compressed, cache-busting names).
 - No CSS framework: the interface is a hand-written stylesheet, the icons and illustrations are
-  hand-drawn SVG. Fonts (Bitter, Source Sans 3, Anonymous Pro — SIL Open Font License) are bundled.
+  hand-drawn SVG. Fonts (Bitter, Source Sans 3, Anonymous Pro, under the SIL Open Font License) are bundled.
 - E-mails are printed in the terminal and SMS are written to the log (simulated gateway).
 - The demo pictures are illustrations generated for the prototype, not real photos.

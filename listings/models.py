@@ -169,4 +169,4 @@ class Photo(models.Model):
         ordering = ["position", "id"]
 
     def __str__(self):
-        return f"Picture {self.position} – {self.listing}"
+        return f"Picture {self.position}: {self.listing}"

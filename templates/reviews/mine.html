@@ -3,7 +3,7 @@
 {% block content %}
 <div class="wrap page">
   {% include "partials/space_nav.html" %}
-  <div class="page-head"><div><h1>Reviews about my work</h1><p>{% stars profile.average_rating profile.review_count %} — you can reply once to each review.</p></div></div>
+  <div class="page-head"><div><h1>Reviews about my work</h1><p>{% stars profile.average_rating profile.review_count %} · you can reply once to each review.</p></div></div>
   <div class="sheet" style="padding-top:4px">
   {% for r in reviews %}
     <div class="review">

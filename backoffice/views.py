@@ -95,7 +95,7 @@ def verification_detail(request, pk):
             else:
                 vr.reject(request.user, reason)
                 AdminAction.log(request.user, "verification rejected",
-                                f"{vr.qualification.handyman} – {vr.qualification.trade}: {reason}")
+                                f"{vr.qualification.handyman}, {vr.qualification.trade}: {reason}")
                 messages.info(request, "Request rejected. The handyman can send a new one.")
                 return redirect("backoffice:verifications")
     history = vr.qualification.verification_requests.exclude(pk=vr.pk)
@@ -184,7 +184,7 @@ def _set_status(admin, user, status, reason):
         BookingManager.cancel_all_for_suspended(user, f"Account {status} by the moderation team.")
         notify(user, Notification.Type.ACCOUNT, f"Your account was {status}. Reason: {reason}",
                channels=("email",))
-    AdminAction.log(admin, f"account {status}", f"{user.full_name} ({user.email}) – {reason}")
+    AdminAction.log(admin, f"account {status}", f"{user.full_name} ({user.email}): {reason}")
 
 
 # --- Remove listing or review ----------------------------------------------------

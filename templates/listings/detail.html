@@ -22,7 +22,7 @@
       <p class="small muted">Updated {{ listing.updated_at|date:"j F Y" }}{% if user.is_authenticated and not owner %} · <a class="report-link" href="{% url 'moderation:report' 'listing' listing.pk %}?next={{ request.path }}">Report this listing</a>{% endif %}</p>
       <h2 style="margin-top:28px">What clients say about {{ listing.handyman.first_name }}</h2>
       <div class="sheet flat" style="padding-top:6px;padding-bottom:6px">
-        {% for r in reviews %}{% include "reviews/_review.html" %}{% empty %}<p class="muted" style="margin:14px 0">No review yet — be the first after your job.</p>{% endfor %}
+        {% for r in reviews %}{% include "reviews/_review.html" %}{% empty %}<p class="muted" style="margin:14px 0">No review yet. Be the first after your job.</p>{% endfor %}
       </div>
       {% if others %}<h2 style="margin-top:28px">Other listings by {{ listing.handyman.first_name }}</h2>
       <div class="cards">{% for l in others %}{% include "listings/_card.html" %}{% endfor %}</div>{% endif %}

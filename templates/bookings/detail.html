@@ -62,7 +62,7 @@
       <div class="sheet" style="border-color:#e1cd9c">
         <h3>The listing's terms changed</h3>
         {% if is_client %}
-          <p class="small">{{ b.listing.handyman.first_name }} changed the description, prices or area of this listing. The booking can't go ahead until you answer — before <b>{{ b.response_deadline|date:"D j M, H:i" }}</b>.</p>
+          <p class="small">{{ b.listing.handyman.first_name }} changed the description, prices or area of this listing. The booking can't go ahead until you answer, at the latest by <b>{{ b.response_deadline|date:"D j M, H:i" }}</b>.</p>
           <div class="note" style="font-size:.88rem;margin-bottom:12px"><p><b>New terms:</b> <span class="mono">{{ b.listing.price_label }}</span><br>{{ b.listing.service_area }}<br>{{ b.listing.description|truncatechars:200 }}</p></div>
           <form method="post" action="{% url 'bookings:answer_terms' b.pk %}">{% csrf_token %}
             <button class="btn olive block" name="answer" value="accept">Accept the new terms</button>

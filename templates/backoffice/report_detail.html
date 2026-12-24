@@ -10,7 +10,7 @@
       <h3>Reported {{ r.get_target_type_display|lower }}</h3>
       {% if not target %}<p class="muted">This content no longer exists.</p>
       {% elif r.target_type == 'listing' %}
-        <p><a href="{% url 'listings:detail' target.pk %}" target="_blank"><b>{{ target.title }}</b> ↗</a> — {{ target.trade.name }}, {{ target.city }} · {{ target|status_tag }}</p><p class="prose small">{{ target.description|truncatechars:500 }}</p>
+        <p><a href="{% url 'listings:detail' target.pk %}" target="_blank"><b>{{ target.title }}</b> ↗</a>, {{ target.trade.name }}, {{ target.city }} · {{ target|status_tag }}</p><p class="prose small">{{ target.description|truncatechars:500 }}</p>
       {% elif r.target_type == 'user' %}
         <p>{% avatar target 36 %} <b>{{ target.full_name }}</b> · {{ target.get_role_display }} · {{ target|status_tag }}</p>
       {% elif r.target_type == 'message' %}
@@ -27,7 +27,7 @@
     <h3>Decision</h3>
     <form method="post">{% csrf_token %}
       <div class="choice-list" style="flex-direction:column;align-items:stretch">
-        <label><input type="radio" name="decision" value="no_action" checked> No action — the content is fine</label>
+        <label><input type="radio" name="decision" value="no_action" checked> No action: the content is fine</label>
         {% if r.target_type != 'user' %}<label><input type="radio" name="decision" value="content_removed"> Remove the {{ r.get_target_type_display|lower }}</label>{% endif %}
         <label><input type="radio" name="decision" value="user_suspended"> Suspend {{ owner.full_name|default:"the owner" }}</label>
       </div>
@@ -35,7 +35,7 @@
     </form>
     <p class="tiny muted" style="margin:10px 0 0">A suspended user can't sign in, his listings are hidden and his active bookings are cancelled.</p>
     {% else %}
-    <h3>Closed</h3><p class="small">{{ r.get_decision_display }} — {{ r.closed_at|date:"j M Y, H:i" }} by {{ r.processed_by.full_name|default:"—" }}</p>
+    <h3>Closed</h3><p class="small">{{ r.get_decision_display }}, {{ r.closed_at|date:"j M Y, H:i" }} by {{ r.processed_by.full_name|default:"an administrator" }}</p>
     {% endif %}
   </div>
 </div>

@@ -95,7 +95,7 @@ def _act(request, pk, fn, ok):
 @require_POST
 def accept(request, pk):
     return _act(request, pk, lambda b: BookingManager.accept_booking(request.user, b),
-                "Booking accepted. The client has been told — you can now discuss the details in the chat.")
+                "Booking accepted. The client has been told, and you can now discuss the details in the chat.")
 
 
 @signed_in()

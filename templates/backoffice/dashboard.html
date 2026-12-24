@@ -35,7 +35,7 @@
   </div>
   <div class="sheet">
     <h3>Latest administrator actions</h3>
-    {% for a in recent_actions %}<p class="small" style="margin:0 0 9px"><span class="mono faint">{{ a.performed_at|date:"j M H:i" }}</span> · <b>{{ a.action_type }}</b> — {{ a.details|truncatechars:70 }}</p>{% empty %}<p class="muted small">No action yet.</p>{% endfor %}
+    {% for a in recent_actions %}<p class="small" style="margin:0 0 9px"><span class="mono faint">{{ a.performed_at|date:"j M H:i" }}</span> · <b>{{ a.action_type }}</b>: {{ a.details|truncatechars:70 }}</p>{% empty %}<p class="muted small">No action yet.</p>{% endfor %}
     <a class="small" href="{% url 'backoffice:log' %}">Full log →</a>
   </div>
 </div>

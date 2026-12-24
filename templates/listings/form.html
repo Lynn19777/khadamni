@@ -35,7 +35,7 @@
         {% for e in form.new_photos.errors %}<div class="err">{{ e }}</div>{% endfor %}
       </div>
       <div class="sheet flat">
-        <p class="privacy">Never write your exact address or phone number in a listing — clients contact you through the chat.</p>
+        <p class="privacy">Never write your exact address or phone number in a listing. Clients contact you through the chat.</p>
         <div class="actions">
           {% if creating or listing.status != 'published' %}<button class="btn brick" name="publish" value="1">Save & publish</button>{% endif %}
           <button class="btn {% if creating or listing.status != 'published' %}ghost{% else %}brick{% endif %}" name="save" value="1">{% if creating %}Save as draft{% else %}Save changes{% endif %}</button>

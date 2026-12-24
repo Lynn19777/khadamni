@@ -20,7 +20,7 @@ class Review(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"{self.rating}★ – {self.booking.reference}"
+        return f"{self.rating}★, {self.booking.reference}"
 
     @property
     def author(self):
