@@ -5,7 +5,10 @@ from django.contrib import messages
 from django.db.models import Count, Q
 from django.middleware.csrf import REASON_NO_CSRF_COOKIE
 from django.shortcuts import redirect, render
+from django.utils import translation
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
+from django.views.decorators.http import require_POST
 
 from accounts.models import User
 from core.constants import GOVERNORATES
@@ -16,6 +19,7 @@ from trades.models import Trade
 def home(request):
     trades = Trade.objects.filter(active=True).annotate(
         n=Count("listings", filter=Q(listings__in=Listing.objects.visible()))).order_by("-n", "name")
+    trades = sorted(trades, key=lambda t: (-t.n, t.display_name))  # alphabetical in the page's language
     recent = (Listing.objects.visible().with_verification()
               .select_related("handyman__handyman_profile", "trade").prefetch_related("photos")[:6])
     top = (User.objects.filter(role=User.Role.HANDYMAN, status=User.Status.ACTIVE, is_deleted=False,
@@ -33,6 +37,24 @@ def demo(request):
     return render(request, "core/demo.html", {"on_render": settings.ON_RENDER})
 
 
+@require_POST
+def set_language(request):
+    """EN / FR switch: keeps the choice in a cookie and, for a signed-in user, on the account."""
+    lang = request.POST.get("language", "")
+    nxt = request.POST.get("next", "")
+    if not url_has_allowed_host_and_scheme(nxt, {request.get_host()}, require_https=request.is_secure()):
+        nxt = "/"
+    response = redirect(nxt)
+    if lang in dict(settings.LANGUAGES):
+        translation.activate(lang)
+        response.set_cookie(settings.LANGUAGE_COOKIE_NAME, lang, max_age=settings.LANGUAGE_COOKIE_AGE,
+                            samesite=settings.LANGUAGE_COOKIE_SAMESITE, secure=request.is_secure())
+        if request.user.is_authenticated and request.user.language != lang:
+            request.user.language = lang
+            request.user.save(update_fields=["language"])
+    return response
+
+
 def not_found(request, exception=None):
     return render(request, "core/404.html", status=404)
 
@@ -45,11 +67,11 @@ def csrf_failure(request, reason=""):
     from, which now carries a fresh token, and say what happened.
     """
     if reason == REASON_NO_CSRF_COOKIE:
-        messages.error(request, "Your browser didn't send this site's security cookie. "
-                                "Allow cookies for this site, then try again.")
+        messages.error(request, _("Your browser didn't send this site's security cookie. "
+                                  "Allow cookies for this site, then try again."))
     else:
-        messages.info(request, "This page was out of date because you signed in or out in another tab, "
-                               "or came back to an old page. It has been reloaded: please try again.")
+        messages.info(request, _("This page was out of date because you signed in or out in another tab, "
+                                 "or came back to an old page. It has been reloaded: please try again."))
     back = request.META.get("HTTP_REFERER", "")
     if not url_has_allowed_host_and_scheme(back, {request.get_host()}, require_https=request.is_secure()):
         return redirect("/")

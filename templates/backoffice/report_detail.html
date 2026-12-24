@@ -1,41 +1,41 @@
-{% extends "backoffice/base.html" %}{% load kh %}
-{% block title %}Report #{{ r.pk }}{% endblock %}
+{% extends "backoffice/base.html" %}{% load i18n kh %}
+{% block title %}{% blocktranslate trimmed with pk=r.pk %}Report #{{ pk }}{% endblocktranslate %}{% endblock %}
 {% block content %}
-<p class="small"><a href="{% url 'backoffice:reports' %}">← Reports</a></p>
-<div class="page-head"><div><div class="kicker">Report #{{ r.pk }} · {{ r.created_at|date:"j F Y, H:i" }}</div><h1>{{ r.get_target_type_display }} reported by {{ r.reporter.full_name }}</h1></div>{{ r|status_tag }}</div>
+<p class="small"><a href="{% url 'backoffice:reports' %}">{% translate "← Reports" %}</a></p>
+<div class="page-head"><div><div class="kicker">{% blocktranslate trimmed with pk=r.pk created_at=r.created_at|date:"j F Y, H:i" %}Report #{{ pk }} · {{ created_at }}{% endblocktranslate %}</div><h1>{% blocktranslate trimmed with get_target_type_display=r.get_target_type_display full_name=r.reporter.full_name %}{{ get_target_type_display }} reported by {{ full_name }}{% endblocktranslate %}</h1></div>{{ r|status_tag }}</div>
 <div class="grid2" style="grid-template-columns:1.3fr .7fr;align-items:start">
   <div>
-    <div class="sheet"><h3>Reason</h3><p style="margin:0">{{ r.reason }}</p></div>
+    <div class="sheet"><h3>{% translate "Reason" %}</h3><p style="margin:0">{{ r.reason|report_reason }}</p></div>
     <div class="sheet">
-      <h3>Reported {{ r.get_target_type_display|lower }}</h3>
-      {% if not target %}<p class="muted">This content no longer exists.</p>
+      <h3>{% blocktranslate trimmed with get_target_type_display=r.get_target_type_display|lower %}Reported {{ get_target_type_display }}{% endblocktranslate %}</h3>
+      {% if not target %}<p class="muted">{% translate "This content no longer exists." %}</p>
       {% elif r.target_type == 'listing' %}
-        <p><a href="{% url 'listings:detail' target.pk %}" target="_blank"><b>{{ target.title }}</b> ↗</a>, {{ target.trade.name }}, {{ target.city }} · {{ target|status_tag }}</p><p class="prose small">{{ target.description|truncatechars:500 }}</p>
+        <p><a href="{% url 'listings:detail' target.pk %}" target="_blank"><b>{{ target.title }}</b> ↗</a>, {{ target.trade.display_name }}, {{ target.city }} · {{ target|status_tag }}</p><p class="prose small">{{ target.description|truncatechars:500 }}</p>
       {% elif r.target_type == 'user' %}
         <p>{% avatar target 36 %} <b>{{ target.full_name }}</b> · {{ target.get_role_display }} · {{ target|status_tag }}</p>
       {% elif r.target_type == 'message' %}
-        <div class="bubble" style="max-width:none">{{ target.content|default:"[picture]" }}<time>{{ target.sent_at|date:"j M Y H:i" }} · sent by {{ target.sender.full_name }}{% if target.is_removed %} · removed{% endif %}</time></div>
+        <div class="bubble" style="max-width:none">{{ target.content|default:_("[picture]") }}<time>{% blocktranslate trimmed with sent_at=target.sent_at|date:"j M Y H:i" full_name=target.sender.full_name %}{{ sent_at }} · sent by {{ full_name }}{% endblocktranslate %}{% if target.is_removed %} {% translate "· removed" %}{% endif %}</time></div>
       {% else %}
-        <p>{% stars target.rating %} by {{ target.author.full_name }} on {{ target.handyman.full_name }}</p><p>{{ target.comment }}</p>{% if target.is_removed %}<p class="small" style="color:var(--danger)">Already removed.</p>{% endif %}
+        <p>{% stars target.rating %} {% blocktranslate trimmed with full_name=target.author.full_name full_name2=target.handyman.full_name %}by {{ full_name }} on {{ full_name2 }}{% endblocktranslate %}</p><p>{{ target.comment }}</p>{% if target.is_removed %}<p class="small" style="color:var(--danger)">{% translate "Already removed." %}</p>{% endif %}
       {% endif %}
-      {% if owner %}<p class="small muted" style="margin:10px 0 0">Owner: <a href="{% url 'backoffice:user_detail' owner.pk %}">{{ owner.full_name }}</a> ({{ owner.get_status_display|lower }})</p>{% endif %}
+      {% if owner %}<p class="small muted" style="margin:10px 0 0">{% translate "Owner:" %} <a href="{% url 'backoffice:user_detail' owner.pk %}">{{ owner.full_name }}</a> ({{ owner.get_status_display|lower }})</p>{% endif %}
     </div>
-    {% if others %}<div class="sheet flat"><h3>Other reports about the same {{ r.get_target_type_display|lower }}</h3>{% for o in others %}<p class="small" style="margin:0 0 6px">#{{ o.pk }} · {{ o.reason|truncatechars:80 }} {{ o|status_tag }}</p>{% endfor %}</div>{% endif %}
+    {% if others %}<div class="sheet flat"><h3>{% blocktranslate trimmed with get_target_type_display=r.get_target_type_display|lower %}Other reports about the same {{ get_target_type_display }}{% endblocktranslate %}</h3>{% for o in others %}<p class="small" style="margin:0 0 6px">#{{ o.pk }} · {{ o.reason|truncatechars:80 }} {{ o|status_tag }}</p>{% endfor %}</div>{% endif %}
   </div>
   <div class="sheet">
     {% if r.status == 'open' %}
-    <h3>Decision</h3>
+    <h3>{% translate "Decision" %}</h3>
     <form method="post">{% csrf_token %}
       <div class="choice-list" style="flex-direction:column;align-items:stretch">
-        <label><input type="radio" name="decision" value="no_action" checked> No action: the content is fine</label>
-        {% if r.target_type != 'user' %}<label><input type="radio" name="decision" value="content_removed"> Remove the {{ r.get_target_type_display|lower }}</label>{% endif %}
-        <label><input type="radio" name="decision" value="user_suspended"> Suspend {{ owner.full_name|default:"the owner" }}</label>
+        <label><input type="radio" name="decision" value="no_action" checked> {% translate "No action: the content is fine" %}</label>
+        {% if r.target_type != 'user' %}<label><input type="radio" name="decision" value="content_removed"> {% blocktranslate trimmed with get_target_type_display=r.get_target_type_display|lower %}Remove the {{ get_target_type_display }}{% endblocktranslate %}</label>{% endif %}
+        <label><input type="radio" name="decision" value="user_suspended"> {% blocktranslate trimmed with full_name=owner.full_name|default:_("the owner") %}Suspend {{ full_name }}{% endblocktranslate %}</label>
       </div>
-      <button class="btn block" style="margin-top:14px">Close the report</button>
+      <button class="btn block" style="margin-top:14px">{% translate "Close the report" %}</button>
     </form>
-    <p class="tiny muted" style="margin:10px 0 0">A suspended user can't sign in, his listings are hidden and his active bookings are cancelled.</p>
+    <p class="tiny muted" style="margin:10px 0 0">{% translate "A suspended user can't sign in, his listings are hidden and his active bookings are cancelled." %}</p>
     {% else %}
-    <h3>Closed</h3><p class="small">{{ r.get_decision_display }}, {{ r.closed_at|date:"j M Y, H:i" }} by {{ r.processed_by.full_name|default:"an administrator" }}</p>
+    <h3>{% translate "Closed" %}</h3><p class="small">{% blocktranslate trimmed with get_decision_display=r.get_decision_display closed_at=r.closed_at|date:"j M Y, H:i" full_name=r.processed_by.full_name|default:_("an administrator") %}{{ get_decision_display }}, {{ closed_at }} by {{ full_name }}{% endblocktranslate %}</p>
     {% endif %}
   </div>
 </div>

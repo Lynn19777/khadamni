@@ -418,3 +418,76 @@ class StaleForms(Base):
                    HTTP_REFERER="https://evil.example/")
         self.assertRedirects(r, "/", fetch_redirect_response=False)  # never sent to another site
         self.assertContains(c.get("/"), "security cookie")
+
+
+class Languages(Base):
+    """English / French switch: cookie for visitors, saved on the account, notifications per reader."""
+
+    def switch(self, client, lang, next_url="/"):
+        return client.post(reverse("core:set_language"), {"language": lang, "next": next_url})
+
+    def test_visitor_switches_to_french_and_back(self):
+        r = self.switch(self.client, "fr", reverse("listings:search"))
+        self.assertRedirects(r, reverse("listings:search"))
+        self.assertEqual(self.client.cookies[settings.LANGUAGE_COOKIE_NAME].value, "fr")
+        page = self.client.get(reverse("listings:search")).content.decode()
+        self.assertIn('<html lang="fr">', page)
+        self.assertIn("Trouver un artisan", page)
+        self.assertIn("Plombier", page)  # trade names follow the language
+        self.switch(self.client, "en-gb")
+        self.assertIn("Find a handyman", self.client.get(reverse("listings:search")).content.decode())
+
+    def test_browser_language_is_the_default(self):
+        page = Client(HTTP_ACCEPT_LANGUAGE="fr-FR,fr;q=0.9").get("/").content.decode()
+        self.assertIn("Réservez un artisan qualifié", page)
+        self.assertIn("Book a qualified handyman", Client(HTTP_ACCEPT_LANGUAGE="en-US").get("/").content.decode())
+
+    def test_choice_is_saved_on_the_account(self):
+        self.client.force_login(self.c)
+        self.switch(self.client, "fr")
+        self.c.refresh_from_db()
+        self.assertEqual(self.c.language, "fr")
+        other_device = Client()  # no language cookie, English browser: the account wins
+        other_device.force_login(self.c)
+        self.assertIn("Mes réservations", other_device.get(reverse("bookings:list")).content.decode())
+
+    def test_unknown_language_and_outside_next_are_ignored(self):
+        r = self.switch(self.client, "de", "https://evil.example/")
+        self.assertRedirects(r, "/", fetch_redirect_response=False)
+        self.assertNotIn(settings.LANGUAGE_COOKIE_NAME, r.cookies)
+
+    def test_notifications_follow_each_readers_language(self):
+        from django.core import mail
+        from django.utils import translation
+
+        self.c.language = "fr"
+        self.c.save(update_fields=["language"])
+        self.book()
+        b = Booking.objects.get()
+        BookingManager.accept_booking(self.h, b)
+        n = Notification.objects.get(user=self.c, type="booking_accepted", channel="push")
+        with translation.override("fr"):
+            self.assertTrue(n.text.startswith("Hedi H. a accepté votre réservation du"))
+        with translation.override("en-gb"):
+            self.assertTrue(n.text.startswith("Hedi H. accepted your booking for"))
+        # the e-mail copy went out in the client's language, the handyman's in English
+        to_client = [m for m in mail.outbox if m.to == ["c@t.tn"]][-1]
+        self.assertIn("Réservation acceptée", to_client.subject)
+        self.assertIn("a accepté votre réservation", to_client.body)
+        to_handyman = [m for m in mail.outbox if m.to == ["h@t.tn"]][-1]
+        self.assertIn("New booking request", to_handyman.subject)
+
+    def test_french_trade_names_are_searchable(self):
+        self.switch(self.client, "fr")
+        page = self.client.get(reverse("listings:search"), {"q": "plomb"}).content.decode()
+        self.assertIn("Leaks", page)
+
+    def test_every_marked_string_has_a_french_translation(self):
+        from django.utils import translation
+
+        with translation.override("fr"):
+            self.assertEqual(translation.gettext("Sign in"), "Se connecter")
+            self.assertEqual(translation.ngettext("%(n)d review", "%(n)d reviews", 2) % {"n": 2}, "2 avis")
+            self.assertEqual(translation.pgettext("trade", "Rejected"), "Rejeté")
+        po = (settings.BASE_DIR / "locale" / "fr" / "LC_MESSAGES" / "django.po").read_text()
+        self.assertNotIn('msgstr ""\n\n', po.split("\n\n", 1)[1])  # no empty translation after the header

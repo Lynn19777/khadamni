@@ -1,7 +1,10 @@
 from django import template
 from django.templatetags.static import static
 from django.utils.html import format_html
+from django.utils.formats import number_format
 from django.utils.safestring import mark_safe
+from django.utils.timesince import timesince
+from django.utils.translation import gettext, ngettext
 
 register = template.Library()
 
@@ -26,11 +29,12 @@ def stars(value, count=None):
     except (TypeError, ValueError):
         v = 0
     full = int(round(v))
-    html = '<span class="stars" title="{:.1f} / 5">'.format(v)
+    html = '<span class="stars" title="{} / 5">'.format(number_format(v, 1))
     html += "".join('<i class="on">★</i>' if i < full else "<i>★</i>" for i in range(5))
     html += "</span>"
     if count is not None:
-        html += f' <span class="muted small">{v:.1f} · {count} review{"s" if count != 1 else ""}</span>'
+        reviews = ngettext("%(n)d review", "%(n)d reviews", count) % {"n": count}
+        html += f' <span class="muted small">{number_format(v, 1)} · {reviews}</span>'
     return mark_safe(html)
 
 
@@ -64,6 +68,19 @@ def qs(context, **kwargs):
 @register.filter
 def money(v):
     if v is None:
-        return "not set"
+        return gettext("not set")
     v = float(v)
     return f"{v:,.0f} TND".replace(",", " ") if v == int(v) else f"{v:,.2f} TND".replace(",", " ")
+
+
+@register.filter
+def ago(value):
+    """Time since a moment, largest unit only ("2 hours", not "2 hours, 23 minutes")."""
+    return timesince(value, depth=1) if value else ""
+
+
+@register.filter
+def report_reason(text):
+    """A report reason is stored as "English kind: details"; show the kind in the page's language."""
+    kind, sep, rest = (text or "").partition(": ")
+    return gettext(kind) + sep + rest if kind else text

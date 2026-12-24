@@ -15,6 +15,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext_noop as noop
 
 from accounts.models import HandymanProfile, User
 from bookings.models import Booking, BookingPhoto, ListingDescription, TimeSlot
@@ -28,11 +29,13 @@ from trades.models import ProofDocument, Qualification, Trade, VerificationReque
 ASSETS = Path(__file__).resolve().parents[2] / "demo_assets"
 PASSWORD = "khadamni2026"
 
+# Stored in English; Trade.display_name shows them in the page's language (gettext_noop marks them for that)
 TRADES = [
-    ("Carpenter", "carpenter"), ("Electrician", "electrician"), ("Mechanic", "mechanic"), ("Welder", "welder"),
-    ("Ironworker", "ironworker"), ("Interior decorator", "decorator"), ("Plumber", "plumber"),
-    ("House painter", "painter"), ("Glazier", "glazier"), ("Tile installer", "tiler"), ("Builder", "builder"),
-    ("HVAC technician", "hvac"), ("Locksmith", "locksmith"),
+    (noop("Carpenter"), "carpenter"), (noop("Electrician"), "electrician"), (noop("Mechanic"), "mechanic"),
+    (noop("Welder"), "welder"), (noop("Ironworker"), "ironworker"), (noop("Interior decorator"), "decorator"),
+    (noop("Plumber"), "plumber"), (noop("House painter"), "painter"), (noop("Glazier"), "glazier"),
+    (noop("Tile installer"), "tiler"), (noop("Builder"), "builder"), (noop("HVAC technician"), "hvac"),
+    (noop("Locksmith"), "locksmith"),
 ]
 
 HANDYMEN = [
@@ -386,21 +389,38 @@ class Command(BaseCommand):
 
         # notifications
         N = Notification.Type
+        # Same English patterns as the app, so each reader sees them in their own language
         notes = [
-            (users["mohamed.bensalah@demo.tn"], N.BOOKING_REQUEST, f"New booking request from Amira K. for “{L[1].title}”. Please answer within 48 hours.", pend.get_absolute_url(), 3),
-            (users["mohamed.bensalah@demo.tn"], N.NEW_MESSAGE, "New message from Amira K.: About 8 years. I sent a booking request…", c1.get_absolute_url(), 2),
-            (C["omar"], N.LISTING_CHANGED, f"The terms of “{L[8].title}” changed. Your booking {hold.reference} is on hold until you accept or refuse the new terms.", hold.get_absolute_url(), 5),
-            (C["ines"], N.BOOKING_ACCEPTED, f"Mohamed B. accepted your booking for {acc_today.time_slot}.", acc_today.get_absolute_url(), 60),
-            (C["amira"], N.BOOKING_COMPLETED, "The job is completed. Final price: 70 TND. You can now rate Karim T.", "/bookings/", 30),
-            (users["walid.mansouri@demo.tn"], N.TERMS_ANSWER, "Your listing change put 1 booking on hold.", hold.get_absolute_url(), 6),
-            (C["amira"], N.NEW_MESSAGE, "New message from Mohamed B.: I saw it, thank you. I'll confirm today…", c1.get_absolute_url(), 1),
-            (C["amira"], N.BOOKING_ACCEPTED, "Karim T. accepted your booking for the kitchen ceiling lights.", "/bookings/", 140),
-            (C["amira"], N.REMINDER, "Reminder: your appointment with Karim T. is tomorrow.", "/bookings/", 900),
-            (C["amira"], N.BOOKING_STARTED, "Yassine C. has started the job.", "/bookings/", 14000),
-            (users["anis.bouazizi@demo.tn"], N.VERIFICATION, "Your verification request for “Tile installer” was rejected: the photos don't show tiling work.", "/trades/mine/", 2000),
+            (users["mohamed.bensalah@demo.tn"], N.BOOKING_REQUEST,
+             noop("New booking request from %(name)s for “%(title)s” on %(slot)s. Please answer within 48 hours."),
+             {"name": "Amira K.", "title": L[1].title, "slot": str(pend.time_slot)}, pend.get_absolute_url(), 3),
+            (users["mohamed.bensalah@demo.tn"], N.NEW_MESSAGE, noop("New message from %(name)s: %(text)s"),
+             {"name": "Amira K.", "text": "About 8 years. I sent a booking request…"}, c1.get_absolute_url(), 2),
+            (C["omar"], N.LISTING_CHANGED,
+             noop("The terms of “%(title)s” changed. Your booking %(ref)s is on hold "
+                  "until you accept or refuse the new terms."),
+             {"title": L[8].title, "ref": hold.reference}, hold.get_absolute_url(), 5),
+            (C["ines"], N.BOOKING_ACCEPTED, noop("%(name)s accepted your booking for %(slot)s."),
+             {"name": "Mohamed B.", "slot": str(acc_today.time_slot)}, acc_today.get_absolute_url(), 60),
+            (C["amira"], N.BOOKING_COMPLETED,
+             noop("The job is completed. Final price: %(price)s TND. You can now rate %(name)s."),
+             {"price": "70", "name": "Karim T."}, "/bookings/", 30),
+            (users["walid.mansouri@demo.tn"], N.TERMS_ANSWER, noop("Your listing change put %(n)s booking on hold."),
+             {"n": "1"}, hold.get_absolute_url(), 6),
+            (C["amira"], N.NEW_MESSAGE, noop("New message from %(name)s: %(text)s"),
+             {"name": "Mohamed B.", "text": "I saw it, thank you. I'll confirm today…"}, c1.get_absolute_url(), 1),
+            (C["amira"], N.BOOKING_ACCEPTED, noop("%(name)s accepted your booking for the kitchen ceiling lights."),
+             {"name": "Karim T."}, "/bookings/", 140),
+            (C["amira"], N.REMINDER, noop("Reminder: your appointment with %(name)s is tomorrow."),
+             {"name": "Karim T."}, "/bookings/", 900),
+            (C["amira"], N.BOOKING_STARTED, noop("%(name)s has started the job."), {"name": "Yassine C."},
+             "/bookings/", 14000),
+            (users["anis.bouazizi@demo.tn"], N.VERIFICATION,
+             noop("Your verification request for “%(trade)s” was rejected: %(reason)s"),
+             {"trade": "Tile installer", "reason": noop("the photos don't show tiling work.")}, "/trades/mine/", 2000),
         ]
-        for u, t, content, link, minutes in notes:
-            Notification.objects.create(user=u, type=t, content=content, link=link,
+        for u, t, content, params, link, minutes in notes:
+            Notification.objects.create(user=u, type=t, content=content, params=params, link=link,
                                         sent_at=now - dt.timedelta(minutes=minutes))
 
         for days, kind, details in [(150, "trade added", "Interior decorator"), (40, "verification approved", "Mohamed Ben Salah verified as Plumber"),

@@ -1,9 +1,9 @@
-{% load static %}
+{% load i18n static %}
 <aside class="auth-art">
   <div>
     <div class="kicker" style="color:#d58a6f">khadamni</div>
-    <h2>{{ art_title|default:"Good work starts with the right hands." }}</h2>
-    <p>{{ art_text|default:"Clients find verified handymen near them. Handymen fill their calendar with jobs they can actually do." }}</p>
+    <h2>{% if art_title %}{{ art_title }}{% else %}{% translate "Good work starts with the right hands." %}{% endif %}</h2>
+    <p>{% if art_text %}{{ art_text }}{% else %}{% translate "Clients find verified handymen near them. Handymen fill their calendar with jobs they can actually do." %}{% endif %}</p>
   </div>
   <img class="door" src="{% static 'img/door-dark.svg' %}" alt="">
 </aside>

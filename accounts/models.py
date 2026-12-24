@@ -6,6 +6,7 @@ from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, Permis
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext, gettext_lazy as _, gettext_noop
 
 from core.constants import GOVERNORATE_CHOICES
 
@@ -45,33 +46,35 @@ class User(AbstractBaseUser, PermissionsMixin):
     """
 
     class Role(models.TextChoices):
-        CLIENT = "client", "Client"
-        HANDYMAN = "handyman", "Handyman"
-        ADMIN = "admin", "Administrator"
+        CLIENT = "client", _("Client")
+        HANDYMAN = "handyman", _("Handyman")
+        ADMIN = "admin", _("Administrator")
 
     class Status(models.TextChoices):  # AccountStatus
-        INACTIVE = "inactive", "Inactive"
-        ACTIVE = "active", "Active"
-        SUSPENDED = "suspended", "Suspended"
-        BANNED = "banned", "Banned"
+        INACTIVE = "inactive", _("Inactive")
+        ACTIVE = "active", _("Active")
+        SUSPENDED = "suspended", _("Suspended")
+        BANNED = "banned", _("Banned")
 
     class ActivationChannel(models.TextChoices):
-        EMAIL = "email", "By e-mail"
-        SMS = "sms", "By SMS"
+        EMAIL = "email", _("By e-mail")
+        SMS = "sms", _("By SMS")
 
-    first_name = models.CharField("first name", max_length=60)
-    last_name = models.CharField("last name", max_length=60)
-    email = models.EmailField("e-mail", unique=True)
-    phone = models.CharField("phone number", max_length=20, unique=True)
-    governorate = models.CharField("governorate", max_length=40, choices=GOVERNORATE_CHOICES)
-    city = models.CharField("city", max_length=60)
-    role = models.CharField("role", max_length=10, choices=Role.choices, default=Role.CLIENT)
-    status = models.CharField("status", max_length=10, choices=Status.choices, default=Status.INACTIVE)
+    first_name = models.CharField(_("first name"), max_length=60)
+    last_name = models.CharField(_("last name"), max_length=60)
+    email = models.EmailField(_("e-mail"), unique=True)
+    phone = models.CharField(_("phone number"), max_length=20, unique=True)
+    governorate = models.CharField(_("governorate"), max_length=40, choices=GOVERNORATE_CHOICES)
+    city = models.CharField(_("city"), max_length=60)
+    role = models.CharField(_("role"), max_length=10, choices=Role.choices, default=Role.CLIENT)
+    status = models.CharField(_("status"), max_length=10, choices=Status.choices, default=Status.INACTIVE)
     activation_channel = models.CharField(max_length=5, choices=ActivationChannel.choices,
                                           default=ActivationChannel.EMAIL)
-    created_at = models.DateTimeField("created at", default=timezone.now)
+    created_at = models.DateTimeField(_("created at"), default=timezone.now)
     is_staff = models.BooleanField(default=False)
     is_deleted = models.BooleanField(default=False)
+    # Language picked with the EN / FR switch (empty: the browser's language)
+    language = models.CharField(_("language"), max_length=10, choices=settings.LANGUAGES, blank=True)
 
     objects = UserManager()
 
@@ -81,7 +84,7 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     class Meta:
         db_table = "user"
-        verbose_name = "user"
+        verbose_name = _("user")
         ordering = ["-created_at"]
 
     def __str__(self):
@@ -90,10 +93,14 @@ class User(AbstractBaseUser, PermissionsMixin):
     # --- helpers --------------------------------------------------------------
     @property
     def full_name(self):
+        if self.is_deleted:
+            return gettext("Deleted account")
         return f"{self.first_name} {self.last_name}".strip()
 
     @property
     def short_name(self):
+        if self.is_deleted:
+            return gettext("Deleted account")
         return f"{self.first_name} {self.last_name[:1]}." if self.last_name else self.first_name
 
     @property
@@ -146,8 +153,9 @@ class User(AbstractBaseUser, PermissionsMixin):
         notify(
             self,
             Notification.Type.ACTIVATION,
-            f"Your Khadamni activation code: {self.activation_code()}",
+            gettext_noop("Your Khadamni activation code: %(code)s"),
             channels=(self.activation_channel,),
+            params={"code": self.activation_code()},
         )
 
     def activate(self):
@@ -160,7 +168,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         from listings.models import Listing
 
         for booking in Booking.objects.active_for_user(self):
-            booking.cancel_booking(by=self, reason="The account was deleted by its owner.")
+            booking.cancel_booking(by=self, reason=gettext_noop("The account was deleted by its owner."))
         Listing.objects.filter(handyman=self).exclude(status=Listing.Status.DELETED).update(
             status=Listing.Status.DELETED)
         self.first_name = "Deleted"
@@ -177,7 +185,7 @@ class HandymanProfile(models.Model):
     """Attributes of the Handyman class (bio, averageRating, reviewCount)."""
 
     user = models.OneToOneField(User, on_delete=models.CASCADE, primary_key=True, related_name="handyman_profile")
-    bio = models.TextField("about me", blank=True)
+    bio = models.TextField(_("about me"), blank=True)
     average_rating = models.FloatField(default=0)
     review_count = models.PositiveIntegerField(default=0)
 

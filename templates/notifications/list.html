@@ -1,17 +1,17 @@
-{% extends "base.html" %}
-{% block title %}Notifications{% endblock %}
+{% extends "base.html" %}{% load i18n kh %}
+{% block title %}{% translate "Notifications" %}{% endblock %}
 {% block content %}
 <div class="wrap-narrow page">
-  <div class="page-head"><div><h1>Notifications</h1><p>Booking updates, messages, verification results and reminders.</p></div>
-  <form method="post" action="{% url 'notifications:mark_all' %}">{% csrf_token %}<button class="btn ghost small">Mark all as read</button></form></div>
+  <div class="page-head"><div><h1>{% translate "Notifications" %}</h1><p>{% translate "Booking updates, messages, verification results and reminders." %}</p></div>
+  <form method="post" action="{% url 'notifications:mark_all' %}">{% csrf_token %}<button class="btn ghost small">{% translate "Mark all as read" %}</button></form></div>
   <div class="sheet flat" style="padding:0">
     {% for n in items %}
     <a class="notif{% if not n.is_read %} unread{% endif %}" href="{% url 'notifications:open' n.pk %}">
       <span class="dot"></span>
-      <span style="flex:1"><span class="tiny mono muted" style="text-transform:uppercase;letter-spacing:.1em">{{ n.get_type_display }}</span><br>{{ n.content }}</span>
-      <span class="tiny mono faint nowrap">{{ n.sent_at|timesince }} ago</span>
+      <span style="flex:1"><span class="tiny mono muted" style="text-transform:uppercase;letter-spacing:.1em">{{ n.get_type_display }}</span><br>{{ n.text }}</span>
+      <span class="tiny mono faint nowrap">{% blocktranslate trimmed with sent_at=n.sent_at|ago %}{{ sent_at }} ago{% endblocktranslate %}</span>
     </a>
-    {% empty %}<div class="empty" style="border:0"><p>Nothing new.</p></div>{% endfor %}
+    {% empty %}<div class="empty" style="border:0"><p>{% translate "Nothing new." %}</p></div>{% endfor %}
   </div>
 </div>
 {% endblock %}

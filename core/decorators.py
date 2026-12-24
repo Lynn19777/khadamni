@@ -3,9 +3,10 @@ from functools import wraps
 from django.contrib import messages
 from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import PermissionDenied
+from django.utils.translation import gettext_lazy as _
 
 
-def signed_in(message="Please sign in to do that."):
+def signed_in(message=_("Please sign in to do that.")):
     """Like login_required, but tells the visitor why they have to sign in."""
 
     def deco(view):
@@ -23,7 +24,7 @@ def signed_in(message="Please sign in to do that."):
 
 def handyman_required(view):
     @wraps(view)
-    @signed_in("Please sign in to your handyman account.")
+    @signed_in(_("Please sign in to your handyman account."))
     def wrapper(request, *args, **kwargs):
         if not request.user.is_handyman:
             raise PermissionDenied
@@ -34,7 +35,7 @@ def handyman_required(view):
 
 def admin_required(view):
     @wraps(view)
-    @signed_in("The back-office is for administrators.")
+    @signed_in(_("The back-office is for administrators."))
     def wrapper(request, *args, **kwargs):
         if not request.user.is_admin:
             raise PermissionDenied

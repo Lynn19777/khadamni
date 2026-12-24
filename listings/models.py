@@ -6,15 +6,16 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext, gettext_lazy as _
 
 from core.constants import GOVERNORATE_CHOICES
 from trades.models import Qualification, Trade
 
 
 class PricingUnit(models.TextChoices):
-    PER_JOB = "per_job", "per job"
-    PER_HOUR = "per_hour", "per hour"
-    PER_M2 = "per_m2", "per m²"
+    PER_JOB = "per_job", _("per job")
+    PER_HOUR = "per_hour", _("per hour")
+    PER_M2 = "per_m2", _("per m²")
 
 
 class ListingQuerySet(models.QuerySet):
@@ -40,10 +41,10 @@ class Listing(models.Model):
     """A listing published by a handyman for one of his declared trades."""
 
     class Status(models.TextChoices):  # ListingStatus
-        DRAFT = "draft", "Draft"
-        PUBLISHED = "published", "Published"
-        UNPUBLISHED = "unpublished", "Unpublished"
-        DELETED = "deleted", "Deleted"
+        DRAFT = "draft", _("Draft")
+        PUBLISHED = "published", _("Published")
+        UNPUBLISHED = "unpublished", _("Unpublished")
+        DELETED = "deleted", _("Deleted")
 
     # Changing one of these puts pending/accepted bookings on hold until the client agrees
     SUBSTANTIAL_FIELDS = ("description", "governorate", "city", "radius_km", "min_price", "max_price", "pricing_unit")
@@ -52,14 +53,14 @@ class Listing(models.Model):
 
     handyman = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="listings")
     trade = models.ForeignKey(Trade, on_delete=models.PROTECT, related_name="listings")
-    title = models.CharField("title", max_length=120)
-    description = models.TextField("work specification")
-    governorate = models.CharField("governorate", max_length=40, choices=GOVERNORATE_CHOICES)
-    city = models.CharField("city", max_length=60)
-    radius_km = models.PositiveSmallIntegerField("radius (km)", default=10)
-    min_price = models.DecimalField("minimum price (TND)", max_digits=8, decimal_places=2)
-    max_price = models.DecimalField("maximum price (TND)", max_digits=8, decimal_places=2)
-    pricing_unit = models.CharField("pricing unit", max_length=10, choices=PricingUnit.choices,
+    title = models.CharField(_("title"), max_length=120)
+    description = models.TextField(_("work specification"))
+    governorate = models.CharField(_("governorate"), max_length=40, choices=GOVERNORATE_CHOICES)
+    city = models.CharField(_("city"), max_length=60)
+    radius_km = models.PositiveSmallIntegerField(_("radius (km)"), default=10)
+    min_price = models.DecimalField(_("minimum price (TND)"), max_digits=8, decimal_places=2)
+    max_price = models.DecimalField(_("maximum price (TND)"), max_digits=8, decimal_places=2)
+    pricing_unit = models.CharField(_("pricing unit"), max_length=10, choices=PricingUnit.choices,
                                     default=PricingUnit.PER_JOB)
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.DRAFT)
     created_at = models.DateTimeField(default=timezone.now)
@@ -70,14 +71,14 @@ class Listing(models.Model):
     class Meta:
         db_table = "listing"
         ordering = ["-created_at"]
-        verbose_name = "listing"
+        verbose_name = _("listing")
 
     def __str__(self):
         return self.title
 
     def clean(self):
         if self.min_price is not None and self.max_price is not None and self.min_price > self.max_price:
-            raise ValidationError({"max_price": "The maximum price must be at least the minimum price."})
+            raise ValidationError({"max_price": gettext("The maximum price must be at least the minimum price.")})
 
     def get_absolute_url(self):
         return reverse("listings:detail", args=[self.pk])
@@ -119,7 +120,7 @@ class Listing(models.Model):
     # --- operations of the class diagram ---------------------------------------
     def publish(self):
         if self.photos.count() < settings.KHADAMNI["MIN_LISTING_PHOTOS"]:
-            raise ValidationError("Add at least one picture before publishing the listing.")
+            raise ValidationError(gettext("Add at least one picture before publishing the listing."))
         self.status = self.Status.PUBLISHED
         self.save(update_fields=["status", "updated_at"])
 
@@ -147,7 +148,7 @@ class Listing(models.Model):
     def delete_listing(self):
         """delete(): refused while the listing has active bookings."""
         if self.has_active_bookings():
-            raise ValidationError("This listing has active bookings, so it can't be deleted.")
+            raise ValidationError(gettext("This listing has active bookings, so it can't be deleted."))
         self.status = self.Status.DELETED
         self.save(update_fields=["status", "updated_at"])
 

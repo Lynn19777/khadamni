@@ -8,6 +8,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils.encoding import force_bytes
 from django.utils.http import url_has_allowed_host_and_scheme, urlsafe_base64_encode
+from django.utils import translation
+from django.utils.translation import gettext as _, gettext_noop
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST
 
@@ -30,8 +32,10 @@ def sign_up(request):
     if request.method == "POST" and form.is_valid():
         user = form.save()
         request.session["activation_user"] = user.pk
-        channel = "e-mail" if user.activation_channel == "email" else "SMS"
-        messages.success(request, f"Your account is created. We sent a 6-digit code by {channel}.")
+        if user.activation_channel == "email":
+            messages.success(request, _("Your account is created. We sent a 6-digit code by e-mail."))
+        else:
+            messages.success(request, _("Your account is created. We sent a 6-digit code by SMS."))
         return redirect("accounts:activate")
     return render(request, "accounts/sign_up.html", {"form": form})
 
@@ -40,7 +44,7 @@ def sign_up(request):
 def activate(request):
     user = User.objects.filter(pk=request.session.get("activation_user")).first()
     if user is None:
-        messages.info(request, "Sign in to activate your account.")
+        messages.info(request, _("Sign in to activate your account."))
         return redirect("accounts:login")
     if user.status != User.Status.INACTIVE:
         return redirect("accounts:login")
@@ -48,17 +52,18 @@ def activate(request):
     if request.method == "POST":
         if "resend" in request.POST:
             user.sign_up()
-            messages.info(request, "We sent you a new code.")
+            messages.info(request, _("We sent you a new code."))
             return redirect("accounts:activate")
         if form.is_valid():
             if user.check_activation_code(form.cleaned_data["code"]):
                 user.activate()
                 del request.session["activation_user"]
                 login(request, user, backend="accounts.backends.EmailOrPhoneBackend")
-                notify(user, Notification.Type.ACCOUNT, f"Welcome to Khadamni, {user.first_name}!")
-                messages.success(request, "Your account is active. Welcome!")
+                notify(user, Notification.Type.ACCOUNT, gettext_noop("Welcome to Khadamni, %(name)s!"),
+                       params={"name": user.first_name})
+                messages.success(request, _("Your account is active. Welcome!"))
                 return redirect("listings:my_listings" if user.is_handyman else "core:home")
-            form.add_error("code", "This code isn't right. Check the last message we sent you.")
+            form.add_error("code", _("This code isn't right. Check the last message we sent you."))
     return render(request, "accounts/activate.html", {"form": form, "pending_user": user})
 
 
@@ -72,16 +77,19 @@ def sign_in(request):
         user = EmailOrPhoneBackend().authenticate(request, username=form.cleaned_data["identifier"],
                                                   password=form.cleaned_data["password"])
         if user is None:
-            form.add_error(None, "Wrong e-mail, phone number or password.")
+            form.add_error(None, _("Wrong e-mail, phone number or password."))
         elif user.status == User.Status.INACTIVE:
             request.session["activation_user"] = user.pk
-            messages.info(request, "Your account isn't active yet: enter the code we sent you.")
+            messages.info(request, _("Your account isn't active yet: enter the code we sent you."))
             return redirect("accounts:activate")
         elif user.status in (User.Status.SUSPENDED, User.Status.BANNED):
-            form.add_error(None, f"This account is {user.get_status_display().lower()}. "
-                                 f"You can't sign in. Contact support@khadamni.tn.")
+            form.add_error(None, _("This account is suspended or banned. You can't sign in. "
+                                   "Contact support@khadamni.tn."))
         else:
             login(request, user, backend="accounts.backends.EmailOrPhoneBackend")
+            if not user.language:  # first sign-in since the language switch exists: keep the current one
+                user.language = translation.get_language() or ""
+                user.save(update_fields=["language"])
             # Remember me: keep the sign-in cookie for 30 days; otherwise it ends with the browser
             request.session.set_expiry(settings.SESSION_COOKIE_AGE if form.cleaned_data["remember"] else 0)
             if nxt and url_has_allowed_host_and_scheme(nxt, {request.get_host()}):
@@ -95,7 +103,7 @@ def sign_in(request):
 @require_POST
 def sign_out(request):
     logout(request)
-    messages.info(request, "You are signed out.")
+    messages.info(request, _("You are signed out."))
     return redirect("core:home")
 
 
@@ -110,8 +118,8 @@ def password_reset(request):
             uid = urlsafe_base64_encode(force_bytes(user.pk))
             token = default_token_generator.make_token(user)
             link = request.build_absolute_uri(reverse("accounts:password_reset_confirm", args=[uid, token]))
-            notify(user, Notification.Type.ACCOUNT, f"Reset your Khadamni password here: {link}",
-                   channels=("email",))
+            notify(user, Notification.Type.ACCOUNT, gettext_noop("Reset your Khadamni password here: %(link)s"),
+                   channels=("email",), params={"link": link})
             demo_link = link
         sent = True  # same answer whether the account exists or not
     return render(request, "accounts/password_reset.html", {"form": form, "sent": sent, "demo_link": demo_link})
@@ -122,7 +130,7 @@ class PasswordResetConfirm(auth_views.PasswordResetConfirmView):
     success_url = reverse_lazy("accounts:login")
 
     def form_valid(self, form):
-        messages.success(self.request, "Your password has been changed. You can sign in.")
+        messages.success(self.request, _("Your password has been changed. You can sign in."))
         return super().form_valid(form)
 
 
@@ -133,7 +141,7 @@ def profile(request):
     form = ProfileForm(request.POST or None, instance=request.user)
     if request.method == "POST" and form.is_valid():
         form.save()
-        messages.success(request, "Your profile is saved.")
+        messages.success(request, _("Your profile is saved."))
         return redirect("accounts:profile")
     return render(request, "accounts/profile.html", {"form": form})
 
@@ -145,7 +153,7 @@ def change_password(request):
     if request.method == "POST":
         resp = view(request)
         if resp.status_code == 302:
-            messages.success(request, "Your password has been changed.")
+            messages.success(request, _("Your password has been changed."))
         return resp
     return view(request)
 
@@ -157,12 +165,12 @@ def delete_account(request):
     form = DeleteAccountForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         if not request.user.check_password(form.cleaned_data["password"]):
-            form.add_error("password", "This isn't your password.")
+            form.add_error("password", _("This isn't your password."))
         else:
             user = request.user
             logout(request)
             user.delete_account()
-            messages.info(request, "Your account has been deleted. Your active bookings were cancelled.")
+            messages.info(request, _("Your account has been deleted. Your active bookings were cancelled."))
             return redirect("core:home")
     return render(request, "accounts/delete_account.html", {"form": form})
 
@@ -175,7 +183,7 @@ def handyman_profile(request, pk):
     listings = (Listing.objects.visible().with_verification().filter(handyman=handyman)
                 .select_related("trade").prefetch_related("photos"))
     reviews = (Review.objects.filter(booking__listing__handyman=handyman, is_removed=False)
-               .select_related("booking__client", "booking__listing"))
+               .select_related("booking__client", "booking__listing__trade"))
     return render(request, "accounts/handyman_profile.html", {
         "handyman": handyman, "profile": handyman.handyman_profile,
         "qualifications": handyman.qualifications.select_related("trade"),

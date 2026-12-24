@@ -9,6 +9,10 @@ the level 1 DFD, the class diagram and the two sequence diagrams.
 
 **Live demo:** <https://khadamni-7ikr.onrender.com>. It runs in **demo mode**: see the list below.
 
+**English or French:** the EN / FR switch at the top of every page (and in the back-office menu) changes the
+language of the whole app. A visitor first gets the language of the browser; the choice is then kept in a
+cookie, and on the account once signed in, so it follows the user to other devices.
+
 ## Demo mode: what does not work
 
 The site runs in demo mode (`KHADAMNI_DEMO_MODE=1`, the default). A banner on every page says so
@@ -131,6 +135,10 @@ complete a job with the final price, reply once to each review.
 reject with a reason), process reports, suspend or ban accounts, remove listings and reviews,
 manage trades (add, rename, deactivate). Every action is written to the actions log.
 
+**Everyone** can use the app in English or French (EN / FR switch). Notifications, e-mails and SMS reach each
+user in their own language, so a French-speaking client and an English-speaking handyman can deal with each
+other. What people write themselves (listings, messages, reviews) stays in the language they wrote it in.
+
 ## 4. Business rules that are enforced
 
 - E-mail and phone number are unique; an account is inactive until its code is entered.
@@ -187,6 +195,7 @@ moderation/      reports and the administrators' actions log
 notifications/   in-app, e-mail and SMS notifications
 backoffice/      the administrators' web back-office
 templates/       HTML templates      static/   CSS, fonts, icons, script
+locale/fr/       French translation of the interface (django.po, compiled into django.mo)
 ```
 
 ## 7. Tests
@@ -195,9 +204,9 @@ templates/       HTML templates      static/   CSS, fonts, icons, script
 python manage.py test core
 ```
 
-35 tests cover the main rules and the main screens (activation, unique e-mail/phone, 48 h expiry, slot holding,
+42 tests cover the main rules and the main screens (activation, unique e-mail/phone, 48 h expiry, slot holding,
 single slots without overlaps, changed terms, one review per booking, private proofs, suspension, Remember me,
-out-of-date forms…).
+out-of-date forms, the English / French switch and notifications in each reader's language…).
 
 ## 8. Technical notes
 
@@ -210,4 +219,15 @@ out-of-date forms…).
 - Sign-ins are kept in a signed cookie (Django's `signed_cookies` session engine), so they survive a
   restart of the server; nothing about the session is stored in the database.
 - E-mails are printed in the terminal and SMS are written to the log (simulated gateway).
+- Languages: Django's translation system (`gettext`), with `LocaleMiddleware` for the browser's language and
+  `accounts.middleware.UserLanguageMiddleware` for the language saved on the account. Every visible text is
+  marked in the templates (`{% translate %}`) and the code (`gettext`). Notifications are stored as the English
+  text with its values (`Notification.params`) and translated when they are shown, so switching language
+  also switches past notifications. Trade names are stored in English and shown with `Trade.display_name`.
+  The compiled `locale/fr/LC_MESSAGES/django.mo` is in the repository, so Render needs no extra build step.
+  After changing a text: `python manage.py makemessages -l fr`, translate it in `django.po`, then
+  `python manage.py compilemessages` (both need GNU gettext installed).
+- Performance: list pages load their related rows in the same query (no query per row); the free slots of a
+  listing, the inbox (last message and unread count) and the tab counts each take a single query, and opening
+  a chat marks its messages as read with one update.
 - The demo pictures are illustrations generated for the prototype, not real photos.

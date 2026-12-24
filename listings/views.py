@@ -4,12 +4,14 @@ from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _, ngettext
 from django.views.decorators.http import require_POST
 
 from bookings.models import Booking
 from core.constants import ALL_CITIES
 from core.decorators import handyman_required
 from reviews.models import Review
+from trades.models import Trade
 
 from .forms import ListingForm, SearchForm
 from .models import Listing, Photo
@@ -23,8 +25,11 @@ def search(request):
     if form.is_valid():
         d = form.cleaned_data
         if d.get("q"):
+            # Trade names are matched in the page's language too ("plomb" finds the plumbers in French)
+            words = d["q"].lower()
+            trades = [t.pk for t in Trade.objects.all() if words in t.display_name.lower()]
             qs = qs.filter(Q(title__icontains=d["q"]) | Q(description__icontains=d["q"])
-                           | Q(trade__name__icontains=d["q"]))
+                           | Q(trade__name__icontains=d["q"]) | Q(trade__in=trades))
         if d.get("trade"):
             qs = qs.filter(trade=d["trade"])
         if d.get("governorate"):
@@ -57,13 +62,13 @@ def detail(request, pk):
     if not (visible or owner or admin):
         return render(request, "core/404.html", status=404)
     reviews = (Review.objects.filter(booking__listing__handyman=listing.handyman, is_removed=False)
-               .select_related("booking__client", "booking__listing")[:6])
+               .select_related("booking__client", "booking__listing__trade")[:6])
     return render(request, "listings/detail.html", {
         "listing": listing, "photos": listing.photos.all(), "owner": owner, "reviews": reviews,
         "qualification": listing.qualification, "profile": listing.handyman.handyman_profile,
         "can_book": request.user.is_authenticated and listing.is_bookable_by(request.user),
-        "others": (Listing.objects.visible().filter(handyman=listing.handyman).exclude(pk=pk)
-                   .prefetch_related("photos")[:3]),
+        "others": (Listing.objects.visible().with_verification().filter(handyman=listing.handyman).exclude(pk=pk)
+                   .select_related("handyman__handyman_profile", "trade").prefetch_related("photos")[:3]),
     })
 
 
@@ -97,7 +102,7 @@ def _save_photos(listing, form, request):
 @handyman_required
 def create(request):
     if not request.user.qualifications.exists():
-        messages.info(request, "Declare a trade first: a listing belongs to one of your trades.")
+        messages.info(request, _("Declare a trade first: a listing belongs to one of your trades."))
         return redirect("trades:my_trades")
     form = ListingForm(request.user, request.POST or None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
@@ -110,9 +115,9 @@ def create(request):
             if "publish" in request.POST:
                 listing.publish()
         q = listing.qualification
-        msg = "Your listing is published." if listing.status == Listing.Status.PUBLISHED else "Saved as a draft."
+        msg = _("Your listing is published.") if listing.status == Listing.Status.PUBLISHED else _("Saved as a draft.")
         if q and not q.is_verified():
-            msg += " It shows an “Unverified” label until your trade is verified."
+            msg += " " + _("It shows an “Unverified” label until your trade is verified.")
         messages.success(request, msg)
         return redirect("listings:my_listings")
     return render(request, "listings/form.html", {"form": form, "creating": True})
@@ -134,12 +139,17 @@ def edit(request, pk):
             if "publish" in request.POST and listing.status != Listing.Status.PUBLISHED:
                 listing.publish()
         if result["held"]:
-            messages.warning(request, f"Saved. {result['held']} booking(s) are on hold until the client "
-                                      f"accepts the new terms.")
+            messages.warning(request, ngettext(
+                "Saved. %(n)d booking is on hold until the client accepts the new terms.",
+                "Saved. %(n)d bookings are on hold until the clients accept the new terms.",
+                result["held"]) % {"n": result["held"]})
         elif result["notified"]:
-            messages.success(request, f"Saved. {result['notified']} client(s) were told about the change.")
+            messages.success(request, ngettext(
+                "Saved. %(n)d client was told about the change.",
+                "Saved. %(n)d clients were told about the change.",
+                result["notified"]) % {"n": result["notified"]})
         else:
-            messages.success(request, "Your listing is saved.")
+            messages.success(request, _("Your listing is saved."))
         return redirect("listings:my_listings")
     return render(request, "listings/form.html", {"form": form, "listing": listing, "impacted": impacted,
                                                   "photos": listing.photos.all()})
@@ -152,13 +162,13 @@ def set_status(request, pk, action):
     try:
         if action == "publish":
             listing.publish()
-            messages.success(request, f"“{listing.title}” is published.")
+            messages.success(request, _("“%(title)s” is published.") % {"title": listing.title})
         elif action == "unpublish":
             listing.unpublish()
-            messages.info(request, f"“{listing.title}” is no longer visible. Its bookings stay as they are.")
+            messages.info(request, _("“%(title)s” is no longer visible. Its bookings stay as they are.") % {"title": listing.title})
         elif action == "delete":
             listing.delete_listing()
-            messages.info(request, f"“{listing.title}” is deleted.")
+            messages.info(request, _("“%(title)s” is deleted.") % {"title": listing.title})
     except ValidationError as e:
         messages.error(request, " ".join(e.messages))
     return redirect("listings:my_listings")

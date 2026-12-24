@@ -1,11 +1,11 @@
-{% extends "base.html" %}
-{% block title %}Sign in{% endblock %}
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Sign in" %}{% endblock %}
 {% block content %}
 <div class="auth">
   {% include "accounts/_auth_art.html" %}
   <div class="auth-form"><div class="inner">
-    <h1>Sign in</h1>
-    <p class="muted">Use the e-mail address or the phone number of your account.</p>
+    <h1>{% translate "Sign in" %}</h1>
+    <p class="muted">{% translate "Use the e-mail address or the phone number of your account." %}</p>
     <form method="post" novalidate>{% csrf_token %}
       <input type="hidden" name="next" value="{{ next }}">
       {% include "partials/errors.html" %}
@@ -13,12 +13,12 @@
       {% include "partials/field.html" with f=form.password %}
       {% include "partials/field.html" with f=form.remember %}
       <div class="actions" style="justify-content:space-between">
-        <button class="btn">Sign in</button>
-        <a class="small" href="{% url 'accounts:password_reset' %}">Forgot your password?</a>
+        <button class="btn">{% translate "Sign in" %}</button>
+        <a class="small" href="{% url 'accounts:password_reset' %}">{% translate "Forgot your password?" %}</a>
       </div>
     </form>
     <hr>
-    <p class="small muted">No account yet? <a href="{% url 'accounts:sign_up' %}">Create one</a>, it takes a minute.</p>
+    <p class="small muted">{% translate "No account yet?" %} <a href="{% url 'accounts:sign_up' %}">{% translate "Create one" %}</a>{% translate ", it takes a minute." %}</p>
   </div></div>
 </div>
 {% endblock %}

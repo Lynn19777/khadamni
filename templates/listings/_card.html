@@ -1,17 +1,17 @@
-{% load kh %}
+{% load i18n kh %}
 <a class="card" href="{% url 'listings:detail' l.pk %}">
   <div class="ph">
     {% with c=l.photos.all.0 %}{% if c %}<img src="{{ c.image.url }}" alt="" loading="lazy">{% endif %}{% endwith %}
-    {% if l.is_verified %}<span class="stamp verified">✓ Verified</span>{% else %}<span class="stamp unverified">Unverified</span>{% endif %}
+    {% if l.is_verified %}<span class="stamp verified">{% translate "✓ Verified" %}</span>{% else %}<span class="stamp unverified">{% translate "Unverified" %}</span>{% endif %}
   </div>
   <div class="body">
-    <span class="trade">{% trade_icon l.trade 16 %} {{ l.trade.name }}</span>
+    <span class="trade">{% trade_icon l.trade 16 %} {{ l.trade.display_name }}</span>
     <h3>{{ l.title }}</h3>
-    <span class="where">{{ l.city }}, {{ l.governorate }} · +{{ l.radius_km }} km</span>
+    <span class="where">{% blocktranslate trimmed with city=l.city governorate=l.governorate radius_km=l.radius_km %}{{ city }}, {{ governorate }} · +{{ radius_km }} km{% endblocktranslate %}</span>
     <span class="price">{{ l.min_price|floatformat:0 }}{% if l.max_price != l.min_price %}–{{ l.max_price|floatformat:0 }}{% endif %} TND <small>{{ l.get_pricing_unit_display }}</small></span>
     <div class="foot">
       <span class="who">{% avatar l.handyman 26 %} {{ l.handyman.short_name }}</span>
-      {% with p=l.handyman.handyman_profile %}{% if p.review_count %}<span class="small nowrap"><span class="stars"><i class="on">★</i></span> {{ p.average_rating|floatformat:1 }} <span class="muted">({{ p.review_count }})</span></span>{% else %}<span class="tiny faint">no review yet</span>{% endif %}{% endwith %}
+      {% with p=l.handyman.handyman_profile %}{% if p.review_count %}<span class="small nowrap"><span class="stars"><i class="on">★</i></span> {{ p.average_rating|floatformat:1 }} <span class="muted">({{ p.review_count }})</span></span>{% else %}<span class="tiny faint">{% translate "no review yet" %}</span>{% endif %}{% endwith %}
     </div>
   </div>
 </a>

@@ -2,6 +2,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext
 
 
 class Review(models.Model):
@@ -33,9 +34,9 @@ class Review(models.Model):
     def add_reply(self, text):
         """addReply(): the handyman can reply once to each review."""
         if self.reply:
-            raise ValidationError("You have already replied to this review.")
+            raise ValidationError(gettext("You have already replied to this review."))
         if not text.strip():
-            raise ValidationError("The reply can't be empty.")
+            raise ValidationError(gettext("The reply can't be empty."))
         self.reply = text.strip()
         self.replied_at = timezone.now()
         self.save(update_fields=["reply", "replied_at"])

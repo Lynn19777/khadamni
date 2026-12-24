@@ -5,6 +5,7 @@ from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 
 from core.decorators import handyman_required, signed_in
 
@@ -27,10 +28,11 @@ def declare_trade(request):
     if request.method == "POST" and form.is_valid():
         q = Qualification.objects.create(handyman=request.user, trade=form.cleaned_data["trade"],
                                          years_of_experience=form.cleaned_data["years_of_experience"])
-        messages.success(request, f"“{q.trade}” is added to your trades. Send a proof to get it verified.")
+        messages.success(request, _("“%(trade)s” is added to your trades. Send a proof to get it verified.")
+                         % {"trade": q.trade.display_name})
         return redirect("trades:request_verification", q.pk)
     if request.method == "POST":
-        messages.error(request, "Choose a trade and your years of experience.")
+        messages.error(request, _("Choose a trade and your years of experience."))
     return redirect("trades:my_trades")
 
 
@@ -39,7 +41,7 @@ def request_verification(request, pk):
     """Request trade verification «include» Upload proof documents."""
     q = get_object_or_404(Qualification, pk=pk, handyman=request.user)
     if not q.can_request_verification:
-        messages.info(request, "This trade is already verified or being checked.")
+        messages.info(request, _("This trade is already verified or being checked."))
         return redirect("trades:my_trades")
     form = VerificationRequestForm(request.POST or None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
@@ -49,7 +51,7 @@ def request_verification(request, pk):
                 ProofDocument.objects.create(request=vr, type=kind, file=f, original_name=f.name[:200])
             q.verification_status = Qualification.VerificationStatus.PENDING
             q.save(update_fields=["verification_status"])
-        messages.success(request, "Your request is sent. An administrator will check your proof.")
+        messages.success(request, _("Your request is sent. An administrator will check your proof."))
         return redirect("trades:my_trades")
     return render(request, "trades/request_verification.html", {"q": q, "form": form,
                                                                  "previous": q.verification_requests.all()})

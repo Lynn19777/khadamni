@@ -1,4 +1,5 @@
 """Reference data shared by the whole application."""
+from django.utils.translation import gettext_lazy as _
 
 # The 24 governorates of Tunisia
 GOVERNORATES = [
@@ -29,18 +30,18 @@ ALL_CITIES = sorted({c for cities in CITIES.values() for c in cities})
 
 # Line icons drawn for each trade (static/img/trades/<key>.svg)
 TRADE_ICON_CHOICES = [
-    ("carpenter", "Carpentry"),
-    ("electrician", "Electricity"),
-    ("mechanic", "Mechanics"),
-    ("welder", "Welding"),
-    ("ironworker", "Ironwork"),
-    ("decorator", "Decoration"),
-    ("plumber", "Plumbing"),
-    ("painter", "Painting"),
-    ("glazier", "Glazing"),
-    ("tiler", "Tiling"),
-    ("builder", "Masonry"),
-    ("hvac", "Air conditioning"),
-    ("locksmith", "Locks"),
-    ("generic", "Other"),
+    ("carpenter", _("Carpentry")),
+    ("electrician", _("Electricity")),
+    ("mechanic", _("Mechanics")),
+    ("welder", _("Welding")),
+    ("ironworker", _("Ironwork")),
+    ("decorator", _("Decoration")),
+    ("plumber", _("Plumbing")),
+    ("painter", _("Painting")),
+    ("glazier", _("Glazing")),
+    ("tiler", _("Tiling")),
+    ("builder", _("Masonry")),
+    ("hvac", _("Air conditioning")),
+    ("locksmith", _("Locks")),
+    ("generic", _("Other")),
 ]

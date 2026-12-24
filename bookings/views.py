@@ -2,10 +2,13 @@ import datetime as dt
 
 from django.contrib import messages
 from django.core.exceptions import ValidationError
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.formats import date_format
+from django.utils.text import capfirst
+from django.utils.translation import gettext as _, gettext_lazy, ngettext
 from django.views.decorators.http import require_POST
 
 from core.decorators import handyman_required, signed_in
@@ -16,15 +19,15 @@ from .models import Booking, TimeSlot
 from .services import BookingManager
 
 
-@signed_in("Sign in or create an account to book a handyman.")
+@signed_in(gettext_lazy("Sign in or create an account to book a handyman."))
 def book(request, listing_pk):
     """Book a listing «include» Choose available slot, «extend» Attach photos."""
     listing = get_object_or_404(Listing.objects.select_related("handyman", "trade"), pk=listing_pk)
     if request.user.pk == listing.handyman_id:
-        messages.error(request, "You can't book your own listing.")
+        messages.error(request, _("You can't book your own listing."))
         return redirect(listing)
     if not listing.is_bookable_by(request.user):
-        messages.error(request, "This listing can't be booked right now.")
+        messages.error(request, _("This listing can't be booked right now."))
         return redirect(listing)
     free = BookingManager.get_free_slots(listing)
     form = BookingForm(free, request.POST or None, request.FILES or None)
@@ -35,8 +38,8 @@ def book(request, listing_pk):
         except ValidationError as e:
             messages.error(request, " ".join(e.messages))
             return redirect("bookings:book", listing.pk)
-        messages.success(request, "Your request is sent. The handyman has 48 hours to answer; "
-                                  "the slot is held for you meanwhile.")
+        messages.success(request, _("Your request is sent. The handyman has 48 hours to answer; "
+                                    "the slot is held for you meanwhile."))
         return redirect(booking)
     return render(request, "bookings/book.html", {"listing": listing, "form": form})
 
@@ -56,7 +59,8 @@ def my_bookings(request):
         "closed": [Booking.Status.CANCELLED, Booking.Status.REFUSED, Booking.Status.EXPIRED],
     }
     show = request.GET.get("show", "open")
-    counts = {k: qs.filter(status__in=v).count() for k, v in groups.items()}
+    # the three tab counts in one query
+    counts = qs.aggregate(**{k: Count("id", filter=Q(status__in=v)) for k, v in groups.items()})
     qs = qs.filter(status__in=groups.get(show, groups["open"])).select_related(
         "listing__trade", "listing__handyman", "client", "time_slot").order_by("time_slot__date", "time_slot__start_time")
     if show != "open":
@@ -96,7 +100,7 @@ def _act(request, pk, fn, ok):
 @require_POST
 def accept(request, pk):
     return _act(request, pk, lambda b: BookingManager.accept_booking(request.user, b),
-                "Booking accepted. The client has been told, and you can now discuss the details in the chat.")
+                _("Booking accepted. The client has been told, and you can now discuss the details in the chat."))
 
 
 @signed_in()
@@ -104,7 +108,7 @@ def accept(request, pk):
 def refuse(request, pk):
     reason = request.POST.get("reason", "").strip()
     return _act(request, pk, lambda b: BookingManager.refuse_booking(request.user, b, reason),
-                "Request refused. The slot is free again.")
+                _("Request refused. The slot is free again."))
 
 
 @signed_in()
@@ -112,13 +116,13 @@ def refuse(request, pk):
 def cancel(request, pk):
     reason = request.POST.get("reason", "").strip()
     return _act(request, pk, lambda b: BookingManager.cancel_booking(request.user, b, reason),
-                "The booking is cancelled and the other party has been told.")
+                _("The booking is cancelled and the other party has been told."))
 
 
 @signed_in()
 @require_POST
 def start(request, pk):
-    return _act(request, pk, lambda b: BookingManager.start_job(request.user, b), "Job started. Good work!")
+    return _act(request, pk, lambda b: BookingManager.start_job(request.user, b), _("Job started. Good work!"))
 
 
 @signed_in()
@@ -126,11 +130,11 @@ def start(request, pk):
 def complete(request, pk):
     form = CompleteForm(request.POST)
     if not form.is_valid():
-        messages.error(request, "Enter the final price agreed with the client.")
+        messages.error(request, _("Enter the final price agreed with the client."))
         return redirect("bookings:detail", pk)
     price = form.cleaned_data["final_price"]
     return _act(request, pk, lambda b: BookingManager.complete_job(request.user, b, price),
-                f"Job completed. Final price recorded: {price} TND.")
+                _("Job completed. Final price recorded: %(price)s TND.") % {"price": price})
 
 
 @signed_in()
@@ -138,8 +142,8 @@ def complete(request, pk):
 def answer_terms(request, pk):
     accepted = request.POST.get("answer") == "accept"
     return _act(request, pk, lambda b: BookingManager.answer_new_terms(request.user, b, accepted),
-                "You accepted the new terms: the booking goes on." if accepted
-                else "You refused the new terms: the booking is cancelled.")
+                _("You accepted the new terms: the booking goes on.") if accepted
+                else _("You refused the new terms: the booking is cancelled."))
 
 
 # --- « Manage availability calendar » -----------------------------------------
@@ -198,7 +202,8 @@ def add_slot(request):
         return _availability_page(request, week, one=form)
     d = form.cleaned_data
     TimeSlot.objects.create(handyman=request.user, date=d["date"], start_time=d["start"], end_time=d["end"])
-    messages.success(request, f"Slot added on {d['date']:%A %d %B}, {d['start']:%H:%M}–{d['end']:%H:%M}.")
+    messages.success(request, _("Slot added on %(day)s, %(start)s–%(end)s.") % {
+        "day": date_format(d["date"], "l j F"), "start": f"{d['start']:%H:%M}", "end": f"{d['end']:%H:%M}"})
     return redirect(f"{reverse('bookings:availability')}?week={_week_of(d['date'])}")
 
 
@@ -226,9 +231,11 @@ def add_slots(request):
                     created += 1
                 t += dt.timedelta(hours=d["length"])
         day += dt.timedelta(days=1)
-    msg = f"{created} new slot(s) added to your calendar."
+    msg = ngettext("%(n)d new slot added to your calendar.", "%(n)d new slots added to your calendar.",
+                   created) % {"n": created}
     if skipped:
-        msg += f" {skipped} skipped because they overlap slots you already have."
+        msg += " " + ngettext("%(n)d skipped because it overlaps a slot you already have.",
+                              "%(n)d skipped because they overlap slots you already have.", skipped) % {"n": skipped}
     messages.success(request, msg)
     return redirect("bookings:availability")
 
@@ -239,14 +246,19 @@ def day_off(request):
     form = DayOffForm(request.POST)
     if form.is_valid():
         date = form.cleaned_data["date"]
-        slots = TimeSlot.objects.filter(handyman=request.user, date=date)
-        free = [s for s in slots if not s.bookings.exists()]
-        held = sum(1 for s in slots if s.bookings.filter(status__in=Booking.ACTIVE_STATUSES).exists())
-        for s in free:
-            s.delete()
-        msg = f"{date:%A %d %B} is now a day off ({len(free)} slot(s) removed)."
+        slots = TimeSlot.objects.filter(handyman=request.user, date=date).annotate(
+            n_bookings=Count("bookings"),
+            n_active=Count("bookings", filter=Q(bookings__status__in=Booking.ACTIVE_STATUSES)))
+        free = [s.pk for s in slots if not s.n_bookings]
+        held = sum(1 for s in slots if s.n_active)
+        TimeSlot.objects.filter(pk__in=free).delete()
+        msg = capfirst(ngettext("%(day)s is now a day off (%(n)d slot removed).",
+                       "%(day)s is now a day off (%(n)d slots removed).", len(free)) % {
+            "day": date_format(date, "l j F"), "n": len(free)})
         if held:
-            msg += f" {held} booked slot(s) stay: cancel those bookings first if you can't come."
+            msg += " " + ngettext("%(n)d booked slot stays: cancel that booking first if you can't come.",
+                                  "%(n)d booked slots stay: cancel those bookings first if you can't come.",
+                                  held) % {"n": held}
         messages.info(request, msg)
     return redirect("bookings:availability")
 
@@ -256,8 +268,8 @@ def day_off(request):
 def delete_slot(request, pk):
     slot = get_object_or_404(TimeSlot, pk=pk, handyman=request.user)
     if slot.bookings.exists():
-        messages.error(request, "This slot has a booking, so it stays in your calendar.")
+        messages.error(request, _("This slot has a booking, so it stays in your calendar."))
     else:
         slot.delete()
-        messages.info(request, "Slot removed.")
+        messages.info(request, _("Slot removed."))
     return redirect(request.POST.get("next") or "bookings:availability")

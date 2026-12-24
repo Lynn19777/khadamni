@@ -1,0 +1,3806 @@
+# French translations for Khadamni.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the Khadamni project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Khadamni VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-24 19:53+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: fr\n"
+"Language-Team: fr <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: templates/listings/_card.html:10
+#, python-format
+msgid "%(city)s, %(governorate)s · +%(radius_km)s km"
+msgstr "%(city)s, %(governorate)s · +%(radius_km)s km"
+
+#: templates/backoffice/dashboard.html:9
+#, python-format
+msgid "%(completed)s completed · %(volume)s"
+msgstr "%(completed)s terminées · %(volume)s"
+
+#: bookings/views.py:255
+#, python-format
+msgid "%(day)s is now a day off (%(n)d slot removed)."
+msgid_plural "%(day)s is now a day off (%(n)d slots removed)."
+msgstr[0] "%(day)s est maintenant un jour de repos (%(n)d créneau supprimé)."
+msgstr[1] "%(day)s est maintenant un jour de repos (%(n)d créneaux supprimés)."
+
+#: templates/bookings/detail.html:65
+#, python-format
+msgid "%(first_name)s changed the description, prices or area of this listing. The booking can't go ahead until you answer, at the latest by"
+msgstr "%(first_name)s a modifié la description, les prix ou la zone de cette annonce. La réservation ne peut pas avancer avant votre réponse, au plus tard le"
+
+#: templates/backoffice/report_detail.html:38
+#, python-format
+msgid "%(get_decision_display)s, %(closed_at)s by %(full_name)s"
+msgstr "%(get_decision_display)s, le %(closed_at)s par %(full_name)s"
+
+#: templates/listings/detail.html:33
+#, python-format
+msgid "%(get_pricing_unit_display)s · indicative, the final price is agreed on site"
+msgstr "%(get_pricing_unit_display)s · indicatif, le prix final est convenu sur place"
+
+#: templates/accounts/profile.html:7
+#, python-format
+msgid "%(get_role_display)s since %(created_at)s · %(email)s"
+msgstr "%(get_role_display)s depuis %(created_at)s · %(email)s"
+
+#: templates/backoffice/user_detail.html:5
+#, python-format
+msgid "%(get_role_display)s · joined %(created_at)s"
+msgstr "%(get_role_display)s · inscription le %(created_at)s"
+
+#: templates/backoffice/report_detail.html:5
+#, python-format
+msgid "%(get_target_type_display)s reported by %(full_name)s"
+msgstr "%(get_target_type_display)s · signalement de %(full_name)s"
+
+#: bookings/views.py:259
+#, python-format
+msgid "%(n)d booked slot stays: cancel that booking first if you can't come."
+msgid_plural "%(n)d booked slots stay: cancel those bookings first if you can't come."
+msgstr[0] "%(n)d créneau réservé reste : annulez d'abord cette réservation si vous ne pouvez pas venir."
+msgstr[1] "%(n)d créneaux réservés restent : annulez d'abord ces réservations si vous ne pouvez pas venir."
+
+#: bookings/views.py:234
+#, python-format
+msgid "%(n)d new slot added to your calendar."
+msgid_plural "%(n)d new slots added to your calendar."
+msgstr[0] "%(n)d nouveau créneau ajouté à votre calendrier."
+msgstr[1] "%(n)d nouveaux créneaux ajoutés à votre calendrier."
+
+#: core/templatetags/kh.py:36
+#, python-format
+msgid "%(n)d review"
+msgid_plural "%(n)d reviews"
+msgstr[0] "%(n)d avis"
+msgstr[1] "%(n)d avis"
+
+#: bookings/views.py:237
+#, python-format
+msgid "%(n)d skipped because it overlaps a slot you already have."
+msgid_plural "%(n)d skipped because they overlap slots you already have."
+msgstr[0] "%(n)d ignoré car il chevauche un créneau que vous avez déjà."
+msgstr[1] "%(n)d ignorés car ils chevauchent des créneaux que vous avez déjà."
+
+#: templates/listings/form.html:9
+#, python-format
+msgid "%(n)s booking pending or accepted."
+msgid_plural "%(n)s bookings pending or accepted."
+msgstr[0] "%(n)s réservation en attente ou acceptée."
+msgstr[1] "%(n)s réservations en attente ou acceptées."
+
+#: templates/core/home.html:36
+#, python-format
+msgid "%(n)s listing"
+msgid_plural "%(n)s listings"
+msgstr[0] "%(n)s annonce"
+msgstr[1] "%(n)s annonces"
+
+#: templates/listings/search.html:6
+#, python-format
+msgid "%(n)s listing matches your search"
+msgid_plural "%(n)s listings match your search"
+msgstr[0] "%(n)s annonce correspond à votre recherche"
+msgstr[1] "%(n)s annonces correspondent à votre recherche"
+
+#: templates/listings/my_listings.html:17
+#, python-format
+msgid "%(n)s picture"
+msgid_plural "%(n)s pictures"
+msgstr[0] "%(n)s photo"
+msgstr[1] "%(n)s photos"
+
+#: templates/bookings/availability.html:7
+#, python-format
+msgid "%(n)s slot from today."
+msgid_plural "%(n)s slots from today."
+msgstr[0] "%(n)s créneau à partir d'aujourd'hui."
+msgstr[1] "%(n)s créneaux à partir d'aujourd'hui."
+
+#: templates/reviews/write.html:11
+#, python-format
+msgid "%(n)s star"
+msgid_plural "%(n)s stars"
+msgstr[0] "%(n)s étoile"
+msgstr[1] "%(n)s étoiles"
+
+#: templates/backoffice/dashboard.html:8
+#, python-format
+msgid "%(n)s suspended or banned account"
+msgid_plural "%(n)s suspended or banned accounts"
+msgstr[0] "%(n)s compte suspendu ou banni"
+msgstr[1] "%(n)s comptes suspendus ou bannis"
+
+#: templates/accounts/handyman_profile.html:33
+#: templates/trades/my_trades.html:13
+#, python-format
+msgid "%(n)s year of experience"
+msgid_plural "%(n)s years of experience"
+msgstr[0] "%(n)s an d'expérience"
+msgstr[1] "%(n)s ans d'expérience"
+
+#: bookings/services.py:108
+#, python-format
+msgid "%(name)s accepted the new terms for booking %(ref)s."
+msgstr "%(name)s a accepté les nouvelles conditions pour la réservation %(ref)s."
+
+#: bookings/services.py:63 core/management/commands/seed_demo.py:403
+#, python-format
+msgid "%(name)s accepted your booking for %(slot)s."
+msgstr "%(name)s a accepté votre réservation du %(slot)s."
+
+#: core/management/commands/seed_demo.py:412
+#, python-format
+msgid "%(name)s accepted your booking for the kitchen ceiling lights."
+msgstr "%(name)s a accepté votre réservation pour les plafonniers de la cuisine."
+
+#: bookings/services.py:73
+#, python-format
+msgid "%(name)s can't take your booking for %(slot)s."
+msgstr "%(name)s ne peut pas prendre votre réservation du %(slot)s."
+
+#: bookings/services.py:72
+#, python-format
+msgid "%(name)s can't take your booking for %(slot)s. Reason: %(reason)s"
+msgstr "%(name)s ne peut pas prendre votre réservation du %(slot)s. Motif : %(reason)s"
+
+#: bookings/services.py:84
+#, python-format
+msgid "%(name)s cancelled the booking %(ref)s (%(slot)s). Reason: %(reason)s"
+msgstr "%(name)s a annulé la réservation %(ref)s (%(slot)s). Motif : %(reason)s"
+
+#: bookings/services.py:149
+#, python-format
+msgid "%(name)s didn't answer within 48 hours: your request %(ref)s expired and the slot was freed."
+msgstr "%(name)s n'a pas répondu dans les 48 heures : votre demande %(ref)s a expiré et le créneau a été libéré."
+
+#: bookings/services.py:92 core/management/commands/seed_demo.py:416
+#, python-format
+msgid "%(name)s has started the job."
+msgstr "%(name)s a commencé l'intervention."
+
+#: backoffice/views.py:176
+#, python-format
+msgid "%(name)s is now %(status)s."
+msgstr "%(name)s est maintenant %(status)s."
+
+#: reviews/views.py:32
+#, python-format
+msgid "%(name)s rated your work %(rating)s/5."
+msgstr "%(name)s a noté votre travail %(rating)s/5."
+
+#: bookings/services.py:109
+#, python-format
+msgid "%(name)s refused the new terms for booking %(ref)s."
+msgstr "%(name)s a refusé les nouvelles conditions pour la réservation %(ref)s."
+
+#: templates/backoffice/user_detail.html:10
+#, python-format
+msgid "%(name)s · %(years_of_experience)s yrs"
+msgstr "%(name)s · %(years_of_experience)s ans"
+
+#: templates/notifications/list.html:12
+#, python-format
+msgid "%(sent_at)s ago"
+msgstr "il y a %(sent_at)s"
+
+#: templates/backoffice/report_detail.html:17
+#, python-format
+msgid "%(sent_at)s · sent by %(full_name)s"
+msgstr "%(sent_at)s · envoyé par %(full_name)s"
+
+#: templates/reviews/write.html:8
+#, python-format
+msgid "%(title)s, final price %(final_price)s. You can leave one review per booking."
+msgstr "%(title)s, prix final %(final_price)s. Vous pouvez laisser un avis par réservation."
+
+#: templates/listings/search.html:19
+#, python-format
+msgid "%(verified)s Verified handymen only"
+msgstr "%(verified)s Artisans vérifiés uniquement"
+
+#: templates/backoffice/dashboard.html:7
+#, python-format
+msgid "%(verified_share)s%% of declared trades verified"
+msgstr "%(verified_share)s %% des métiers déclarés sont vérifiés"
+
+#: templates/backoffice/verification_detail.html:21
+#, python-format
+msgid "%(years_of_experience)s years"
+msgstr "%(years_of_experience)s ans"
+
+#: templates/listings/detail.html:47
+#, python-format
+msgid "%(years_of_experience)s years as %(name)s"
+msgstr "%(years_of_experience)s ans comme %(name)s"
+
+#: templates/backoffice/verifications.html:12
+#, python-format
+msgid "%(years_of_experience)s yrs"
+msgstr "%(years_of_experience)s ans"
+
+#: templates/bookings/detail.html:50
+#, python-format
+msgid "(%(hours_left)s h left)"
+msgstr "(encore %(hours_left)s h)"
+
+#: templates/listings/form.html:25
+msgid "(1 to 10)"
+msgstr "(de 1 à 10)"
+
+#: templates/partials/field.html:5
+msgid "(optional)"
+msgstr "(facultatif)"
+
+#: templates/bookings/book.html:28
+msgid "(optional, up to 5)"
+msgstr "(facultatif, jusqu'à 5)"
+
+#: templates/core/demo.html:24
+msgid ") removes what you created."
+msgstr ") supprime ce que vous avez créé."
+
+#: templates/bookings/availability.html:27
+msgid "+ Add a slot"
+msgstr "+ Ajouter un créneau"
+
+#: templates/listings/my_listings.html:8
+msgid "+ New listing"
+msgstr "+ Nouvelle annonce"
+
+#: templates/backoffice/dashboard.html:6
+#, python-format
+msgid "+%(new_users)s accounts in 30 days"
+msgstr "+%(new_users)s comptes en 30 jours"
+
+#: templates/core/demo.html:14
+msgid ", and the e-mail is printed in the server's terminal"
+msgstr ", et l'e-mail s'affiche dans le terminal du serveur"
+
+#: templates/accounts/sign_in.html:21
+msgid ", it takes a minute."
+msgstr ", cela prend une minute."
+
+#: templates/bookings/detail.html:72
+msgid ", otherwise the booking is cancelled automatically."
+msgstr ", sinon la réservation est annulée automatiquement."
+
+#: templates/bookings/detail.html:50
+msgid ". Without an answer the request expires and the slot is freed."
+msgstr ". Sans réponse, la demande expire et le créneau est libéré."
+
+#: bookings/forms.py:71
+msgid "1 hour"
+msgstr "1 heure"
+
+#: bookings/forms.py:71
+msgid "2 hours"
+msgstr "2 heures"
+
+#: bookings/forms.py:71
+msgid "3 hours"
+msgstr "3 heures"
+
+#: listings/forms.py:101
+msgid "3 ★ and more"
+msgstr "3 ★ et plus"
+
+#: bookings/forms.py:71
+msgid "4 hours"
+msgstr "4 heures"
+
+#: listings/forms.py:101
+msgid "4 ★ and more"
+msgstr "4 ★ et plus"
+
+#: templates/core/demo.html:40
+msgid ": bookings, chat, a finished job to review."
+msgstr " : réservations, chat, une intervention terminée à noter."
+
+#: templates/core/demo.html:39
+msgid ": listings, a request to answer, jobs, calendar."
+msgstr " : annonces, une demande à traiter, des interventions, le calendrier."
+
+#: templates/core/demo.html:38
+msgid ": the back-office."
+msgstr " : le back-office."
+
+#: accounts/forms.py:36
+msgid "A few words about your work"
+msgstr "Quelques mots sur votre travail"
+
+#: accounts/forms.py:84
+msgid "A handyman declares at least one trade, with his years of experience."
+msgstr "Un artisan déclare au moins un métier, avec ses années d'expérience."
+
+#: bookings/models.py:177
+msgid "A job can only be started on the day of the appointment."
+msgstr "Une intervention ne peut commencer que le jour du rendez-vous."
+
+#: templates/listings/form.html:7
+msgid "A listing belongs to one of your trades and can't change trade later."
+msgstr "Une annonce appartient à l'un de vos métiers et ne peut pas en changer ensuite."
+
+#: listings/forms.py:80
+#, python-format
+msgid "A listing has at most %(max)d pictures (you would have %(total)d)."
+msgstr "Une annonce a au maximum %(max)d photos (vous en auriez %(total)d)."
+
+#: listings/forms.py:83
+msgid "A listing needs at least one picture."
+msgstr "Une annonce a besoin d'au moins une photo."
+
+#: templates/bookings/availability.html:43
+msgid "A single slot on one day, at any time and of any length."
+msgstr "Un seul créneau sur une journée, à n'importe quelle heure et de n'importe quelle durée."
+
+#: bookings/forms.py:122
+msgid "A slot lasts at least 15 minutes."
+msgstr "Un créneau dure au moins 15 minutes."
+
+#: templates/backoffice/report_detail.html:36
+msgid "A suspended user can't sign in, his listings are hidden and his active bookings are cancelled."
+msgstr "Un utilisateur suspendu ne peut pas se connecter, ses annonces sont masquées et ses réservations en cours sont annulées."
+
+#: templates/accounts/handyman_profile.html:19
+#: templates/backoffice/content.html:13 templates/backoffice/reports.html:7
+#: templates/messaging/conversation.html:30
+msgid "About"
+msgstr "À propos"
+
+#: accounts/forms.py:119
+msgid "About my work"
+msgstr "À propos de mon travail"
+
+#: templates/core/demo.html:2 templates/core/demo.html:7
+msgid "About this demo"
+msgstr "À propos de cette démo"
+
+#: templates/messaging/inbox.html:12
+#, python-format
+msgid "About “%(title)s”"
+msgstr "À propos de « %(title)s »"
+
+#: templates/bookings/detail.html:51
+msgid "Accept the booking"
+msgstr "Accepter la réservation"
+
+#: templates/bookings/detail.html:68
+msgid "Accept the new terms"
+msgstr "Accepter les nouvelles conditions"
+
+#: bookings/models.py:75 templates/bookings/detail.html:16
+msgid "Accepted"
+msgstr "Acceptée"
+
+#: templates/trades/request_verification.html:14
+msgid "Accepted: an official diploma or training certificate, a professional licence, or a portfolio of past work. Only you and the administrators can open these files."
+msgstr "Acceptés : un diplôme officiel ou une attestation de formation, une licence professionnelle ou un portfolio de travaux réalisés. Seuls vous et les administrateurs pouvez ouvrir ces fichiers."
+
+#: templates/backoffice/verification_detail.html:21
+msgid "Account"
+msgstr "Compte"
+
+#: notifications/models.py:35
+msgctxt "notification type"
+msgid "Account"
+msgstr "Compte"
+
+#: backoffice/views.py:195
+msgid "Account banned by the moderation team."
+msgstr "Compte banni par l'équipe de modération."
+
+#: templates/backoffice/verification_detail.html:22
+msgid "Account details →"
+msgstr "Détails du compte →"
+
+#: templates/backoffice/user_detail.html:17
+msgid "Account status"
+msgstr "Statut du compte"
+
+#: backoffice/views.py:197
+msgid "Account suspended by the moderation team."
+msgstr "Compte suspendu par l'équipe de modération."
+
+#: templates/backoffice/base.html:16 templates/backoffice/users.html:2
+#: templates/backoffice/users.html:4
+msgid "Accounts"
+msgstr "Comptes"
+
+#: templates/core/demo.html:21
+msgid "Accounts, bookings and messages you create may disappear when the server restarts or when the demo data is reloaded."
+msgstr "Les comptes, réservations et messages que vous créez peuvent disparaître au redémarrage du serveur ou au rechargement des données de démo."
+
+#: templates/backoffice/log.html:5
+msgid "Action"
+msgstr "Action"
+
+#: templates/listings/my_listings.html:13
+msgid "Actions"
+msgstr "Actions"
+
+#: templates/backoffice/base.html:19 templates/backoffice/log.html:2
+#: templates/backoffice/log.html:4
+msgid "Actions log"
+msgstr "Journal des actions"
+
+#: templates/accounts/activate.html:12
+msgid "Activate"
+msgstr "Activer"
+
+#: templates/accounts/activate.html:2
+msgid "Activate your account"
+msgstr "Activez votre compte"
+
+#: accounts/forms.py:106 notifications/models.py:21
+msgid "Activation code"
+msgstr "Code d'activation"
+
+#: templates/core/demo.html:14
+msgid "Activation codes, password-reset links and e-mail notifications are not delivered. The code or the link appears on the page instead"
+msgstr "Les codes d'activation, liens de réinitialisation et notifications par e-mail ne sont pas envoyés. Le code ou le lien s'affiche sur la page à la place"
+
+#: accounts/models.py:55 templates/backoffice/trades.html:11
+#: templates/backoffice/users.html:8
+msgid "Active"
+msgstr "Actif"
+
+#: templates/listings/my_listings.html:13
+msgid "Active bookings"
+msgstr "Réservations en cours"
+
+#: templates/backoffice/trades.html:24
+msgid "Add"
+msgstr "Ajouter"
+
+#: templates/backoffice/trades.html:21
+msgid "Add a trade"
+msgstr "Ajouter un métier"
+
+#: listings/models.py:123
+msgid "Add at least one picture before publishing the listing."
+msgstr "Ajoutez au moins une photo avant de publier l'annonce."
+
+#: templates/bookings/availability.html:42
+msgid "Add one slot"
+msgstr "Ajouter un créneau"
+
+#: templates/bookings/availability.html:27
+#, python-format
+msgid "Add one slot on %(day)s"
+msgstr "Ajouter un créneau le %(day)s"
+
+#: listings/forms.py:40
+msgid "Add pictures"
+msgstr "Ajouter des photos"
+
+#: templates/bookings/availability.html:38
+msgid "Add the slots"
+msgstr "Ajouter les créneaux"
+
+#: templates/trades/my_trades.html:34
+msgid "Add the trade"
+msgstr "Ajouter le métier"
+
+#: templates/bookings/availability.html:48
+msgid "Add this slot"
+msgstr "Ajouter ce créneau"
+
+#: templates/bookings/availability.html:34
+msgid "Add working hours"
+msgstr "Ajouter des heures de travail"
+
+#: bookings/forms.py:15 templates/bookings/detail.html:26
+msgid "Address of the job"
+msgstr "Adresse de l'intervention"
+
+#: accounts/models.py:51 templates/backoffice/log.html:5
+#: templates/core/demo.html:38
+msgid "Administrator"
+msgstr "Administrateur"
+
+#: templates/core/demo.html:22
+msgid "After 15 minutes without visitors the free server goes to sleep; the next page takes about a minute."
+msgstr "Après 15 minutes sans visiteur, le serveur gratuit se met en veille ; la page suivante met environ une minute à s'afficher."
+
+#: templates/bookings/detail.html:27
+msgid "Agreed terms"
+msgstr "Conditions convenues"
+
+#: core/constants.py:44
+msgid "Air conditioning"
+msgstr "Climatisation"
+
+#: templates/backoffice/reports.html:5
+#: templates/backoffice/verifications.html:6
+msgid "All"
+msgstr "Tout"
+
+#: templates/core/home.html:33
+msgid "All listings →"
+msgstr "Toutes les annonces →"
+
+#: listings/forms.py:96 templates/core/home.html:16
+msgid "All of Tunisia"
+msgstr "Toute la Tunisie"
+
+#: templates/backoffice/users.html:7
+msgid "All roles"
+msgstr "Tous les rôles"
+
+#: templates/backoffice/users.html:8
+msgid "All statuses"
+msgstr "Tous les statuts"
+
+#: listings/forms.py:95
+msgid "All trades"
+msgstr "Tous les métiers"
+
+#: templates/accounts/sign_up.html:35
+msgid "Already registered?"
+msgstr "Déjà inscrit ?"
+
+#: templates/backoffice/report_detail.html:19
+msgid "Already removed."
+msgstr "Déjà retiré."
+
+#: accounts/forms.py:53
+msgid "An account already uses this e-mail address."
+msgstr "Un compte utilise déjà cette adresse e-mail."
+
+#: accounts/forms.py:59 accounts/forms.py:137
+msgid "An account already uses this phone number."
+msgstr "Un compte utilise déjà ce numéro de téléphone."
+
+#: templates/bookings/detail.html:50
+msgid "Answer before"
+msgstr "Répondre avant le"
+
+#: notifications/models.py:30
+msgid "Answer to new terms"
+msgstr "Réponse aux nouvelles conditions"
+
+#: listings/forms.py:97
+msgid "Any city"
+msgstr "N'importe quelle ville"
+
+#: listings/forms.py:101
+msgid "Any rating"
+msgstr "Toutes les notes"
+
+#: listings/forms.py:100
+msgid "Any unit"
+msgstr "Toutes les unités"
+
+#: templates/base.html:60
+msgid "App"
+msgstr "Application"
+
+#: templates/listings/search.html:21
+msgid "Apply"
+msgstr "Appliquer"
+
+#: templates/bookings/detail.html:23
+msgid "Appointment"
+msgstr "Rendez-vous"
+
+#: notifications/models.py:31
+msgid "Appointment reminder"
+msgstr "Rappel de rendez-vous"
+
+#: templates/backoffice/verification_detail.html:27
+msgid "Approve: the trade becomes verified"
+msgstr "Approuver : le métier devient vérifié"
+
+#: templates/backoffice/verifications.html:6 trades/models.py:94
+msgid "Approved"
+msgstr "Approuvée"
+
+#: templates/backoffice/user_detail.html:8 templates/backoffice/users.html:12
+#: templates/backoffice/verification_detail.html:21
+msgid "Area"
+msgstr "Zone"
+
+#: templates/bookings/list.html:8
+msgid "As a client"
+msgstr "En tant que client"
+
+#: templates/bookings/list.html:8
+msgid "As a handyman"
+msgstr "En tant qu'artisan"
+
+#: templates/core/demo.html:17
+msgid "As in the project concept, the client pays the handyman directly; the site only records the final price."
+msgstr "Comme dans le concept du projet, le client paie l'artisan directement ; le site enregistre seulement le prix final."
+
+#: templates/accounts/password_reset_confirm.html:15
+msgid "Ask for a new one"
+msgstr "Demander un nouveau lien"
+
+#: moderation/views.py:15
+msgid "Asks to pay outside the agreed price"
+msgstr "Demande un paiement en dehors du prix convenu"
+
+#: accounts/forms.py:32
+msgid "At least 8 characters, not only digits."
+msgstr "Au moins 8 caractères, pas uniquement des chiffres."
+
+#: templates/messaging/conversation.html:23
+msgid "Attach a picture"
+msgstr "Joindre une image"
+
+#: trades/forms.py:55
+msgid "Attach at least one proof: a diploma, a licence or a portfolio."
+msgstr "Joignez au moins un justificatif : un diplôme, une licence ou un portfolio."
+
+#: trades/forms.py:46
+msgid "Attach the file."
+msgstr "Joignez le fichier."
+
+#: templates/bookings/availability.html:2 templates/partials/space_nav.html:5
+msgid "Availability"
+msgstr "Disponibilités"
+
+#: templates/bookings/availability.html:7
+msgid "Availability calendar"
+msgstr "Calendrier des disponibilités"
+
+#: templates/backoffice/dashboard.html:14
+msgid "Average rating"
+msgstr "Note moyenne"
+
+#: bookings/models.py:76
+msgid "Awaiting confirmation"
+msgstr "En attente de confirmation"
+
+#: templates/backoffice/base.html:8
+msgid "BACK-OFFICE"
+msgstr "BACK-OFFICE"
+
+#: templates/accounts/password_reset.html:10
+msgid "Back to sign in"
+msgstr "Retour à la connexion"
+
+#: templates/core/404.html:8
+msgid "Back to the listings"
+msgstr "Retour aux annonces"
+
+#: templates/backoffice/base.html:3 templates/base.html:20
+msgid "Back-office"
+msgstr "Back-office"
+
+#: templates/backoffice/user_detail.html:24
+msgid "Ban"
+msgstr "Bannir"
+
+#: accounts/models.py:57 templates/backoffice/users.html:8
+msgid "Banned"
+msgstr "Banni"
+
+#: listings/forms.py:91
+msgid "Best rated"
+msgstr "Les mieux notés"
+
+#: templates/bookings/book.html:2
+#, python-format
+msgid "Book %(title)s"
+msgstr "Réserver %(title)s"
+
+#: templates/core/home.html:2
+msgid "Book a qualified handyman"
+msgstr "Réservez un artisan qualifié"
+
+#: templates/bookings/book.html:6 templates/core/home.html:56
+#: templates/listings/detail.html:37 templates/listings/detail.html:40
+#: templates/messaging/conversation.html:36
+msgid "Book a slot"
+msgstr "Réserver un créneau"
+
+#: accounts/forms.py:22
+msgid "Book handymen"
+msgstr "Réserver des artisans"
+
+#: templates/bookings/availability.html:13
+msgid "Booked"
+msgstr "Réservé"
+
+#: bookings/services.py:160
+#, python-format
+msgid "Booking %(ref)s was cancelled automatically: the new terms weren't accepted in time."
+msgstr "La réservation %(ref)s a été annulée automatiquement : les nouvelles conditions n'ont pas été acceptées à temps."
+
+#: backoffice/views.py:215
+#, python-format
+msgid "Booking %(ref)s was cancelled: the listing was removed."
+msgstr "La réservation %(ref)s a été annulée : l'annonce a été retirée."
+
+#: bookings/services.py:185
+#, python-format
+msgid "Booking %(ref)s was cancelled: the other party's account was suspended."
+msgstr "La réservation %(ref)s a été annulée : le compte de l'autre partie a été suspendu."
+
+#: templates/bookings/detail.html:2
+#, python-format
+msgid "Booking %(reference)s"
+msgstr "Réservation %(reference)s"
+
+#: notifications/models.py:23
+msgid "Booking accepted"
+msgstr "Réservation acceptée"
+
+#: bookings/views.py:103
+msgid "Booking accepted. The client has been told, and you can now discuss the details in the chat."
+msgstr "Réservation acceptée. Le client a été prévenu, et vous pouvez maintenant régler les détails dans le chat."
+
+#: notifications/models.py:25
+msgid "Booking cancelled"
+msgstr "Réservation annulée"
+
+#: notifications/models.py:24
+msgid "Booking refused"
+msgstr "Réservation refusée"
+
+#: templates/notifications/list.html:5
+msgid "Booking updates, messages, verification results and reminders."
+msgstr "Suivi des réservations, messages, résultats de vérification et rappels."
+
+#: templates/backoffice/dashboard.html:9 templates/backoffice/dashboard.html:32
+#: templates/base.html:23 templates/base.html:63 templates/bookings/list.html:2
+msgid "Bookings"
+msgstr "Réservations"
+
+#: templates/messaging/conversation.html:33
+msgid "Bookings between you"
+msgstr "Réservations entre vous"
+
+#: templates/backoffice/dashboard.html:18
+msgid "Bookings by status"
+msgstr "Réservations par statut"
+
+#: templates/bookings/list.html:7
+msgid "Bookings clients made on your listings. Answer new requests within 48 hours."
+msgstr "Les réservations faites par des clients sur vos annonces. Répondez aux nouvelles demandes sous 48 heures."
+
+#: backoffice/views.py:172
+msgid "Breach of the terms of use."
+msgstr "Manquement aux conditions d'utilisation."
+
+#: templates/core/home.html:33
+msgid "Browse by trade"
+msgstr "Parcourir par métier"
+
+#: core/management/commands/seed_demo.py:37
+msgid "Builder"
+msgstr "Maçon"
+
+#: templates/backoffice/content.html:13
+msgid "By"
+msgstr "Par"
+
+#: accounts/models.py:61
+msgid "By SMS"
+msgstr "Par SMS"
+
+#: accounts/models.py:60
+msgid "By e-mail"
+msgstr "Par e-mail"
+
+#: templates/accounts/change_password.html:12 templates/listings/form.html:42
+#: templates/moderation/report.html:18
+#: templates/trades/request_verification.html:15
+msgid "Cancel"
+msgstr "Annuler"
+
+#: templates/bookings/detail.html:112
+msgid "Cancel the booking"
+msgstr "Annuler la réservation"
+
+#: templates/bookings/detail.html:109
+msgid "Cancel the booking…"
+msgstr "Annuler la réservation…"
+
+#: bookings/models.py:79 templates/bookings/detail.html:38
+msgid "Cancelled"
+msgstr "Annulée"
+
+#: templates/bookings/list.html:13
+msgid "Cancelled, refused, expired"
+msgstr "Annulées, refusées, expirées"
+
+#: core/management/commands/seed_demo.py:34
+msgid "Carpenter"
+msgstr "Menuisier"
+
+#: core/constants.py:33
+msgid "Carpentry"
+msgstr "Menuiserie"
+
+#: templates/accounts/profile.html:27
+msgid "Change my password"
+msgstr "Changer mon mot de passe"
+
+#: templates/accounts/change_password.html:2
+msgid "Change password"
+msgstr "Changer de mot de passe"
+
+#: templates/accounts/change_password.html:6
+msgid "Change your password"
+msgstr "Changez votre mot de passe"
+
+#: templates/backoffice/verifications.html:13
+msgid "Check"
+msgstr "Examiner"
+
+#: templates/backoffice/verifications.html:4
+msgid "Check each proof, then approve the trade or reject it with a reason."
+msgstr "Vérifiez chaque justificatif, puis approuvez le métier ou rejetez-le avec un motif."
+
+#: accounts/forms.py:81
+#, python-format
+msgid "Check the years of experience for %(trade)s."
+msgstr "Vérifiez les années d'expérience pour %(trade)s."
+
+#: backoffice/views.py:133
+msgid "Choose a decision."
+msgstr "Choisissez une décision."
+
+#: templates/bookings/book.html:9
+msgid "Choose a free slot"
+msgstr "Choisissez un créneau libre"
+
+#: templates/accounts/password_reset_confirm.html:6
+msgid "Choose a new password"
+msgstr "Choisissez un nouveau mot de passe"
+
+#: trades/views.py:35
+msgid "Choose a trade and your years of experience."
+msgstr "Choisissez un métier et vos années d'expérience."
+
+#: trades/forms.py:13
+msgid "Choose a trade…"
+msgstr "Choisissez un métier…"
+
+#: bookings/forms.py:14
+msgid "Choose one of the free slots."
+msgstr "Choisissez l'un des créneaux libres."
+
+#: listings/forms.py:62
+msgid "Choose one of your trades…"
+msgstr "Choisissez l'un de vos métiers…"
+
+#: accounts/forms.py:29 listings/forms.py:63 trades/forms.py:32
+msgid "Choose…"
+msgstr "Choisir…"
+
+#: accounts/forms.py:30
+msgid "City"
+msgstr "Ville"
+
+#: templates/listings/search.html:48
+msgid "Clear the filters"
+msgstr "Effacer les filtres"
+
+#: accounts/models.py:49 templates/bookings/detail.html:24
+#: templates/core/demo.html:40
+msgid "Client"
+msgstr "Client"
+
+#: templates/messaging/conversation.html:8
+#, python-format
+msgid "Client · %(city)s"
+msgstr "Client · %(city)s"
+
+#: templates/backoffice/dashboard.html:6 templates/backoffice/users.html:7
+msgid "Clients"
+msgstr "Clients"
+
+#: templates/accounts/_auth_art.html:6
+msgid "Clients find verified handymen near them. Handymen fill their calendar with jobs they can actually do."
+msgstr "Les clients trouvent des artisans vérifiés près de chez eux. Les artisans remplissent leur calendrier avec des travaux qu'ils savent vraiment faire."
+
+#: templates/core/home.html:66
+msgid "Clients' favourites"
+msgstr "Les préférés des clients"
+
+#: templates/backoffice/report_detail.html:34
+msgid "Close the report"
+msgstr "Clore le signalement"
+
+#: moderation/models.py:18 templates/backoffice/report_detail.html:38
+#: templates/backoffice/reports.html:5
+msgid "Closed"
+msgstr "Clôturé"
+
+#: templates/core/home.html:9
+msgid "Compare listings from handymen across Tunisia, see who is verified for which trade, read what clients say, then book a free slot in their calendar."
+msgstr "Comparez les annonces d'artisans de toute la Tunisie, voyez qui est vérifié pour quel métier, lisez les avis des clients, puis réservez un créneau libre dans leur calendrier."
+
+#: bookings/models.py:78 templates/bookings/detail.html:18
+msgid "Completed"
+msgstr "Terminée"
+
+#: templates/bookings/list.html:12
+msgctxt "bookings tab"
+msgid "Completed"
+msgstr "Terminées"
+
+#: backoffice/views.py:111 moderation/models.py:22
+msgid "Content removed"
+msgstr "Contenu retiré"
+
+#: messaging/services.py:16
+msgid "Conversations are started with a handyman."
+msgstr "Les conversations se font avec un artisan."
+
+#: templates/messaging/inbox.html:5
+msgid "Conversations with handymen."
+msgstr "Conversations avec des artisans."
+
+#: templates/messaging/inbox.html:5
+msgid "Conversations with your clients and the handymen you contacted."
+msgstr "Conversations avec vos clients et les artisans que vous avez contactés."
+
+#: templates/bookings/detail.html:34
+#, python-format
+msgid "Copy of the listing's terms taken on %(taken_at)s."
+msgstr "Copie des conditions de l'annonce prise le %(taken_at)s."
+
+#: templates/accounts/sign_up.html:2 templates/accounts/sign_up.html:7
+#: templates/base.html:34
+msgid "Create an account"
+msgstr "Créer un compte"
+
+#: templates/accounts/sign_up.html:32
+msgid "Create my account"
+msgstr "Créer mon compte"
+
+#: templates/listings/my_listings.html:36
+msgid "Create my first listing"
+msgstr "Créer ma première annonce"
+
+#: templates/accounts/sign_in.html:21
+msgid "Create one"
+msgstr "Créez-en un"
+
+#: templates/backoffice/content.html:13 templates/backoffice/reports.html:7
+msgid "Date"
+msgstr "Date"
+
+#: bookings/forms.py:93
+msgid "Day"
+msgstr "Jour"
+
+#: bookings/forms.py:69
+msgid "Day ends at"
+msgstr "Fin de journée"
+
+#: bookings/forms.py:137
+msgid "Day off"
+msgstr "Jour de repos"
+
+#: bookings/forms.py:67
+msgid "Day starts at"
+msgstr "Début de journée"
+
+#: templates/backoffice/trades.html:15
+msgid "Deactivate"
+msgstr "Désactiver"
+
+#: templates/backoffice/report_detail.html:27
+#: templates/backoffice/verification_detail.html:26
+msgid "Decision"
+msgstr "Décision"
+
+#: listings/views.py:105
+msgid "Declare a trade first: a listing belongs to one of your trades."
+msgstr "Déclarez d'abord un métier : une annonce appartient à l'un de vos métiers."
+
+#: templates/trades/my_trades.html:29
+msgid "Declare another trade"
+msgstr "Déclarer un autre métier"
+
+#: templates/listings/my_listings.html:10
+msgid "Declare at least one trade before you publish a listing."
+msgstr "Déclarez au moins un métier avant de publier une annonce."
+
+#: core/constants.py:38
+msgid "Decoration"
+msgstr "Décoration"
+
+#: templates/listings/my_listings.html:29
+msgid "Delete"
+msgstr "Supprimer"
+
+#: templates/accounts/delete_account.html:2
+#: templates/accounts/delete_account.html:6
+#: templates/accounts/delete_account.html:11 templates/accounts/profile.html:34
+msgid "Delete my account"
+msgstr "Supprimer mon compte"
+
+#: templates/accounts/profile.html:36
+msgid "Delete my account…"
+msgstr "Supprimer mon compte…"
+
+#: templates/listings/my_listings.html:29
+#, python-format
+msgid "Delete “%(title)s”?"
+msgstr "Supprimer « %(title)s » ?"
+
+#: listings/models.py:47
+msgid "Deleted"
+msgstr "Supprimée"
+
+#: accounts/models.py:97 accounts/models.py:103
+msgid "Deleted account"
+msgstr "Compte supprimé"
+
+#: templates/core/demo.html:6
+msgid "Demo mode"
+msgstr "Mode démo"
+
+#: templates/accounts/activate.html:9
+#, python-format
+msgid "Demo mode: no real SMS is sent. Your code is <b>%(code)s</b>"
+msgstr "Mode démo : aucun vrai SMS n'est envoyé. Votre code est <b>%(code)s</b>"
+
+#: templates/accounts/activate.html:9
+#, python-format
+msgid "Demo mode: no real e-mail is sent. Your code is <b>%(code)s</b>"
+msgstr "Mode démo : aucun vrai e-mail n'est envoyé. Votre code est <b>%(code)s</b>"
+
+#: templates/accounts/password_reset.html:9
+msgid "Demo mode: the e-mail is printed in the server console. Link:"
+msgstr "Mode démo : l'e-mail s'affiche dans la console du serveur. Lien :"
+
+#: templates/backoffice/base.html:31 templates/base.html:44
+msgid "Demo version"
+msgstr "Version de démonstration"
+
+#: templates/listings/my_listings.html:36
+msgid "Describe one service you offer, your area and your prices."
+msgstr "Décrivez un service que vous proposez, votre zone et vos prix."
+
+#: bookings/forms.py:17
+msgid "Describe the problem"
+msgstr "Décrivez le problème"
+
+#: moderation/views.py:19 templates/backoffice/log.html:5
+msgid "Details"
+msgstr "Détails"
+
+#: trades/models.py:152
+msgid "Diploma or training certificate"
+msgstr "Diplôme ou attestation de formation"
+
+#: listings/models.py:44
+msgid "Draft"
+msgstr "Brouillon"
+
+#: templates/listings/my_listings.html:7
+msgid "Drafts stay private. Only published listings can be found and booked."
+msgstr "Les brouillons restent privés. Seules les annonces publiées peuvent être trouvées et réservées."
+
+#: accounts/forms.py:26 notifications/models.py:17
+#: templates/backoffice/user_detail.html:8 templates/backoffice/users.html:12
+#: templates/backoffice/verification_detail.html:21
+msgid "E-mail"
+msgstr "E-mail"
+
+#: accounts/forms.py:149
+msgid "E-mail of your account"
+msgstr "E-mail de votre compte"
+
+#: accounts/forms.py:112
+msgid "E-mail or phone number"
+msgstr "E-mail ou numéro de téléphone"
+
+#: templates/core/demo.html:14
+msgid "E-mails are not sent."
+msgstr "Les e-mails ne sont pas envoyés."
+
+#: templates/trades/my_trades.html:6
+msgid "Each trade is verified separately. Unverified listings still show, with an “Unverified” label."
+msgstr "Chaque métier est vérifié séparément. Les annonces non vérifiées restent visibles, avec une étiquette « Non vérifié »."
+
+#: templates/backoffice/verification_detail.html:37
+msgid "Earlier requests"
+msgstr "Demandes précédentes"
+
+#: templates/listings/my_listings.html:23
+msgid "Edit"
+msgstr "Modifier"
+
+#: templates/listings/form.html:2
+msgid "Edit listing"
+msgstr "Modifier l'annonce"
+
+#: templates/listings/detail.html:35
+msgid "Edit my listing"
+msgstr "Modifier mon annonce"
+
+#: templates/accounts/profile.html:12
+msgid "Edit profile"
+msgstr "Modifier le profil"
+
+#: templates/listings/form.html:6
+#, python-format
+msgid "Edit “%(title)s”"
+msgstr "Modifier « %(title)s »"
+
+#: templates/bookings/detail.html:115
+msgid "Either side can cancel before the job starts, giving a reason."
+msgstr "Chaque partie peut annuler avant le début de l'intervention, en donnant un motif."
+
+#: core/management/commands/seed_demo.py:34
+msgid "Electrician"
+msgstr "Électricien"
+
+#: core/constants.py:34
+msgid "Electricity"
+msgstr "Électricité"
+
+#: bookings/forms.py:95
+msgid "Ends at"
+msgstr "Se termine à"
+
+#: accounts/forms.py:17
+msgid "Enter a Tunisian number with 8 digits, for example 22 345 678."
+msgstr "Saisissez un numéro tunisien à 8 chiffres, par exemple 22 345 678."
+
+#: bookings/views.py:133
+msgid "Enter the final price agreed with the client."
+msgstr "Saisissez le prix final convenu avec le client."
+
+#: templates/accounts/activate.html:7
+msgid "Enter your code"
+msgstr "Saisissez votre code"
+
+#: templates/backoffice/log.html:4
+msgid "Every action taken by an administrator (AdminAction)."
+msgstr "Toutes les actions effectuées par un administrateur (AdminAction)."
+
+#: templates/core/demo.html:36
+msgid "Every demo account uses the password"
+msgstr "Tous les comptes de démo utilisent le mot de passe"
+
+#: templates/core/home.html:24
+msgid "Every trade checked"
+msgstr "Chaque métier vérifié"
+
+#: templates/core/demo.html:30
+msgid "Everything else works"
+msgstr "Tout le reste fonctionne"
+
+#: templates/backoffice/verification_detail.html:21
+#: templates/backoffice/verifications.html:8
+msgid "Experience"
+msgstr "Expérience"
+
+#: bookings/models.py:81
+msgid "Expired"
+msgstr "Expirée"
+
+#: moderation/views.py:14
+msgid "Fake or misleading"
+msgstr "Faux ou trompeur"
+
+#: trades/forms.py:33
+msgid "File"
+msgstr "Fichier"
+
+#: templates/trades/request_verification.html:11
+msgid "File (PDF, JPG or PNG, 5 MB max)"
+msgstr "Fichier (PDF, JPG ou PNG, 5 Mo max)"
+
+#: templates/backoffice/users.html:9
+msgid "Filter"
+msgstr "Filtrer"
+
+#: templates/core/home.html:55
+msgid "Filter by trade, place, price and rating. “Verified” means an administrator checked a diploma, licence or past work."
+msgstr "Filtrez par métier, lieu, prix et note. « Vérifié » signifie qu'un administrateur a contrôlé un diplôme, une licence ou des travaux réalisés."
+
+#: templates/listings/search.html:10
+msgid "Filters"
+msgstr "Filtres"
+
+#: templates/bookings/detail.html:28
+msgid "Final price"
+msgstr "Prix final"
+
+#: bookings/forms.py:44
+msgid "Final price agreed with the client (TND)"
+msgstr "Prix final convenu avec le client (TND)"
+
+#: templates/core/home.html:55
+msgid "Find"
+msgstr "Trouver"
+
+#: templates/base.html:17 templates/bookings/list.html:28
+#: templates/listings/search.html:2 templates/listings/search.html:6
+msgid "Find a handyman"
+msgstr "Trouver un artisan"
+
+#: templates/bookings/list.html:28
+msgid "Find a handyman and book a free slot in his calendar."
+msgstr "Trouvez un artisan et réservez un créneau libre dans son calendrier."
+
+#: templates/bookings/detail.html:88
+msgid "Finish the job"
+msgstr "Terminer l'intervention"
+
+#: accounts/forms.py:24
+msgid "First name"
+msgstr "Prénom"
+
+#: templates/accounts/sign_in.html:17
+msgid "Forgot your password?"
+msgstr "Mot de passe oublié ?"
+
+#: templates/bookings/availability.html:13
+msgid "Free"
+msgstr "Libre"
+
+#: bookings/forms.py:57
+msgid "Fri"
+msgstr "Ven"
+
+#: bookings/forms.py:63
+msgid "From"
+msgstr "Du"
+
+#: templates/backoffice/dashboard.html:39
+msgid "Full log →"
+msgstr "Journal complet →"
+
+#: templates/trades/request_verification.html:2
+#, python-format
+msgid "Get %(name)s verified"
+msgstr "Faire vérifier le métier %(name)s"
+
+#: templates/trades/my_trades.html:23
+msgid "Get verified"
+msgstr "Faire vérifier"
+
+#: backoffice/views.py:294
+msgid "Give a new name that isn't used yet."
+msgstr "Donnez un nouveau nom qui n'est pas encore utilisé."
+
+#: templates/accounts/password_reset.html:12
+msgid "Give the e-mail of your account. We'll send you a link to choose a new password."
+msgstr "Indiquez l'e-mail de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe."
+
+#: backoffice/views.py:97
+msgid "Give the handyman a reason for the rejection."
+msgstr "Donnez à l'artisan un motif pour le rejet."
+
+#: core/management/commands/seed_demo.py:36
+msgid "Glazier"
+msgstr "Vitrier"
+
+#: core/constants.py:41
+msgid "Glazing"
+msgstr "Vitrerie"
+
+#: templates/listings/my_listings.html:10
+msgid "Go to my trades"
+msgstr "Aller à mes métiers"
+
+#: templates/accounts/_auth_art.html:5
+msgid "Good work starts with the right hands."
+msgstr "Le bon travail commence avec les bonnes mains."
+
+#: accounts/forms.py:29 templates/core/home.html:15
+msgid "Governorate"
+msgstr "Gouvernorat"
+
+#: templates/base.html:14
+msgid "HANDYMEN · TUNISIA"
+msgstr "ARTISANS · TUNISIE"
+
+#: core/management/commands/seed_demo.py:37
+msgid "HVAC technician"
+msgstr "Technicien en climatisation"
+
+#: accounts/models.py:50 templates/backoffice/content.html:9
+#: templates/backoffice/verification_detail.html:20
+#: templates/backoffice/verifications.html:8 templates/bookings/detail.html:25
+#: templates/core/demo.html:39
+msgid "Handyman"
+msgstr "Artisan"
+
+#: templates/messaging/conversation.html:8
+#, python-format
+msgid "Handyman · %(city)s"
+msgstr "Artisan · %(city)s"
+
+#: templates/accounts/handyman_profile.html:8
+#, python-format
+msgid "Handyman · %(city)s, %(governorate)s"
+msgstr "Artisan · %(city)s, %(governorate)s"
+
+#: templates/backoffice/dashboard.html:7 templates/backoffice/trades.html:7
+#: templates/backoffice/users.html:7
+msgid "Handymen"
+msgstr "Artisans"
+
+#: templates/accounts/sign_up.html:5
+msgid "Handymen use the same account to publish listings, run their calendar and get each trade verified."
+msgstr "Les artisans utilisent le même compte pour publier des annonces, gérer leur calendrier et faire vérifier chaque métier."
+
+#: templates/bookings/availability.html:13
+msgid "Held by a pending request"
+msgstr "Bloqué par une demande en attente"
+
+#: templates/base.html:61
+msgid "Home"
+msgstr "Accueil"
+
+#: core/management/commands/seed_demo.py:36
+msgid "House painter"
+msgstr "Peintre en bâtiment"
+
+#: templates/reviews/write.html:7
+#, python-format
+msgid "How did %(first_name)s do?"
+msgstr "Comment s'est passée l'intervention de %(first_name)s ?"
+
+#: templates/bookings/detail.html:98
+msgid "How did it go?"
+msgstr "Comment ça s'est passé ?"
+
+#: reviews/forms.py:9
+msgid "How did it go? Was the work clean, on time, at the agreed price?"
+msgstr "Comment ça s'est passé ? Le travail était-il propre, à l'heure, au prix convenu ?"
+
+#: templates/core/home.html:53
+msgid "How it works"
+msgstr "Comment ça marche"
+
+#: accounts/forms.py:154
+msgid "I understand that my account will be deleted for good."
+msgstr "Je comprends que mon compte sera supprimé définitivement."
+
+#: accounts/forms.py:22
+msgid "I want to"
+msgstr "Je veux"
+
+#: templates/accounts/password_reset.html:8
+msgid "If an account uses this address, we have sent it a link to choose a new password."
+msgstr "Si un compte utilise cette adresse, nous lui avons envoyé un lien pour choisir un nouveau mot de passe."
+
+#: templates/listings/form.html:9
+msgid "If you change the description, the prices, the pricing unit or the service area, it will be put on hold until the client accepts the new terms (48 h, at the latest 24 h before the appointment). Changing only the title or the pictures just notifies the client."
+msgid_plural "If you change the description, the prices, the pricing unit or the service area, they will be put on hold until the clients accept the new terms (48 h, at the latest 24 h before the appointment). Changing only the title or the pictures just notifies the clients."
+msgstr[0] "Si vous modifiez la description, les prix, l'unité de prix ou la zone d'intervention, elle sera mise en attente jusqu'à ce que le client accepte les nouvelles conditions (48 h, au plus tard 24 h avant le rendez-vous). Modifier seulement le titre ou les photos prévient simplement le client."
+msgstr[1] "Si vous modifiez la description, les prix, l'unité de prix ou la zone d'intervention, elles seront mises en attente jusqu'à ce que les clients acceptent les nouvelles conditions (48 h, au plus tard 24 h avant le rendez-vous). Modifier seulement le titre ou les photos prévient simplement les clients."
+
+#: templates/core/demo.html:15
+msgid "If you choose SMS for your activation code, the code also appears on screen."
+msgstr "Si vous choisissez le SMS pour votre code d'activation, le code s'affiche aussi à l'écran."
+
+#: bookings/models.py:77 templates/bookings/detail.html:17
+msgid "In progress"
+msgstr "En cours"
+
+#: accounts/models.py:54 templates/backoffice/trades.html:11
+#: templates/backoffice/users.html:8
+msgid "Inactive"
+msgstr "Inactif"
+
+#: templates/listings/form.html:20
+msgid "Indicative price"
+msgstr "Prix indicatif"
+
+#: moderation/views.py:14
+msgid "Insulting or inappropriate"
+msgstr "Insultant ou inapproprié"
+
+#: core/management/commands/seed_demo.py:35
+msgid "Interior decorator"
+msgstr "Décorateur d'intérieur"
+
+#: core/constants.py:37
+msgid "Ironwork"
+msgstr "Ferronnerie"
+
+#: core/management/commands/seed_demo.py:35
+msgid "Ironworker"
+msgstr "Ferronnier"
+
+#: listings/views.py:120
+msgid "It shows an “Unverified” label until your trade is verified."
+msgstr "Elle affiche une étiquette « Non vérifié » tant que votre métier n'est pas vérifié."
+
+#: templates/listings/form.html:32
+msgid "JPG, PNG or WEBP, 5 MB max each. Show real work you did."
+msgstr "JPG, PNG ou WEBP, 5 Mo max chacune. Montrez de vrais travaux que vous avez réalisés."
+
+#: notifications/models.py:28
+msgid "Job completed"
+msgstr "Intervention terminée"
+
+#: bookings/views.py:137
+#, python-format
+msgid "Job completed. Final price recorded: %(price)s TND."
+msgstr "Intervention terminée. Prix final enregistré : %(price)s TND."
+
+#: notifications/models.py:27
+msgid "Job started"
+msgstr "Intervention commencée"
+
+#: bookings/views.py:125
+msgid "Job started. Good work!"
+msgstr "Intervention commencée. Bon travail !"
+
+#: templates/backoffice/users.html:12
+msgid "Joined"
+msgstr "Inscription"
+
+#: templates/accounts/delete_account.html:11
+msgid "Keep my account"
+msgstr "Garder mon compte"
+
+#: templates/messaging/conversation.html:38
+msgid "Keep phone numbers and addresses for the booking form. Never share bank details in the chat."
+msgstr "Gardez les numéros de téléphone et les adresses pour le formulaire de réservation. Ne partagez jamais de coordonnées bancaires dans le chat."
+
+#: listings/forms.py:93
+msgid "Keywords"
+msgstr "Mots-clés"
+
+#: templates/core/demo.html:8
+msgid "Khadamni is the prototype of a university project. It runs on a real database, but no e-mail, SMS or push service is connected, so a few features are simulated or limited."
+msgstr "Khadamni est le prototype d'un projet universitaire. Il fonctionne sur une vraie base de données, mais aucun service d'e-mail, de SMS ou de notification push n'est connecté : quelques fonctions sont donc simulées ou limitées."
+
+#: templates/trades/request_verification.html:11 trades/forms.py:31
+msgid "Kind of proof"
+msgstr "Type de justificatif"
+
+#: templates/backoffice/base.html:24 templates/base.html:38
+msgid "Language"
+msgstr "Langue"
+
+#: accounts/forms.py:25
+msgid "Last name"
+msgstr "Nom"
+
+#: templates/reviews/write.html:15
+msgid "Later"
+msgstr "Plus tard"
+
+#: templates/backoffice/dashboard.html:37
+msgid "Latest administrator actions"
+msgstr "Dernières actions des administrateurs"
+
+#: templates/backoffice/user_detail.html:12
+msgid "Latest bookings"
+msgstr "Dernières réservations"
+
+#: templates/bookings/detail.html:100
+msgid "Leave a review"
+msgstr "Laisser un avis"
+
+#: bookings/forms.py:70
+msgid "Length of a slot"
+msgstr "Durée d'un créneau"
+
+#: moderation/models.py:11 templates/backoffice/content.html:9
+#: templates/listings/my_listings.html:13
+msgid "Listing"
+msgstr "Annonce"
+
+#: notifications/models.py:29
+msgid "Listing changed"
+msgstr "Annonce modifiée"
+
+#: templates/moderation/report.html:9
+#, python-format
+msgid "Listing “%(title)s” by %(full_name)s"
+msgstr "Annonce « %(title)s » de %(full_name)s"
+
+#: templates/accounts/handyman_profile.html:20
+#: templates/backoffice/content.html:5 templates/backoffice/dashboard.html:32
+#: templates/backoffice/trades.html:7 templates/backoffice/user_detail.html:11
+#: templates/listings/detail.html:5
+msgid "Listings"
+msgstr "Annonces"
+
+#: templates/backoffice/base.html:17 templates/backoffice/content.html:2
+#: templates/backoffice/content.html:4
+msgid "Listings & reviews"
+msgstr "Annonces et avis"
+
+#: templates/backoffice/reports.html:4
+msgid "Listings, users, messages and reviews reported by signed-in users."
+msgstr "Annonces, utilisateurs, messages et avis signalés par des utilisateurs connectés."
+
+#: core/constants.py:45
+msgid "Locks"
+msgstr "Serrurerie"
+
+#: core/management/commands/seed_demo.py:38
+msgid "Locksmith"
+msgstr "Serrurier"
+
+#: templates/base.html:16
+msgid "Main"
+msgstr "Principal"
+
+#: templates/notifications/list.html:6
+msgid "Mark all as read"
+msgstr "Tout marquer comme lu"
+
+#: templates/bookings/detail.html:91
+msgid "Mark as completed"
+msgstr "Marquer comme terminée"
+
+#: templates/bookings/availability.html:54
+msgid "Mark as day off"
+msgstr "Marquer comme jour de repos"
+
+#: templates/bookings/detail.html:81
+msgid "Mark the job as started"
+msgstr "Marquer l'intervention comme commencée"
+
+#: core/constants.py:43
+msgid "Masonry"
+msgstr "Maçonnerie"
+
+#: templates/base.html:65
+msgid "Me"
+msgstr "Moi"
+
+#: core/management/commands/seed_demo.py:34
+msgid "Mechanic"
+msgstr "Mécanicien"
+
+#: core/constants.py:35
+msgid "Mechanics"
+msgstr "Mécanique"
+
+#: moderation/models.py:13 templates/messaging/conversation.html:24
+msgid "Message"
+msgstr "Message"
+
+#: templates/listings/detail.html:38 templates/listings/detail.html:41
+#, python-format
+msgid "Message %(first_name)s"
+msgstr "Écrire à %(first_name)s"
+
+#: templates/moderation/report.html:11
+#, python-format
+msgid "Message from %(full_name)s: “%(content)s”"
+msgstr "Message de %(full_name)s : « %(content)s »"
+
+#: templates/base.html:24 templates/base.html:64
+#: templates/messaging/inbox.html:2 templates/messaging/inbox.html:5
+msgid "Messages"
+msgstr "Messages"
+
+#: templates/backoffice/dashboard.html:13
+msgid "Moderate →"
+msgstr "Modérer →"
+
+#: notifications/models.py:36
+msgid "Moderation"
+msgstr "Modération"
+
+#: bookings/forms.py:57
+msgid "Mon"
+msgstr "Lun"
+
+#: templates/backoffice/dashboard.html:31
+msgid "Most booked trades"
+msgstr "Métiers les plus réservés"
+
+#: templates/accounts/profile.html:31 templates/bookings/list.html:6
+msgid "My bookings"
+msgstr "Mes réservations"
+
+#: templates/listings/my_listings.html:2 templates/listings/my_listings.html:7
+#: templates/partials/space_nav.html:3
+msgid "My listings"
+msgstr "Mes annonces"
+
+#: templates/accounts/profile.html:31
+msgid "My messages"
+msgstr "Mes messages"
+
+#: templates/accounts/profile.html:31
+msgid "My notifications"
+msgstr "Mes notifications"
+
+#: templates/accounts/profile.html:2
+msgid "My profile"
+msgstr "Mon profil"
+
+#: templates/reviews/mine.html:2
+msgid "My reviews"
+msgstr "Mes avis"
+
+#: templates/partials/space_nav.html:6 templates/trades/my_trades.html:2
+#: templates/trades/my_trades.html:6
+msgid "My trades"
+msgstr "Mes métiers"
+
+#: templates/base.html:22
+msgid "My workshop"
+msgstr "Mon atelier"
+
+#: templates/backoffice/users.html:12
+msgid "Name"
+msgstr "Nom"
+
+#: templates/backoffice/users.html:6
+msgid "Name, e-mail or phone"
+msgstr "Nom, e-mail ou téléphone"
+
+#: templates/listings/form.html:38
+msgid "Never write your exact address or phone number in a listing. Clients contact you through the chat."
+msgstr "N'écrivez jamais votre adresse exacte ni votre numéro de téléphone dans une annonce. Les clients vous contactent par le chat."
+
+#: notifications/models.py:22
+msgid "New booking request"
+msgstr "Nouvelle demande de réservation"
+
+#: bookings/services.py:53 core/management/commands/seed_demo.py:395
+#, python-format
+msgid "New booking request from %(name)s for “%(title)s” on %(slot)s. Please answer within 48 hours."
+msgstr "Nouvelle demande de réservation de %(name)s pour « %(title)s » le %(slot)s. Merci de répondre sous 48 heures."
+
+#: templates/backoffice/dashboard.html:26
+msgid "New bookings, last 14 days"
+msgstr "Nouvelles réservations, 14 derniers jours"
+
+#: templates/listings/form.html:2 templates/listings/form.html:6
+msgid "New listing"
+msgstr "Nouvelle annonce"
+
+#: notifications/models.py:32
+msgid "New message"
+msgstr "Nouveau message"
+
+#: core/management/commands/seed_demo.py:397
+#: core/management/commands/seed_demo.py:410 messaging/services.py:34
+#, python-format
+msgid "New message from %(name)s: %(text)s"
+msgstr "Nouveau message de %(name)s : %(text)s"
+
+#: templates/backoffice/trades.html:13
+msgid "New name"
+msgstr "Nouveau nom"
+
+#: templates/core/home.html:45
+msgid "New on Khadamni"
+msgstr "Nouveau sur Khadamni"
+
+#: templates/accounts/password_reset_confirm.html:2
+msgid "New password"
+msgstr "Nouveau mot de passe"
+
+#: messaging/services.py:37
+#, python-format
+msgid "New picture from %(name)s"
+msgstr "Nouvelle image de %(name)s"
+
+#: templates/bookings/detail.html:49
+msgid "New request"
+msgstr "Nouvelle demande"
+
+#: notifications/models.py:33
+msgid "New review"
+msgstr "Nouvel avis"
+
+#: templates/bookings/detail.html:66
+msgid "New terms:"
+msgstr "Nouvelles conditions :"
+
+#: listings/forms.py:91
+msgid "Newest"
+msgstr "Les plus récentes"
+
+#: templates/bookings/availability.html:10
+msgid "Next week →"
+msgstr "Semaine suivante →"
+
+#: templates/backoffice/users.html:18
+msgid "No account found."
+msgstr "Aucun compte trouvé."
+
+#: templates/accounts/sign_in.html:21
+msgid "No account yet?"
+msgstr "Pas encore de compte ?"
+
+#: backoffice/views.py:111 moderation/models.py:21
+msgid "No action"
+msgstr "Aucune action"
+
+#: templates/backoffice/dashboard.html:38 templates/backoffice/log.html:7
+msgid "No action yet."
+msgstr "Aucune action pour l'instant."
+
+#: templates/backoffice/report_detail.html:30
+msgid "No action: the content is fine"
+msgstr "Aucune action : le contenu est correct"
+
+#: templates/messaging/inbox.html:18
+msgid "No conversation yet"
+msgstr "Aucune conversation pour l'instant"
+
+#: templates/bookings/book.html:20
+msgid "No free slot in the next three weeks"
+msgstr "Aucun créneau libre dans les trois prochaines semaines"
+
+#: templates/listings/search.html:48
+msgid "No listing matches"
+msgstr "Aucune annonce ne correspond"
+
+#: templates/accounts/handyman_profile.html:22
+msgid "No listing online at the moment."
+msgstr "Aucune annonce en ligne pour le moment."
+
+#: templates/listings/my_listings.html:36
+msgid "No listing yet"
+msgstr "Aucune annonce pour l'instant"
+
+#: templates/messaging/inbox.html:13
+msgid "No message yet"
+msgstr "Aucun message pour l'instant"
+
+#: templates/core/demo.html:16
+msgid "No notifications on your phone."
+msgstr "Pas de notifications sur votre téléphone."
+
+#: templates/core/demo.html:17
+msgid "No online payment."
+msgstr "Pas de paiement en ligne."
+
+#: templates/bookings/detail.html:38
+msgid "No reason given."
+msgstr "Aucun motif donné."
+
+#: templates/backoffice/reports.html:14
+msgid "No report."
+msgstr "Aucun signalement."
+
+#: templates/accounts/handyman_profile.html:25
+msgid "No review yet."
+msgstr "Aucun avis pour l'instant."
+
+#: templates/listings/detail.html:25
+msgid "No review yet. Be the first after your job."
+msgstr "Aucun avis pour l'instant. Soyez le premier après votre intervention."
+
+#: templates/reviews/mine.html:18
+msgid "No review yet. Reviews arrive after completed jobs."
+msgstr "Aucun avis pour l'instant. Les avis arrivent après les interventions terminées."
+
+#: templates/trades/my_trades.html:26
+msgid "No trade declared yet."
+msgstr "Aucun métier déclaré pour l'instant."
+
+#: templates/trades/request_verification.html:20
+msgid "None"
+msgstr "Aucun"
+
+#: templates/backoffice/user_detail.html:13
+msgid "None."
+msgstr "Aucun."
+
+#: templates/core/404.html:2
+msgid "Not found"
+msgstr "Introuvable"
+
+#: templates/bookings/list.html:28 templates/core/404.html:6
+msgid "Nothing here"
+msgstr "Rien ici"
+
+#: templates/notifications/list.html:14
+msgid "Nothing new."
+msgstr "Rien de nouveau."
+
+#: templates/backoffice/verifications.html:14
+msgid "Nothing to process."
+msgstr "Rien à traiter."
+
+#: templates/base.html:25 templates/notifications/list.html:2
+#: templates/notifications/list.html:5
+msgid "Notifications"
+msgstr "Notifications"
+
+#: templates/core/demo.html:16
+msgid "Notifications are only kept on the site, under the bell icon."
+msgstr "Les notifications sont seulement conservées sur le site, sous l'icône de la cloche."
+
+#: accounts/forms.py:22 templates/core/home.html:83
+msgid "Offer my services"
+msgstr "Proposer mes services"
+
+#: templates/base.html:32
+msgid "Offer your services"
+msgstr "Proposez vos services"
+
+#: templates/bookings/detail.html:79
+msgid "On the day"
+msgstr "Le jour J"
+
+#: templates/core/demo.html:20
+msgid "On the free hosting, pictures and documents you upload (listing pictures, booking photos, chat images, proofs) are deleted when the server restarts. The demo pictures come back by themselves."
+msgstr "Sur l'hébergement gratuit, les images et documents que vous envoyez (photos d'annonces, photos de réservations, images du chat, justificatifs) sont effacés au redémarrage du serveur. Les images de démo reviennent d'elles-mêmes."
+
+#: templates/accounts/sign_up.html:5
+msgid "One account to book, chat and review."
+msgstr "Un seul compte pour réserver, discuter et noter."
+
+#: templates/bookings/availability.html:7
+msgid "One calendar for all your listings, so nobody can book you twice at the same time."
+msgstr "Un seul calendrier pour toutes vos annonces, pour que personne ne puisse vous réserver deux fois au même moment."
+
+#: templates/bookings/list.html:11
+msgid "Ongoing"
+msgstr "En cours"
+
+#: bookings/services.py:106
+msgid "Only the client can answer the new terms."
+msgstr "Seul le client peut répondre aux nouvelles conditions."
+
+#: bookings/services.py:191
+msgid "Only the handyman of this listing can do that."
+msgstr "Seul l'artisan de cette annonce peut faire cela."
+
+#: moderation/models.py:17 templates/backoffice/reports.html:5
+msgid "Open"
+msgstr "Ouvert"
+
+#: templates/messaging/inbox.html:18
+msgid "Open a listing and press “Message” to ask the handyman a question."
+msgstr "Ouvrez une annonce et appuyez sur « Message » pour poser une question à l'artisan."
+
+#: templates/backoffice/dashboard.html:13
+msgid "Open reports"
+msgstr "Signalements ouverts"
+
+#: templates/bookings/detail.html:107
+msgid "Open the chat"
+msgstr "Ouvrir le chat"
+
+#: templates/backoffice/base.html:21
+msgid "Open the public site ↗"
+msgstr "Ouvrir le site public ↗"
+
+#: templates/backoffice/verification_detail.html:13
+msgid "Open ↗"
+msgstr "Ouvrir ↗"
+
+#: templates/backoffice/verification_detail.html:29
+msgid "Or reject, with a reason the handyman will read"
+msgstr "Ou rejeter, avec un motif que l'artisan lira"
+
+#: core/constants.py:46
+msgid "Other"
+msgstr "Autre"
+
+#: templates/listings/detail.html:27
+#, python-format
+msgid "Other listings by %(first_name)s"
+msgstr "Autres annonces de %(first_name)s"
+
+#: templates/backoffice/report_detail.html:23
+#, python-format
+msgid "Other reports about the same %(get_target_type_display)s"
+msgstr "Autres signalements sur le même contenu (%(get_target_type_display)s)"
+
+#: templates/backoffice/report_detail.html:21
+msgid "Owner:"
+msgstr "Propriétaire :"
+
+#: templates/backoffice/verification_detail.html:12
+msgid "PDF document"
+msgstr "Document PDF"
+
+#: core/constants.py:40
+msgid "Painting"
+msgstr "Peinture"
+
+#: accounts/forms.py:31 accounts/forms.py:113
+msgid "Password"
+msgstr "Mot de passe"
+
+#: templates/core/home.html:58
+msgid "Pay & rate"
+msgstr "Payer et noter"
+
+#: templates/core/home.html:58
+msgid "Pay the handyman directly after the job, then leave a review for the next client."
+msgstr "Payez l'artisan directement après l'intervention, puis laissez un avis pour le prochain client."
+
+#: bookings/models.py:74 trades/models.py:93
+msgid "Pending"
+msgstr "En attente"
+
+#: templates/backoffice/user_detail.html:8 templates/backoffice/users.html:12
+#: templates/backoffice/verification_detail.html:21
+msgid "Phone"
+msgstr "Téléphone"
+
+#: accounts/forms.py:27
+msgid "Phone number"
+msgstr "Numéro de téléphone"
+
+#: templates/bookings/book.html:28
+msgid "Photos"
+msgstr "Photos"
+
+#: bookings/forms.py:19
+msgid "Photos (optional)"
+msgstr "Photos (facultatif)"
+
+#: templates/core/home.html:56
+msgid "Pick a free slot, give the address and describe the problem, with photos if you like."
+msgstr "Choisissez un créneau libre, donnez l'adresse et décrivez le problème, avec des photos si vous le souhaitez."
+
+#: bookings/forms.py:114
+msgid "Pick today or a later day."
+msgstr "Choisissez aujourd'hui ou un jour suivant."
+
+#: templates/listings/detail.html:13
+#, python-format
+msgid "Picture %(counter)s"
+msgstr "Photo %(counter)s"
+
+#: templates/listings/form.html:25
+msgid "Pictures"
+msgstr "Photos"
+
+#: messaging/views.py:52
+msgid "Pictures must be JPG, PNG or WEBP and under 5 MB."
+msgstr "Les images doivent être en JPG, PNG ou WEBP et faire moins de 5 Mo."
+
+#: listings/forms.py:32
+msgid "Pictures must be JPG, PNG or WEBP."
+msgstr "Les images doivent être en JPG, PNG ou WEBP."
+
+#: bookings/forms.py:82
+msgid "Plan at most two months at a time."
+msgstr "Planifiez au maximum deux mois à la fois."
+
+#: templates/backoffice/base.html:15
+msgid "Platform"
+msgstr "Plateforme"
+
+#: templates/backoffice/dashboard.html:4
+msgid "Platform activity"
+msgstr "Activité de la plateforme"
+
+#: bookings/models.py:171
+msgid "Please give a reason for the cancellation."
+msgstr "Merci de donner un motif d'annulation."
+
+#: bookings/models.py:183
+msgid "Please record the final price agreed with the client."
+msgstr "Merci d'enregistrer le prix final convenu avec le client."
+
+#: core/decorators.py:9
+msgid "Please sign in to do that."
+msgstr "Connectez-vous pour faire cela."
+
+#: core/decorators.py:27
+msgid "Please sign in to your handyman account."
+msgstr "Connectez-vous à votre compte artisan."
+
+#: core/management/commands/seed_demo.py:36
+msgid "Plumber"
+msgstr "Plombier"
+
+#: templates/core/home.html:7
+msgid "Plumbers, electricians, painters & co."
+msgstr "Plombiers, électriciens, peintres & cie."
+
+#: core/constants.py:39
+msgid "Plumbing"
+msgstr "Plomberie"
+
+#: trades/models.py:154
+msgid "Portfolio of past work"
+msgstr "Portfolio de travaux réalisés"
+
+#: templates/trades/request_verification.html:18
+msgid "Previous requests"
+msgstr "Demandes précédentes"
+
+#: templates/listings/my_listings.html:13
+msgid "Price"
+msgstr "Prix"
+
+#: templates/listings/detail.html:16
+msgid "Price range"
+msgstr "Fourchette de prix"
+
+#: templates/listings/search.html:16
+msgid "Price range (TND)"
+msgstr "Fourchette de prix (TND)"
+
+#: listings/forms.py:92
+msgid "Price: high to low"
+msgstr "Prix : décroissant"
+
+#: listings/forms.py:91
+msgid "Price: low to high"
+msgstr "Prix : croissant"
+
+#: templates/backoffice/reports.html:13
+msgid "Process"
+msgstr "Traiter"
+
+#: templates/backoffice/dashboard.html:12
+msgid "Process them →"
+msgstr "Les traiter →"
+
+#: templates/backoffice/verification_detail.html:35
+#, python-format
+msgid "Processed on %(processed_at)s by %(full_name)s."
+msgstr "Traitée le %(processed_at)s par %(full_name)s."
+
+#: trades/models.py:153
+msgid "Professional licence"
+msgstr "Licence professionnelle"
+
+#: templates/backoffice/verifications.html:8
+msgid "Proofs"
+msgstr "Justificatifs"
+
+#: templates/backoffice/verification_detail.html:8
+#, python-format
+msgid "Proofs (%(docs)s)"
+msgstr "Justificatifs (%(docs)s)"
+
+#: templates/base.html:55
+msgid "Prototype · conception de systèmes informatiques · 2026"
+msgstr "Prototype · conception de systèmes informatiques · 2026"
+
+#: templates/partials/space_nav.html:8
+msgid "Public profile ↗"
+msgstr "Profil public ↗"
+
+#: templates/listings/my_listings.html:27
+msgid "Publish"
+msgstr "Publier"
+
+#: templates/reviews/mine.html:15
+msgid "Publish my reply"
+msgstr "Publier ma réponse"
+
+#: templates/reviews/write.html:15
+msgid "Publish my review"
+msgstr "Publier mon avis"
+
+#: templates/core/home.html:82
+msgid "Publish your listings for free, manage one calendar for all of them and get your trades verified."
+msgstr "Publiez vos annonces gratuitement, gérez un seul calendrier pour toutes et faites vérifier vos métiers."
+
+#: listings/models.py:45
+msgid "Published"
+msgstr "Publiée"
+
+#: templates/backoffice/dashboard.html:8
+msgid "Published listings"
+msgstr "Annonces publiées"
+
+#: notifications/models.py:16
+msgid "Push notification"
+msgstr "Notification push"
+
+#: templates/bookings/detail.html:99
+#, python-format
+msgid "Rate %(first_name)s from 1 to 5 stars. Your review helps the next client."
+msgstr "Notez %(first_name)s de 1 à 5 étoiles. Votre avis aide le prochain client."
+
+#: templates/backoffice/user_detail.html:9
+msgid "Rating"
+msgstr "Note"
+
+#: templates/backoffice/trades.html:15 templates/backoffice/user_detail.html:22
+msgid "Reactivate"
+msgstr "Réactiver"
+
+#: bookings/forms.py:40 templates/backoffice/report_detail.html:8
+#: templates/backoffice/reports.html:7
+#: templates/trades/request_verification.html:19
+msgid "Reason"
+msgstr "Motif"
+
+#: templates/bookings/detail.html:53
+msgid "Reason (optional)"
+msgstr "Motif (facultatif)"
+
+#: templates/backoffice/user_detail.html:19
+msgid "Reason (sent to the user)"
+msgstr "Motif (envoyé à l'utilisateur)"
+
+#: templates/backoffice/verification_detail.html:35
+#, python-format
+msgid "Reason: “%(rejection_reason)s”"
+msgstr "Motif : « %(rejection_reason)s »"
+
+#: templates/bookings/detail.html:69
+msgid "Refuse (cancels the booking)"
+msgstr "Refuser (annule la réservation)"
+
+#: templates/bookings/detail.html:53
+msgid "Refuse the request"
+msgstr "Refuser la demande"
+
+#: bookings/models.py:80 templates/bookings/detail.html:38
+msgid "Refused"
+msgstr "Refusée"
+
+#: templates/bookings/detail.html:52
+msgid "Refuse…"
+msgstr "Refuser…"
+
+#: templates/backoffice/verification_detail.html:31
+msgid "Reject the request"
+msgstr "Rejeter la demande"
+
+#: templates/backoffice/verifications.html:6 trades/models.py:95
+msgid "Rejected"
+msgstr "Rejetée"
+
+#: trades/models.py:61
+msgctxt "trade"
+msgid "Rejected"
+msgstr "Rejeté"
+
+#: templates/trades/my_trades.html:16
+#, python-format
+msgid "Rejected on %(processed_at)s: “%(rejection_reason)s”"
+msgstr "Rejetée le %(processed_at)s : « %(rejection_reason)s »"
+
+#: templates/core/demo.html:24
+msgid "Reloading the demo data ("
+msgstr "Recharger les données de démo ("
+
+#: accounts/forms.py:114
+msgid "Remember me"
+msgstr "Se souvenir de moi"
+
+#: bookings/services.py:167
+#, python-format
+msgid "Reminder: appointment %(ref)s on %(slot)s."
+msgstr "Rappel : rendez-vous %(ref)s le %(slot)s."
+
+#: core/management/commands/seed_demo.py:414
+#, python-format
+msgid "Reminder: your appointment with %(name)s is tomorrow."
+msgstr "Rappel : votre rendez-vous avec %(name)s est demain."
+
+#: templates/backoffice/content.html:11 templates/backoffice/content.html:15
+msgid "Remove"
+msgstr "Retirer"
+
+#: templates/backoffice/content.html:4
+msgid "Remove a listing or a review that breaks the rules."
+msgstr "Retirer une annonce ou un avis qui enfreint les règles."
+
+#: templates/backoffice/report_detail.html:31
+#, python-format
+msgid "Remove the %(get_target_type_display)s"
+msgstr "Retirer ce contenu (%(get_target_type_display)s)"
+
+#: templates/backoffice/content.html:15
+msgid "Remove this review?"
+msgstr "Retirer cet avis ?"
+
+#: templates/bookings/availability.html:24
+msgid "Remove this slot"
+msgstr "Supprimer ce créneau"
+
+#: templates/backoffice/content.html:11
+#, python-format
+msgid "Remove “%(title)s”?"
+msgstr "Retirer « %(title)s » ?"
+
+#: templates/bookings/availability.html:52
+msgid "Removes the free slots of that day. Booked slots stay until you cancel the booking."
+msgstr "Supprime les créneaux libres de ce jour. Les créneaux réservés restent jusqu'à ce que vous annuliez la réservation."
+
+#: templates/backoffice/trades.html:14
+msgid "Rename"
+msgstr "Renommer"
+
+#: templates/backoffice/trades.html:7
+msgid "Rename / status"
+msgstr "Nom / statut"
+
+#: backoffice/views.py:292
+#, python-format
+msgid "Renamed to “%(name)s”."
+msgstr "Renommé en « %(name)s »."
+
+#: accounts/forms.py:33
+msgid "Repeat the password"
+msgstr "Répétez le mot de passe"
+
+#: templates/reviews/mine.html:14
+msgid "Reply"
+msgstr "Répondre"
+
+#: templates/reviews/_review.html:6
+#, python-format
+msgid "Reply from %(first_name)s"
+msgstr "Réponse de %(first_name)s"
+
+#: templates/messaging/conversation.html:9 templates/moderation/report.html:2
+#: templates/reviews/_review.html:4
+msgid "Report"
+msgstr "Signaler"
+
+#: backoffice/views.py:141
+#, python-format
+msgid "Report #%(n)s is closed (%(decision)s)."
+msgstr "Le signalement n° %(n)s est clos (%(decision)s)."
+
+#: templates/backoffice/report_detail.html:2
+#, python-format
+msgid "Report #%(pk)s"
+msgstr "Signalement n° %(pk)s"
+
+#: templates/backoffice/report_detail.html:5
+#, python-format
+msgid "Report #%(pk)s · %(created_at)s"
+msgstr "Signalement n° %(pk)s · %(created_at)s"
+
+#: templates/listings/detail.html:22
+msgid "Report this listing"
+msgstr "Signaler cette annonce"
+
+#: templates/accounts/handyman_profile.html:14
+msgid "Report this profile"
+msgstr "Signaler ce profil"
+
+#: templates/moderation/report.html:6
+#, python-format
+msgid "Report: %(kind)s"
+msgstr "Signaler : %(kind)s"
+
+#: templates/backoffice/report_detail.html:10
+#, python-format
+msgid "Reported %(get_target_type_display)s"
+msgstr "Contenu signalé (%(get_target_type_display)s)"
+
+#: templates/backoffice/reports.html:7
+msgid "Reported by"
+msgstr "Signalé par"
+
+#: templates/backoffice/base.html:14 templates/backoffice/reports.html:2
+#: templates/backoffice/reports.html:4
+msgid "Reports"
+msgstr "Signalements"
+
+#: templates/backoffice/user_detail.html:29
+msgid "Reports about this user"
+msgstr "Signalements sur cet utilisateur"
+
+#: templates/backoffice/verification_detail.html:2
+#, python-format
+msgid "Request #%(pk)s"
+msgstr "Demande n° %(pk)s"
+
+#: templates/backoffice/verification_detail.html:5
+#, python-format
+msgid "Request #%(pk)s · sent %(submitted_at)s"
+msgstr "Demande n° %(pk)s · envoyée le %(submitted_at)s"
+
+#: templates/trades/request_verification.html:7
+msgid "Request a verification"
+msgstr "Demander une vérification"
+
+#: backoffice/views.py:92
+msgid "Request approved: the trade is now verified."
+msgstr "Demande approuvée : le métier est maintenant vérifié."
+
+#: notifications/models.py:26
+msgid "Request expired"
+msgstr "Demande expirée"
+
+#: bookings/views.py:111
+msgid "Request refused. The slot is free again."
+msgstr "Demande refusée. Le créneau est de nouveau libre."
+
+#: backoffice/views.py:102
+msgid "Request rejected. The handyman can send a new one."
+msgstr "Demande rejetée. L'artisan peut en envoyer une nouvelle."
+
+#: templates/trades/my_trades.html:15
+#, python-format
+msgid "Request sent %(submitted_at)s with %(n)s proof. An administrator is checking it."
+msgid_plural "Request sent %(submitted_at)s with %(n)s proofs. An administrator is checking it."
+msgstr[0] "Demande envoyée le %(submitted_at)s avec %(n)s justificatif. Un administrateur la vérifie."
+msgstr[1] "Demande envoyée le %(submitted_at)s avec %(n)s justificatifs. Un administrateur la vérifie."
+
+#: templates/bookings/detail.html:15
+msgid "Requested"
+msgstr "Demandée"
+
+#: templates/bookings/list.html:6 templates/partials/space_nav.html:4
+msgid "Requests & jobs"
+msgstr "Demandes et interventions"
+
+#: templates/bookings/list.html:28
+msgid "Requests appear here when clients book your listings."
+msgstr "Les demandes apparaissent ici quand des clients réservent vos annonces."
+
+#: templates/listings/search.html:21
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#: accounts/views.py:121
+#, python-format
+msgid "Reset your Khadamni password here: %(link)s"
+msgstr "Réinitialisez votre mot de passe Khadamni ici : %(link)s"
+
+#: templates/accounts/password_reset.html:2
+#: templates/accounts/password_reset.html:6
+msgid "Reset your password"
+msgstr "Réinitialisez votre mot de passe"
+
+#: moderation/models.py:14 templates/backoffice/content.html:13
+#: templates/bookings/detail.html:41
+msgid "Review"
+msgstr "Avis"
+
+#: templates/reviews/write.html:2
+#, python-format
+msgid "Review %(first_name)s"
+msgstr "Noter %(first_name)s"
+
+#: templates/moderation/report.html:12
+#, python-format
+msgid "Review by %(short_name)s: “%(comment)s”"
+msgstr "Avis de %(short_name)s : « %(comment)s »"
+
+#: templates/accounts/handyman_profile.html:23
+#: templates/backoffice/content.html:5 templates/partials/space_nav.html:7
+msgid "Reviews"
+msgstr "Avis"
+
+#: templates/reviews/mine.html:6
+msgid "Reviews about my work"
+msgstr "Avis sur mon travail"
+
+#: templates/backoffice/users.html:12
+msgid "Role"
+msgstr "Rôle"
+
+#: notifications/models.py:18
+msgid "SMS"
+msgstr "SMS"
+
+#: templates/core/demo.html:15
+msgid "SMS are not sent."
+msgstr "Les SMS ne sont pas envoyés."
+
+#: bookings/forms.py:57
+msgid "Sat"
+msgstr "Sam"
+
+#: templates/accounts/change_password.html:12
+msgid "Save"
+msgstr "Enregistrer"
+
+#: templates/listings/form.html:40
+msgid "Save & publish"
+msgstr "Enregistrer et publier"
+
+#: templates/listings/form.html:41
+msgid "Save as draft"
+msgstr "Enregistrer en brouillon"
+
+#: templates/accounts/profile.html:20 templates/listings/form.html:41
+msgid "Save changes"
+msgstr "Enregistrer les modifications"
+
+#: templates/accounts/password_reset_confirm.html:12
+msgid "Save the password"
+msgstr "Enregistrer le mot de passe"
+
+#: listings/views.py:118
+msgid "Saved as a draft."
+msgstr "Enregistrée en brouillon."
+
+#: listings/views.py:143
+#, python-format
+msgid "Saved. %(n)d booking is on hold until the client accepts the new terms."
+msgid_plural "Saved. %(n)d bookings are on hold until the clients accept the new terms."
+msgstr[0] "Enregistré. %(n)d réservation est en attente jusqu'à ce que le client accepte les nouvelles conditions."
+msgstr[1] "Enregistré. %(n)d réservations sont en attente jusqu'à ce que les clients acceptent les nouvelles conditions."
+
+#: listings/views.py:148
+#, python-format
+msgid "Saved. %(n)d client was told about the change."
+msgid_plural "Saved. %(n)d clients were told about the change."
+msgstr[0] "Enregistré. %(n)d client a été prévenu de la modification."
+msgstr[1] "Enregistré. %(n)d clients ont été prévenus de la modification."
+
+#: templates/messaging/conversation.html:19
+msgid "Say hello and describe what you need."
+msgstr "Dites bonjour et décrivez ce dont vous avez besoin."
+
+#: trades/forms.py:44
+msgid "Say what kind of proof this file is."
+msgstr "Indiquez de quel type de justificatif il s'agit."
+
+#: templates/backoffice/content.html:6 templates/base.html:62
+#: templates/core/home.html:19
+msgid "Search"
+msgstr "Rechercher"
+
+#: templates/backoffice/content.html:6
+msgid "Search…"
+msgstr "Rechercher…"
+
+#: templates/accounts/profile.html:25
+msgid "Security"
+msgstr "Sécurité"
+
+#: templates/core/home.html:45
+msgid "See more →"
+msgstr "Voir plus →"
+
+#: templates/accounts/profile.html:8
+msgid "See my public profile"
+msgstr "Voir mon profil public"
+
+#: templates/messaging/conversation.html:25
+msgid "Send"
+msgstr "Envoyer"
+
+#: templates/bookings/book.html:20
+#, python-format
+msgid "Send %(first_name)s a message to find a date together."
+msgstr "Écrivez à %(first_name)s pour trouver une date ensemble."
+
+#: trades/forms.py:49
+msgid "Send a PDF or a picture (JPG, PNG, WEBP)."
+msgstr "Envoyez un PDF ou une image (JPG, PNG, WEBP)."
+
+#: templates/trades/my_trades.html:18
+msgid "Send a diploma, a licence or photos of past work to get this trade verified."
+msgstr "Envoyez un diplôme, une licence ou des photos de travaux réalisés pour faire vérifier ce métier."
+
+#: templates/bookings/book.html:20
+msgid "Send a message"
+msgstr "Envoyer un message"
+
+#: templates/accounts/activate.html:12
+msgid "Send a new code"
+msgstr "Envoyer un nouveau code"
+
+#: templates/trades/my_trades.html:23
+msgid "Send a new request"
+msgstr "Envoyer une nouvelle demande"
+
+#: templates/trades/request_verification.html:7
+msgid "Send at least one proof that you can practise this trade."
+msgstr "Envoyez au moins un justificatif prouvant que vous exercez ce métier."
+
+#: accounts/forms.py:34
+msgid "Send my activation code"
+msgstr "Envoyer mon code d'activation"
+
+#: templates/bookings/book.html:32
+msgid "Send my booking request"
+msgstr "Envoyer ma demande de réservation"
+
+#: templates/trades/request_verification.html:15
+msgid "Send my request"
+msgstr "Envoyer ma demande"
+
+#: templates/accounts/password_reset.html:15
+msgid "Send the link"
+msgstr "Envoyer le lien"
+
+#: templates/moderation/report.html:18
+msgid "Send the report"
+msgstr "Envoyer le signalement"
+
+#: templates/backoffice/verifications.html:8
+#: templates/trades/request_verification.html:19
+msgid "Sent"
+msgstr "Envoyé"
+
+#: templates/listings/detail.html:17 templates/listings/form.html:17
+msgid "Service area"
+msgstr "Zone d'intervention"
+
+#: templates/accounts/profile.html:30
+msgid "Shortcuts"
+msgstr "Raccourcis"
+
+#: templates/accounts/sign_in.html:2 templates/accounts/sign_in.html:7
+#: templates/accounts/sign_in.html:16 templates/accounts/sign_up.html:35
+#: templates/base.html:33
+msgid "Sign in"
+msgstr "Se connecter"
+
+#: bookings/views.py:22
+msgid "Sign in or create an account to book a handyman."
+msgstr "Connectez-vous ou créez un compte pour réserver un artisan."
+
+#: accounts/views.py:47
+msgid "Sign in to activate your account."
+msgstr "Connectez-vous pour activer votre compte."
+
+#: messaging/views.py:32
+msgid "Sign in to contact a handyman."
+msgstr "Connectez-vous pour contacter un artisan."
+
+#: moderation/views.py:23
+msgid "Sign in to report content."
+msgstr "Connectez-vous pour signaler un contenu."
+
+#: templates/backoffice/base.html:28 templates/base.html:29
+msgid "Sign out"
+msgstr "Se déconnecter"
+
+#: templates/core/demo.html:31
+msgid "Sign-up and sign-in, search and filters, listings, the availability calendar, bookings with the 48-hour rule, changed terms, chat, reviews and replies, reports, trade verification and the whole back-office."
+msgstr "Inscription et connexion, recherche et filtres, annonces, calendrier des disponibilités, réservations avec la règle des 48 heures, conditions modifiées, chat, avis et réponses, signalements, vérification des métiers et tout le back-office."
+
+#: templates/backoffice/base.html:20
+msgid "Site"
+msgstr "Site"
+
+#: bookings/views.py:205
+#, python-format
+msgid "Slot added on %(day)s, %(start)s–%(end)s."
+msgstr "Créneau ajouté le %(day)s, %(start)s–%(end)s."
+
+#: bookings/services.py:44
+msgid "Slot no longer available. Please pick another one."
+msgstr "Ce créneau n'est plus disponible. Choisissez-en un autre."
+
+#: bookings/views.py:274
+msgid "Slot removed."
+msgstr "Créneau supprimé."
+
+#: templates/core/demo.html:22
+msgid "Slow first visit."
+msgstr "Première visite lente."
+
+#: moderation/views.py:16
+msgid "Something else"
+msgstr "Autre chose"
+
+#: moderation/views.py:15
+msgid "Spam or advertising"
+msgstr "Spam ou publicité"
+
+#: bookings/forms.py:78
+msgid "Start from today or later."
+msgstr "Commencez à partir d'aujourd'hui."
+
+#: templates/messaging/conversation.html:31
+msgid "Started from"
+msgstr "Commencée depuis"
+
+#: bookings/forms.py:94
+msgid "Starts at"
+msgstr "Commence à"
+
+#: templates/backoffice/base.html:11 templates/backoffice/dashboard.html:2
+msgid "Statistics"
+msgstr "Statistiques"
+
+#: templates/backoffice/content.html:9 templates/backoffice/reports.html:7
+#: templates/backoffice/trades.html:7 templates/backoffice/users.html:12
+#: templates/backoffice/verifications.html:8
+#: templates/listings/my_listings.html:13
+#: templates/trades/request_verification.html:19
+msgid "Status"
+msgstr "Statut"
+
+#: accounts/forms.py:115
+msgid "Stay signed in on this device for 30 days, until you sign out."
+msgstr "Rester connecté sur cet appareil pendant 30 jours, jusqu'à la déconnexion."
+
+#: templates/accounts/activate.html:6
+msgid "Step 2 of 2"
+msgstr "Étape 2 sur 2"
+
+#: bookings/forms.py:16
+msgid "Street, number, floor, city"
+msgstr "Rue, numéro, étage, ville"
+
+#: bookings/forms.py:57
+msgid "Sun"
+msgstr "Dim"
+
+#: templates/backoffice/user_detail.html:23
+msgid "Suspend"
+msgstr "Suspendre"
+
+#: templates/backoffice/report_detail.html:32
+#, python-format
+msgid "Suspend %(full_name)s"
+msgstr "Suspendre %(full_name)s"
+
+#: templates/backoffice/users.html:4
+msgid "Suspend or ban accounts that break the rules."
+msgstr "Suspendre ou bannir les comptes qui enfreignent les règles."
+
+#: accounts/models.py:56 templates/backoffice/users.html:8
+msgid "Suspended"
+msgstr "Suspendu"
+
+#: templates/backoffice/user_detail.html:27
+msgid "Suspending or banning signs the user out, hides his listings and cancels his active bookings."
+msgstr "Suspendre ou bannir déconnecte l'utilisateur, masque ses annonces et annule ses réservations en cours."
+
+#: templates/bookings/availability.html:51
+msgid "Take a day off"
+msgstr "Prendre un jour de repos"
+
+#: templates/core/home.html:57
+msgid "Talk it through"
+msgstr "En discuter"
+
+#: templates/bookings/detail.html:33
+msgid "Terms kept with this booking"
+msgstr "Conditions gardées avec cette réservation"
+
+#: templates/core/demo.html:21 templates/core/demo.html:24
+msgid "Test data can be reset."
+msgstr "Les données de test peuvent être réinitialisées."
+
+#: reviews/views.py:35
+msgid "Thank you, your review is published on the handyman's profile."
+msgstr "Merci, votre avis est publié sur le profil de l'artisan."
+
+#: moderation/views.py:44
+msgid "Thank you. An administrator will look at your report."
+msgstr "Merci. Un administrateur va examiner votre signalement."
+
+#: bookings/models.py:161
+msgid "The 48-hour answer window is over: the request has expired."
+msgstr "Le délai de réponse de 48 heures est dépassé : la demande a expiré."
+
+#: templates/core/demo.html:18
+msgid "The 48-hour expiry of requests, the cancellation of unanswered changes and the 24-hour reminders are applied at the next visit, not at the exact minute."
+msgstr "L'expiration des demandes après 48 heures, l'annulation des modifications sans réponse et les rappels 24 heures avant sont appliqués à la visite suivante, pas à la minute près."
+
+#: accounts/models.py:171
+msgid "The account was deleted by its owner."
+msgstr "Le compte a été supprimé par son propriétaire."
+
+#: core/decorators.py:38
+msgid "The back-office is for administrators."
+msgstr "Le back-office est réservé aux administrateurs."
+
+#: bookings/views.py:119
+msgid "The booking is cancelled and the other party has been told."
+msgstr "La réservation est annulée et l'autre partie a été prévenue."
+
+#: bookings/services.py:156
+msgid "The client didn't answer the new terms in time."
+msgstr "Le client n'a pas répondu à temps aux nouvelles conditions."
+
+#: templates/bookings/detail.html:72
+msgid "The client has to accept your new terms before"
+msgstr "Le client doit accepter vos nouvelles conditions avant le"
+
+#: bookings/models.py:206
+msgid "The client refused the new terms of the listing."
+msgstr "Le client a refusé les nouvelles conditions de l'annonce."
+
+#: bookings/forms.py:84
+msgid "The day must end after it starts."
+msgstr "La journée doit se terminer après son début."
+
+#: bookings/forms.py:80
+msgid "The end date comes before the start date."
+msgstr "La date de fin est antérieure à la date de début."
+
+#: trades/forms.py:51
+#, python-format
+msgid "The file is larger than %(n)d MB."
+msgstr "Le fichier dépasse %(n)d Mo."
+
+#: templates/core/demo.html:42
+msgid "The full list of demo accounts is in the project's report and README."
+msgstr "La liste complète des comptes de démo se trouve dans le rapport et le README du projet."
+
+#: templates/core/home.html:57
+msgid "The handyman has 48 hours to answer. Once accepted, settle the details in the chat."
+msgstr "L'artisan a 48 heures pour répondre. Une fois la demande acceptée, réglez les détails dans le chat."
+
+#: templates/listings/detail.html:50
+msgid "The handyman's exact address and phone number are never shown. Talk through the Khadamni chat."
+msgstr "L'adresse exacte et le numéro de téléphone de l'artisan ne sont jamais affichés. Échangez par le chat Khadamni."
+
+#: templates/bookings/list.html:7
+msgid "The handymen you booked."
+msgstr "Les artisans que vous avez réservés."
+
+#: templates/bookings/book.html:25
+msgid "The job"
+msgstr "L'intervention"
+
+#: bookings/services.py:100 core/management/commands/seed_demo.py:406
+#, python-format
+msgid "The job is completed. Final price: %(price)s TND. You can now rate %(name)s."
+msgstr "L'intervention est terminée. Prix final : %(price)s TND. Vous pouvez maintenant noter %(name)s."
+
+#: templates/backoffice/trades.html:4
+msgid "The list of trades handymen can declare. Deactivating a trade hides its listings from search."
+msgstr "La liste des métiers que les artisans peuvent déclarer. Désactiver un métier masque ses annonces dans la recherche."
+
+#: backoffice/views.py:212
+msgid "The listing was removed by the moderation team."
+msgstr "L'annonce a été retirée par l'équipe de modération."
+
+#: backoffice/views.py:254
+msgid "The listing was removed."
+msgstr "L'annonce a été retirée."
+
+#: templates/bookings/detail.html:63
+msgid "The listing's terms changed"
+msgstr "Les conditions de l'annonce ont changé"
+
+#: listings/forms.py:86 listings/models.py:81
+msgid "The maximum price must be at least the minimum price."
+msgstr "Le prix maximum doit être au moins égal au prix minimum."
+
+#: templates/bookings/detail.html:30
+msgid "The problem, as described"
+msgstr "Le problème, tel que décrit"
+
+#: reviews/models.py:39
+msgid "The reply can't be empty."
+msgstr "La réponse ne peut pas être vide."
+
+#: bookings/services.py:151
+#, python-format
+msgid "The request %(ref)s expired without an answer."
+msgstr "La demande %(ref)s a expiré sans réponse."
+
+#: templates/bookings/book.html:31
+msgid "The request stays"
+msgstr "La demande reste"
+
+#: backoffice/views.py:254
+msgid "The review was removed."
+msgstr "L'avis a été retiré."
+
+#: templates/core/home.html:8
+msgid "The right handyman,"
+msgstr "Le bon artisan,"
+
+#: templates/bookings/detail.html:57
+#, python-format
+msgid "The slot is held for you. %(first_name)s has until"
+msgstr "Le créneau vous est réservé. %(first_name)s a jusqu'au"
+
+#: bookings/forms.py:120 bookings/models.py:42
+msgid "The slot must end after it starts."
+msgstr "Le créneau doit se terminer après son début."
+
+#: templates/bookings/list.html:23
+msgid "The terms changed: your answer is needed"
+msgstr "Les conditions ont changé : votre réponse est nécessaire"
+
+#: bookings/services.py:128 core/management/commands/seed_demo.py:400
+#, python-format
+msgid "The terms of “%(title)s” changed. Your booking %(ref)s is on hold until you accept or refuse the new terms."
+msgstr "Les conditions de « %(title)s » ont changé. Votre réservation %(ref)s est en attente jusqu'à ce que vous acceptiez ou refusiez les nouvelles conditions."
+
+#: listings/forms.py:68
+msgid "The trade can't be changed after the listing is created."
+msgstr "Le métier ne peut plus être changé après la création de l'annonce."
+
+#: accounts/forms.py:66
+msgid "The two passwords don't match."
+msgstr "Les deux mots de passe ne correspondent pas."
+
+#: accounts/views.py:86
+msgid "This account is suspended or banned. You can't sign in. Contact support@khadamni.tn."
+msgstr "Ce compte est suspendu ou banni. Vous ne pouvez pas vous connecter. Contactez support@khadamni.tn."
+
+#: bookings/models.py:153
+#, python-format
+msgid "This booking is “%(status)s”, so that action isn't possible."
+msgstr "Cette réservation est « %(status)s », cette action n'est donc pas possible."
+
+#: templates/accounts/delete_account.html:7
+msgid "This can't be undone. Your pending and accepted bookings will be cancelled, the other party will be told, and your listings will disappear."
+msgstr "C'est définitif. Vos réservations en attente et acceptées seront annulées, l'autre partie sera prévenue, et vos annonces disparaîtront."
+
+#: accounts/views.py:66
+msgid "This code isn't right. Check the last message we sent you."
+msgstr "Ce code n'est pas bon. Vérifiez le dernier message que nous vous avons envoyé."
+
+#: templates/backoffice/report_detail.html:11
+msgid "This content no longer exists."
+msgstr "Ce contenu n'existe plus."
+
+#: accounts/views.py:168
+msgid "This isn't your password."
+msgstr "Ce n'est pas votre mot de passe."
+
+#: templates/accounts/password_reset_confirm.html:15
+msgid "This link has expired or was already used."
+msgstr "Ce lien a expiré ou a déjà été utilisé."
+
+#: bookings/services.py:40
+msgid "This listing can't be booked from your account."
+msgstr "Cette annonce ne peut pas être réservée depuis votre compte."
+
+#: bookings/views.py:30
+msgid "This listing can't be booked right now."
+msgstr "Cette annonce ne peut pas être réservée pour le moment."
+
+#: templates/listings/my_listings.html:29
+msgid "This listing has active bookings"
+msgstr "Cette annonce a des réservations en cours"
+
+#: listings/models.py:151
+msgid "This listing has active bookings, so it can't be deleted."
+msgstr "Cette annonce a des réservations en cours, elle ne peut donc pas être supprimée."
+
+#: templates/listings/detail.html:6
+#, python-format
+msgid "This listing is <b>%(status)s</b>: only its handyman and the administrators can see it."
+msgstr "Cette annonce est <b>%(status)s</b> : seuls son artisan et les administrateurs peuvent la voir."
+
+#: templates/listings/detail.html:6
+#, python-format
+msgid "This listing is <b>%(status)s</b>: only you can see it."
+msgstr "Cette annonce est <b>%(status)s</b> : vous seul pouvez la voir."
+
+#: templates/messaging/conversation.html:14
+msgid "This message was removed by the moderation team."
+msgstr "Ce message a été retiré par l'équipe de modération."
+
+#: bookings/forms.py:127
+#, python-format
+msgid "This overlaps your slot %(start)s–%(end)s on that day."
+msgstr "Ce créneau chevauche votre créneau %(start)s–%(end)s ce jour-là."
+
+#: templates/core/404.html:7
+msgid "This page doesn't exist, or the listing is no longer online."
+msgstr "Cette page n'existe pas, ou l'annonce n'est plus en ligne."
+
+#: core/views.py:73
+msgid "This page was out of date because you signed in or out in another tab, or came back to an old page. It has been reloaded: please try again."
+msgstr "Cette page n'était plus à jour parce que vous vous êtes connecté ou déconnecté dans un autre onglet, ou êtes revenu sur une ancienne page. Elle a été rechargée : veuillez réessayer."
+
+#: bookings/views.py:271
+msgid "This slot has a booking, so it stays in your calendar."
+msgstr "Ce créneau a une réservation, il reste donc dans votre calendrier."
+
+#: bookings/forms.py:118
+msgid "This time has already passed today."
+msgstr "Cette heure est déjà passée aujourd'hui."
+
+#: trades/views.py:44
+msgid "This trade is already verified or being checked."
+msgstr "Ce métier est déjà vérifié ou en cours de vérification."
+
+#: bookings/forms.py:57
+msgid "Thu"
+msgstr "Jeu"
+
+#: templates/accounts/sign_up.html:19
+msgid "Tick each trade you practise and give your years of experience. You will be able to get each one verified later."
+msgstr "Cochez chaque métier que vous exercez et indiquez vos années d'expérience. Vous pourrez faire vérifier chacun d'eux plus tard."
+
+#: core/management/commands/seed_demo.py:37
+msgid "Tile installer"
+msgstr "Carreleur"
+
+#: core/constants.py:42
+msgid "Tiling"
+msgstr "Carrelage"
+
+#: templates/core/demo.html:18
+msgid "Timed rules run when the site is used."
+msgstr "Les règles horaires s'appliquent quand le site est utilisé."
+
+#: bookings/forms.py:64
+msgid "To"
+msgstr "Au"
+
+#: templates/backoffice/base.html:12
+msgid "To process"
+msgstr "À traiter"
+
+#: templates/backoffice/content.html:9 templates/backoffice/dashboard.html:32
+#: templates/backoffice/trades.html:7 templates/backoffice/verifications.html:8
+#: templates/core/home.html:11 templates/listings/my_listings.html:13
+#: trades/forms.py:13
+msgid "Trade"
+msgstr "Métier"
+
+#: templates/listings/detail.html:18
+msgid "Trade status"
+msgstr "Statut du métier"
+
+#: templates/accounts/handyman_profile.html:30
+#: templates/backoffice/base.html:18 templates/backoffice/trades.html:2
+#: templates/backoffice/trades.html:4 templates/backoffice/user_detail.html:10
+msgid "Trades"
+msgstr "Métiers"
+
+#: templates/listings/search.html:48
+msgid "Try another city, a wider price range, or remove the “verified only” filter."
+msgstr "Essayez une autre ville, une fourchette de prix plus large, ou retirez le filtre « vérifiés uniquement »."
+
+#: templates/core/demo.html:35
+msgid "Try it with a demo account"
+msgstr "Essayez avec un compte de démo"
+
+#: bookings/forms.py:57
+msgid "Tue"
+msgstr "Mar"
+
+#: accounts/forms.py:153
+msgid "Type your password to confirm"
+msgstr "Saisissez votre mot de passe pour confirmer"
+
+#: templates/listings/my_listings.html:25
+msgid "Unpublish"
+msgstr "Dépublier"
+
+#: listings/models.py:46
+msgid "Unpublished"
+msgstr "Dépubliée"
+
+#: templates/accounts/handyman_profile.html:34 templates/listings/_card.html:5
+#: templates/listings/detail.html:18 trades/models.py:58
+msgid "Unverified"
+msgstr "Non vérifié"
+
+#: templates/listings/detail.html:22
+#, python-format
+msgid "Updated %(updated_at)s"
+msgstr "Modifiée le %(updated_at)s"
+
+#: templates/core/demo.html:20
+msgid "Uploaded files are temporary."
+msgstr "Les fichiers envoyés sont temporaires."
+
+#: templates/accounts/sign_in.html:8
+msgid "Use the e-mail address or the phone number of your account."
+msgstr "Utilisez l'adresse e-mail ou le numéro de téléphone de votre compte."
+
+#: moderation/models.py:12
+msgid "User"
+msgstr "Utilisateur"
+
+#: templates/moderation/report.html:10
+#, python-format
+msgid "User %(full_name)s"
+msgstr "Utilisateur %(full_name)s"
+
+#: backoffice/views.py:112 moderation/models.py:23
+msgid "User suspended"
+msgstr "Utilisateur suspendu"
+
+#: trades/models.py:59
+msgid "Verification pending"
+msgstr "Vérification en cours"
+
+#: templates/backoffice/base.html:13 templates/backoffice/verifications.html:2
+#: templates/backoffice/verifications.html:4
+msgid "Verification requests"
+msgstr "Demandes de vérification"
+
+#: templates/backoffice/dashboard.html:12
+msgid "Verification requests waiting"
+msgstr "Demandes de vérification en attente"
+
+#: notifications/models.py:34
+msgid "Verification result"
+msgstr "Résultat de vérification"
+
+#: templates/backoffice/trades.html:7 trades/models.py:60
+msgid "Verified"
+msgstr "Vérifié"
+
+#: listings/forms.py:103
+msgid "Verified handymen only"
+msgstr "Artisans vérifiés uniquement"
+
+#: templates/trades/my_trades.html:17
+#, python-format
+msgid "Verified on %(processed_at)s."
+msgstr "Vérifié le %(processed_at)s."
+
+#: templates/listings/search.html:30
+msgid "Verified only ✕"
+msgstr "Vérifiés uniquement ✕"
+
+#: templates/backoffice/reports.html:13 templates/backoffice/users.html:17
+#: templates/backoffice/verifications.html:13
+msgid "View"
+msgstr "Voir"
+
+#: templates/bookings/detail.html:9
+#, python-format
+msgid "WORK ORDER · %(reference)s"
+msgstr "BON D'INTERVENTION · %(reference)s"
+
+#: templates/backoffice/verifications.html:6
+msgid "Waiting"
+msgstr "En attente"
+
+#: templates/bookings/detail.html:57
+#, python-format
+msgid "Waiting for %(first_name)s"
+msgstr "En attente de %(first_name)s"
+
+#: templates/accounts/activate.html:8
+#, python-format
+msgid "We sent a 6-digit code by SMS to <b>%(phone)s</b>. Type it below to activate your account."
+msgstr "Nous avons envoyé un code à 6 chiffres par SMS au <b>%(phone)s</b>. Saisissez-le ci-dessous pour activer votre compte."
+
+#: templates/accounts/activate.html:8
+#, python-format
+msgid "We sent a 6-digit code to <b>%(email)s</b>. Type it below to activate your account."
+msgstr "Nous avons envoyé un code à 6 chiffres à <b>%(email)s</b>. Saisissez-le ci-dessous pour activer votre compte."
+
+#: accounts/views.py:55
+msgid "We sent you a new code."
+msgstr "Nous vous avons envoyé un nouveau code."
+
+#: bookings/forms.py:57
+msgid "Wed"
+msgstr "Mer"
+
+#: accounts/views.py:62
+#, python-format
+msgid "Welcome to Khadamni, %(name)s!"
+msgstr "Bienvenue sur Khadamni, %(name)s !"
+
+#: core/management/commands/seed_demo.py:35
+msgid "Welder"
+msgstr "Soudeur"
+
+#: core/constants.py:36
+msgid "Welding"
+msgstr "Soudure"
+
+#: templates/listings/detail.html:23
+#, python-format
+msgid "What clients say about %(first_name)s"
+msgstr "Ce que les clients disent de %(first_name)s"
+
+#: templates/core/home.html:12
+msgid "What do you need?"
+msgstr "De quoi avez-vous besoin ?"
+
+#: templates/core/demo.html:12
+msgid "What does not work, or only partly"
+msgstr "Ce qui ne fonctionne pas, ou en partie"
+
+#: templates/backoffice/base.html:31 templates/base.html:44
+msgid "What is limited?"
+msgstr "Qu'est-ce qui est limité ?"
+
+#: moderation/views.py:17
+msgid "What is wrong?"
+msgstr "Quel est le problème ?"
+
+#: bookings/forms.py:18
+msgid "What needs doing? Since when? Anything the handyman should bring?"
+msgstr "Que faut-il faire ? Depuis quand ? L'artisan doit-il apporter quelque chose ?"
+
+#: listings/forms.py:47
+msgid "What you do, what is included, materials, how long it usually takes…"
+msgstr "Ce que vous faites, ce qui est inclus, les matériaux, la durée habituelle…"
+
+#: templates/moderation/report.html:7
+msgid "What's the problem?"
+msgstr "Quel est le problème ?"
+
+#: templates/backoffice/log.html:5
+msgid "When"
+msgstr "Quand"
+
+#: templates/bookings/detail.html:111
+msgid "Why are you cancelling?"
+msgstr "Pourquoi annulez-vous ?"
+
+#: listings/forms.py:54 templates/listings/detail.html:20
+msgid "Work specification"
+msgstr "Description des travaux"
+
+#: bookings/forms.py:65
+msgid "Working days"
+msgstr "Jours travaillés"
+
+#: templates/base.html:65 templates/partials/space_nav.html:2
+msgid "Workshop"
+msgstr "Atelier"
+
+#: messaging/services.py:27
+msgid "Write a message or attach a picture."
+msgstr "Écrivez un message ou joignez une image."
+
+#: templates/messaging/conversation.html:24
+msgid "Write a message…"
+msgstr "Écrire un message…"
+
+#: accounts/views.py:80
+msgid "Wrong e-mail, phone number or password."
+msgstr "E-mail, numéro de téléphone ou mot de passe incorrect."
+
+#: trades/forms.py:14
+msgid "Years of experience"
+msgstr "Années d'expérience"
+
+#: templates/accounts/sign_up.html:24
+#, python-format
+msgid "Years of experience in %(name)s"
+msgstr "Années d'expérience comme %(name)s"
+
+#: bookings/views.py:145
+msgid "You accepted the new terms: the booking goes on."
+msgstr "Vous avez accepté les nouvelles conditions : la réservation continue."
+
+#: templates/core/home.html:82
+msgid "You are a handyman?"
+msgstr "Vous êtes artisan ?"
+
+#: bookings/services.py:80
+msgid "You are not part of this booking."
+msgstr "Vous ne faites pas partie de cette réservation."
+
+#: messaging/services.py:24
+msgid "You are not part of this conversation."
+msgstr "Vous ne faites pas partie de cette conversation."
+
+#: accounts/views.py:106
+msgid "You are signed out."
+msgstr "Vous êtes déconnecté."
+
+#: bookings/forms.py:29
+msgid "You can attach up to 5 photos."
+msgstr "Vous pouvez joindre jusqu'à 5 photos."
+
+#: templates/bookings/detail.html:82
+#, python-format
+msgid "You can mark the job as started on %(date)s."
+msgstr "Vous pourrez marquer l'intervention comme commencée le %(date)s."
+
+#: bookings/forms.py:116
+#, python-format
+msgid "You can plan up to %(n)d weeks ahead."
+msgstr "Vous pouvez planifier jusqu'à %(n)d semaines à l'avance."
+
+#: reviews/views.py:21
+msgid "You can review a job once it is completed."
+msgstr "Vous pourrez noter une intervention une fois qu'elle est terminée."
+
+#: bookings/views.py:27
+msgid "You can't book your own listing."
+msgstr "Vous ne pouvez pas réserver votre propre annonce."
+
+#: moderation/views.py:34
+msgid "You can't report your own content."
+msgstr "Vous ne pouvez pas signaler votre propre contenu."
+
+#: messaging/services.py:14
+msgid "You can't start a conversation with yourself."
+msgstr "Vous ne pouvez pas démarrer une conversation avec vous-même."
+
+#: reviews/models.py:37
+msgid "You have already replied to this review."
+msgstr "Vous avez déjà répondu à cet avis."
+
+#: reviews/views.py:24
+msgid "You have already reviewed this job."
+msgstr "Vous avez déjà noté cette intervention."
+
+#: templates/trades/my_trades.html:36
+msgid "You have declared every trade available."
+msgstr "Vous avez déclaré tous les métiers disponibles."
+
+#: bookings/views.py:146
+msgid "You refused the new terms: the booking is cancelled."
+msgstr "Vous avez refusé les nouvelles conditions : la réservation est annulée."
+
+#: templates/listings/detail.html:42
+msgid "You'll be asked to sign in first."
+msgstr "Vous devrez d'abord vous connecter."
+
+#: templates/messaging/inbox.html:13
+msgid "You:"
+msgstr "Vous :"
+
+#: accounts/models.py:156
+#, python-format
+msgid "Your Khadamni activation code: %(code)s"
+msgstr "Votre code d'activation Khadamni : %(code)s"
+
+#: accounts/views.py:173
+msgid "Your account has been deleted. Your active bookings were cancelled."
+msgstr "Votre compte a été supprimé. Vos réservations en cours ont été annulées."
+
+#: accounts/middleware.py:33
+msgid "Your account has been suspended. Contact support@khadamni.tn."
+msgstr "Votre compte a été suspendu. Contactez support@khadamni.tn."
+
+#: accounts/views.py:64
+msgid "Your account is active. Welcome!"
+msgstr "Votre compte est actif. Bienvenue !"
+
+#: accounts/views.py:38
+msgid "Your account is created. We sent a 6-digit code by SMS."
+msgstr "Votre compte est créé. Nous avons envoyé un code à 6 chiffres par SMS."
+
+#: accounts/views.py:36
+msgid "Your account is created. We sent a 6-digit code by e-mail."
+msgstr "Votre compte est créé. Nous avons envoyé un code à 6 chiffres par e-mail."
+
+#: accounts/views.py:83
+msgid "Your account isn't active yet: enter the code we sent you."
+msgstr "Votre compte n'est pas encore actif : saisissez le code que nous vous avons envoyé."
+
+#: backoffice/views.py:195
+#, python-format
+msgid "Your account was banned. Reason: %(reason)s"
+msgstr "Votre compte a été banni. Motif : %(reason)s"
+
+#: backoffice/views.py:198
+#, python-format
+msgid "Your account was suspended. Reason: %(reason)s"
+msgstr "Votre compte a été suspendu. Motif : %(reason)s"
+
+#: templates/accounts/profile.html:35
+msgid "Your active bookings are cancelled and your listings removed. Past bookings stay anonymous for the other party."
+msgstr "Vos réservations en cours sont annulées et vos annonces retirées. Les réservations passées restent anonymes pour l'autre partie."
+
+#: core/views.py:70
+msgid "Your browser didn't send this site's security cookie. Allow cookies for this site, then try again."
+msgstr "Votre navigateur n'a pas envoyé le cookie de sécurité de ce site. Autorisez les cookies pour ce site, puis réessayez."
+
+#: reviews/forms.py:8
+msgid "Your comment"
+msgstr "Votre commentaire"
+
+#: templates/accounts/profile.html:26
+msgid "Your e-mail address is your sign-in name:"
+msgstr "Votre adresse e-mail est votre identifiant de connexion :"
+
+#: templates/accounts/sign_up.html:33
+msgid "Your exact address and phone number are never shown on a listing."
+msgstr "Votre adresse exacte et votre numéro de téléphone ne sont jamais affichés sur une annonce."
+
+#: core/management/commands/seed_demo.py:408
+#, python-format
+msgid "Your listing change put %(n)s booking on hold."
+msgstr "Votre modification d'annonce a mis %(n)s réservation en attente."
+
+#: listings/views.py:118
+msgid "Your listing is published."
+msgstr "Votre annonce est publiée."
+
+#: listings/views.py:152
+msgid "Your listing is saved."
+msgstr "Votre annonce est enregistrée."
+
+#: backoffice/views.py:218
+#, python-format
+msgid "Your listing “%(title)s” was removed because it breaks the rules."
+msgstr "Votre annonce « %(title)s » a été retirée car elle enfreint les règles."
+
+#: accounts/views.py:156
+msgid "Your password has been changed."
+msgstr "Votre mot de passe a été changé."
+
+#: accounts/views.py:133
+msgid "Your password has been changed. You can sign in."
+msgstr "Votre mot de passe a été changé. Vous pouvez vous connecter."
+
+#: accounts/views.py:144
+msgid "Your profile is saved."
+msgstr "Votre profil est enregistré."
+
+#: templates/trades/my_trades.html:38
+msgid "Your proofs are only visible to you and to the administrators."
+msgstr "Vos justificatifs ne sont visibles que par vous et les administrateurs."
+
+#: reviews/forms.py:6 templates/reviews/write.html:10
+msgid "Your rating"
+msgstr "Votre note"
+
+#: reviews/forms.py:13 templates/reviews/mine.html:12
+msgid "Your reply"
+msgstr "Votre réponse"
+
+#: reviews/views.py:56
+msgid "Your reply is published under the review."
+msgstr "Votre réponse est publiée sous l'avis."
+
+#: backoffice/views.py:139
+#, python-format
+msgid "Your report #%(n)s was processed (%(decision)s). Thank you."
+msgstr "Votre signalement n° %(n)s a été traité (%(decision)s). Merci."
+
+#: trades/views.py:54
+msgid "Your request is sent. An administrator will check your proof."
+msgstr "Votre demande est envoyée. Un administrateur va vérifier votre justificatif."
+
+#: bookings/views.py:41
+msgid "Your request is sent. The handyman has 48 hours to answer; the slot is held for you meanwhile."
+msgstr "Votre demande est envoyée. L'artisan a 48 heures pour répondre ; le créneau vous est réservé en attendant."
+
+#: trades/models.py:123
+#, python-format
+msgid "Your trade “%(trade)s” is now verified."
+msgstr "Votre métier « %(trade)s » est maintenant vérifié."
+
+#: templates/accounts/sign_up.html:18
+msgid "Your trades"
+msgstr "Vos métiers"
+
+#: core/management/commands/seed_demo.py:419 trades/models.py:138
+#, python-format
+msgid "Your verification request for “%(trade)s” was rejected: %(reason)s"
+msgstr "Votre demande de vérification pour « %(trade)s » a été rejetée : %(reason)s"
+
+#: templates/messaging/inbox.html:13
+msgid "[message removed]"
+msgstr "[message retiré]"
+
+#: templates/backoffice/report_detail.html:17
+msgid "[picture]"
+msgstr "[image]"
+
+#: accounts/models.py:188
+msgid "about me"
+msgstr "à propos de moi"
+
+#: backoffice/views.py:202
+msgid "account active"
+msgstr "compte réactivé"
+
+#: backoffice/views.py:201
+msgid "account banned"
+msgstr "compte banni"
+
+#: backoffice/views.py:201
+msgid "account suspended"
+msgstr "compte suspendu"
+
+#: trades/models.py:23
+msgid "active"
+msgstr "actif"
+
+#: bookings/models.py:90
+msgid "address of the job"
+msgstr "adresse de l'intervention"
+
+#: templates/backoffice/report_detail.html:38
+#: templates/backoffice/verification_detail.html:35
+msgid "an administrator"
+msgstr "un administrateur"
+
+#: templates/bookings/book.html:31
+#, python-format
+msgid "and the slot is held for you while %(first_name)s answers, within 48 hours. Payment is made directly to the handyman after the job."
+msgstr "et le créneau vous est réservé pendant que %(first_name)s répond, sous 48 heures. Le paiement se fait directement à l'artisan après l'intervention."
+
+#: templates/core/home.html:8
+msgid "at your door,"
+msgstr "à votre porte,"
+
+#: templates/backoffice/report_detail.html:19
+#, python-format
+msgid "by %(full_name)s on %(full_name2)s"
+msgstr "de %(full_name)s sur %(full_name2)s"
+
+#: templates/bookings/detail.html:38
+#, python-format
+msgid "by %(short_name)s"
+msgstr "par %(short_name)s"
+
+#: accounts/models.py:68 listings/models.py:59
+msgid "city"
+msgstr "ville"
+
+#: accounts/models.py:73
+msgid "created at"
+msgstr "créé le"
+
+#: templates/bookings/availability.html:26
+msgid "day off"
+msgstr "jour de repos"
+
+#: bookings/models.py:91
+msgid "description of the problem"
+msgstr "description du problème"
+
+#: accounts/models.py:65
+msgid "e-mail"
+msgstr "e-mail"
+
+#: templates/backoffice/user_detail.html:20
+msgid "e.g. Repeated reports for insulting messages."
+msgstr "ex. Signalements répétés pour messages insultants."
+
+#: templates/backoffice/verification_detail.html:30
+msgid "e.g. The certificate is not legible. Please send a clearer scan."
+msgstr "ex. Le certificat n'est pas lisible. Merci d'envoyer un scan plus net."
+
+#: accounts/models.py:63
+msgid "first name"
+msgstr "prénom"
+
+#: accounts/models.py:67 listings/models.py:58
+msgid "governorate"
+msgstr "gouvernorat"
+
+#: trades/models.py:22
+msgid "icon"
+msgstr "icône"
+
+#: accounts/models.py:77
+msgid "language"
+msgstr "langue"
+
+#: accounts/models.py:64
+msgid "last name"
+msgstr "nom"
+
+#: listings/models.py:74
+msgid "listing"
+msgstr "annonce"
+
+#: backoffice/views.py:219
+msgid "listing removed"
+msgstr "annonce retirée"
+
+#: templates/core/home.html:22
+msgid "listings online"
+msgstr "annonces en ligne"
+
+#: listings/forms.py:99
+msgid "max"
+msgstr "max"
+
+#: listings/models.py:62
+msgid "maximum price (TND)"
+msgstr "prix maximum (TND)"
+
+#: backoffice/views.py:228
+msgid "message removed"
+msgstr "message retiré"
+
+#: listings/forms.py:98
+msgid "min"
+msgstr "min"
+
+#: listings/models.py:61
+msgid "minimum price (TND)"
+msgstr "prix minimum (TND)"
+
+#: trades/models.py:21
+msgid "name"
+msgstr "nom"
+
+#: templates/listings/_card.html:14
+msgid "no review yet"
+msgstr "aucun avis pour l'instant"
+
+#: core/templatetags/kh.py:71
+msgid "not set"
+msgstr "non renseigné"
+
+#: templates/messaging/conversation.html:31
+#, python-format
+msgid "on %(started_at)s."
+msgstr "le %(started_at)s."
+
+#: templates/core/home.html:8
+msgid "on time."
+msgstr "à l'heure."
+
+#: templates/core/home.html:24
+msgid "one by one"
+msgstr "un par un"
+
+#: templates/accounts/password_reset.html:9
+msgid "open the reset page"
+msgstr "ouvrir la page de réinitialisation"
+
+#: templates/bookings/detail.html:28
+msgid "paid directly to the handyman"
+msgstr "payé directement à l'artisan"
+
+#: templates/bookings/book.html:31
+msgid "pending"
+msgstr "en attente"
+
+#: listings/models.py:17
+msgid "per hour"
+msgstr "de l'heure"
+
+#: listings/models.py:16
+msgid "per job"
+msgstr "par intervention"
+
+#: listings/models.py:18
+msgid "per m²"
+msgstr "par m²"
+
+#: accounts/models.py:66
+msgid "phone number"
+msgstr "numéro de téléphone"
+
+#: listings/models.py:63
+msgid "pricing unit"
+msgstr "unité de prix"
+
+#: listings/models.py:60
+msgid "radius (km)"
+msgstr "rayon (km)"
+
+#: trades/models.py:100
+msgid "reason for rejection"
+msgstr "motif du rejet"
+
+#: templates/bookings/detail.html:28
+msgid "recorded at the end of the job"
+msgstr "enregistré à la fin de l'intervention"
+
+#: templates/listings/form.html:28
+msgid "remove"
+msgstr "retirer"
+
+#: templates/messaging/conversation.html:17
+msgid "report"
+msgstr "signaler"
+
+#: backoffice/views.py:137
+msgid "report closed"
+msgstr "signalement clos"
+
+#: backoffice/views.py:224
+msgid "review removed"
+msgstr "avis retiré"
+
+#: accounts/models.py:69
+msgid "role"
+msgstr "rôle"
+
+#: accounts/models.py:70
+msgid "status"
+msgstr "statut"
+
+#: templates/backoffice/report_detail.html:32
+msgid "the owner"
+msgstr "le propriétaire"
+
+#: core/management/commands/seed_demo.py:420
+msgid "the photos don't show tiling work."
+msgstr "les photos ne montrent pas de travaux de carrelage."
+
+#: listings/models.py:56
+msgid "title"
+msgstr "titre"
+
+#: templates/bookings/detail.html:57
+msgid "to answer."
+msgstr "pour répondre."
+
+#: trades/models.py:28
+msgid "trade"
+msgstr "métier"
+
+#: backoffice/views.py:271
+msgid "trade added"
+msgstr "métier ajouté"
+
+#: backoffice/views.py:297
+msgid "trade deactivated"
+msgstr "métier désactivé"
+
+#: backoffice/views.py:302
+msgid "trade reactivated"
+msgstr "métier réactivé"
+
+#: backoffice/views.py:291
+msgid "trade renamed"
+msgstr "métier renommé"
+
+#: templates/core/home.html:23
+msgid "trades"
+msgstr "métiers"
+
+#: accounts/models.py:87
+msgid "user"
+msgstr "utilisateur"
+
+#: backoffice/views.py:90
+msgid "verification approved"
+msgstr "vérification approuvée"
+
+#: backoffice/views.py:100
+msgid "verification rejected"
+msgstr "vérification rejetée"
+
+#: templates/listings/detail.html:17
+#, python-format
+msgid "within %(radius_km)s km"
+msgstr "dans un rayon de %(radius_km)s km"
+
+#: listings/models.py:57
+msgid "work specification"
+msgstr "description des travaux"
+
+#: templates/accounts/sign_up.html:24
+msgid "years"
+msgstr "ans"
+
+#: trades/models.py:65
+msgid "years of experience"
+msgstr "années d'expérience"
+
+#: templates/base.html:6
+msgid "· Khadamni"
+msgstr "· Khadamni"
+
+#: templates/backoffice/base.html:3
+msgid "· Khadamni back-office"
+msgstr "· back-office Khadamni"
+
+#: templates/base.html:54
+msgid "· book a qualified handyman near you. Payment is made directly with the handyman."
+msgstr "· réservez un artisan qualifié près de chez vous. Le paiement se fait directement avec l'artisan."
+
+#: templates/backoffice/base.html:31 templates/base.html:44
+msgid "· no real e-mails, SMS or phone notifications · test data can be reset"
+msgstr "· pas de vrais e-mails, SMS ou notifications sur téléphone · les données de test peuvent être réinitialisées"
+
+#: templates/accounts/handyman_profile.html:11
+#, python-format
+msgid "· on Khadamni since %(created_at)s"
+msgstr "· sur Khadamni depuis %(created_at)s"
+
+#: templates/backoffice/report_detail.html:17
+msgid "· removed"
+msgstr "· retiré"
+
+#: templates/messaging/conversation.html:17
+msgid "· seen"
+msgstr "· vu"
+
+#: templates/reviews/mine.html:6
+msgid "· you can reply once to each review."
+msgstr "· vous pouvez répondre une fois à chaque avis."
+
+#: templates/bookings/availability.html:24
+msgid "×"
+msgstr "×"
+
+#: listings/forms.py:34
+#, python-format
+msgid "“%(name)s” is larger than 5 MB."
+msgstr "« %(name)s » dépasse 5 Mo."
+
+#: listings/views.py:171
+#, python-format
+msgid "“%(title)s” is deleted."
+msgstr "« %(title)s » est supprimée."
+
+#: listings/views.py:168
+#, python-format
+msgid "“%(title)s” is no longer visible. Its bookings stay as they are."
+msgstr "« %(title)s » n'est plus visible. Ses réservations restent inchangées."
+
+#: listings/views.py:165
+#, python-format
+msgid "“%(title)s” is published."
+msgstr "« %(title)s » est publiée."
+
+#: bookings/services.py:135
+#, python-format
+msgid "“%(title)s” was updated (title or pictures). Nothing changes for your booking."
+msgstr "« %(title)s » a été modifiée (titre ou photos). Rien ne change pour votre réservation."
+
+#: backoffice/views.py:303
+#, python-format
+msgid "“%(trade)s” is active again."
+msgstr "« %(trade)s » est de nouveau actif."
+
+#: backoffice/views.py:272
+#, python-format
+msgid "“%(trade)s” is added to the trades."
+msgstr "« %(trade)s » est ajouté aux métiers."
+
+#: trades/views.py:31
+#, python-format
+msgid "“%(trade)s” is added to your trades. Send a proof to get it verified."
+msgstr "« %(trade)s » est ajouté à vos métiers. Envoyez un justificatif pour le faire vérifier."
+
+#: backoffice/views.py:298
+#, python-format
+msgid "“%(trade)s” is deactivated: its listings are hidden from search."
+msgstr "« %(trade)s » est désactivé : ses annonces sont masquées dans la recherche."
+
+#: templates/accounts/handyman_profile.html:37
+msgid "“Verified” means an administrator checked a diploma, a professional licence or a portfolio for that trade."
+msgstr "« Vérifié » signifie qu'un administrateur a contrôlé un diplôme, une licence professionnelle ou un portfolio pour ce métier."
+
+#: templates/backoffice/user_detail.html:4
+msgid "← Accounts"
+msgstr "← Comptes"
+
+#: templates/bookings/detail.html:5
+msgid "← All bookings"
+msgstr "← Toutes les réservations"
+
+#: templates/messaging/conversation.html:5
+msgid "← Messages"
+msgstr "← Messages"
+
+#: templates/bookings/availability.html:9
+msgid "← Previous week"
+msgstr "← Semaine précédente"
+
+#: templates/backoffice/report_detail.html:4
+msgid "← Reports"
+msgstr "← Signalements"
+
+#: templates/backoffice/verification_detail.html:4
+msgid "← Verification requests"
+msgstr "← Demandes de vérification"
+
+#: templates/bookings/list.html:22
+#, python-format
+msgid "⏳ answer within %(hours_left)s h"
+msgstr "⏳ répondre sous %(hours_left)s h"
+
+#: templates/accounts/handyman_profile.html:34 templates/listings/_card.html:5
+#: templates/listings/detail.html:18
+msgid "✓ Verified"
+msgstr "✓ Vérifié"
+
+#: templates/messaging/inbox.html:13
+msgid "📷 picture"
+msgstr "📷 image"
+

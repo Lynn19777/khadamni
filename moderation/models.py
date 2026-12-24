@@ -1,25 +1,26 @@
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 
 class Report(models.Model):
     """A report sent by a signed-in user about a listing, a user, a message or a review."""
 
     class Target(models.TextChoices):  # ReportTarget
-        LISTING = "listing", "Listing"
-        USER = "user", "User"
-        MESSAGE = "message", "Message"
-        REVIEW = "review", "Review"
+        LISTING = "listing", _("Listing")
+        USER = "user", _("User")
+        MESSAGE = "message", _("Message")
+        REVIEW = "review", _("Review")
 
     class Status(models.TextChoices):  # ReportStatus
-        OPEN = "open", "Open"
-        CLOSED = "closed", "Closed"
+        OPEN = "open", _("Open")
+        CLOSED = "closed", _("Closed")
 
     class Decision(models.TextChoices):  # ReportDecision
-        NO_ACTION = "no_action", "No action"
-        CONTENT_REMOVED = "content_removed", "Content removed"
-        USER_SUSPENDED = "user_suspended", "User suspended"
+        NO_ACTION = "no_action", _("No action")
+        CONTENT_REMOVED = "content_removed", _("Content removed")
+        USER_SUSPENDED = "user_suspended", _("User suspended")
 
     reporter = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="reports_sent")
     target_type = models.CharField(max_length=10, choices=Target.choices)

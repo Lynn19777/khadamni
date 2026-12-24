@@ -1,15 +1,15 @@
-{% extends "base.html" %}
-{% block title %}Activate your account{% endblock %}
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Activate your account" %}{% endblock %}
 {% block content %}
 <div class="wrap-narrow page" style="max-width:520px">
   <div class="sheet">
-    <div class="kicker">Step 2 of 2</div>
-    <h1>Enter your code</h1>
-    <p class="muted">We sent a 6-digit code {% if pending_user.activation_channel == 'sms' %}by SMS to <b>{{ pending_user.phone }}</b>{% else %}to <b>{{ pending_user.email }}</b>{% endif %}. Type it below to activate your account.</p>
-    {% if SHOW_DEMO_CODES %}<p class="demo-code">Demo mode: no real {% if pending_user.activation_channel == 'sms' %}SMS{% else %}e-mail{% endif %} is sent. Your code is <b>{{ pending_user.activation_code }}</b></p>{% endif %}
+    <div class="kicker">{% translate "Step 2 of 2" %}</div>
+    <h1>{% translate "Enter your code" %}</h1>
+    <p class="muted">{% if pending_user.activation_channel == 'sms' %}{% blocktranslate trimmed with phone=pending_user.phone %}We sent a 6-digit code by SMS to <b>{{ phone }}</b>. Type it below to activate your account.{% endblocktranslate %}{% else %}{% blocktranslate trimmed with email=pending_user.email %}We sent a 6-digit code to <b>{{ email }}</b>. Type it below to activate your account.{% endblocktranslate %}{% endif %}</p>
+    {% if SHOW_DEMO_CODES %}<p class="demo-code">{% if pending_user.activation_channel == 'sms' %}{% blocktranslate trimmed with code=pending_user.activation_code %}Demo mode: no real SMS is sent. Your code is <b>{{ code }}</b>{% endblocktranslate %}{% else %}{% blocktranslate trimmed with code=pending_user.activation_code %}Demo mode: no real e-mail is sent. Your code is <b>{{ code }}</b>{% endblocktranslate %}{% endif %}</p>{% endif %}
     <form method="post" novalidate>{% csrf_token %}
       {% include "partials/field.html" with f=form.code %}
-      <div class="actions"><button class="btn brick">Activate</button><button class="btn ghost" name="resend" value="1">Send a new code</button></div>
+      <div class="actions"><button class="btn brick">{% translate "Activate" %}</button><button class="btn ghost" name="resend" value="1">{% translate "Send a new code" %}</button></div>
     </form>
   </div>
 </div>

@@ -1,24 +1,24 @@
-{% extends "base.html" %}{% load kh %}
-{% block title %}Find a handyman{% endblock %}
+{% extends "base.html" %}{% load i18n kh %}
+{% block title %}{% translate "Find a handyman" %}{% endblock %}
 {% block content %}
 <div class="wrap page">
   <div class="page-head">
-    <div><h1>Find a handyman</h1><p>{{ page.paginator.count }} listing{{ page.paginator.count|pluralize }} match{{ page.paginator.count|pluralize:"es," }} your search</p></div>
+    <div><h1>{% translate "Find a handyman" %}</h1><p>{% blocktranslate trimmed count n=page.paginator.count %}{{ n }} listing matches your search{% plural %}{{ n }} listings match your search{% endblocktranslate %}</p></div>
   </div>
   <div class="search-layout">
     <form class="filters sheet flat" method="get" id="filters">
-      <h3>Filters</h3>
+      <h3>{% translate "Filters" %}</h3>
       {% include "partials/field.html" with f=form.q %}
       {% include "partials/field.html" with f=form.trade %}
       {% include "partials/field.html" with f=form.governorate %}
       {% include "partials/field.html" with f=form.city %}
       {% include "partials/cities.html" %}
-      <div class="field"><label>Price range (TND)</label><div class="row">{{ form.min_price }}{{ form.max_price }}</div></div>
+      <div class="field"><label>{% translate "Price range (TND)" %}</label><div class="row">{{ form.min_price }}{{ form.max_price }}</div></div>
       {% include "partials/field.html" with f=form.pricing_unit %}
       {% include "partials/field.html" with f=form.rating %}
-      <div class="field"><label style="display:flex;gap:8px;align-items:center;font-weight:600">{{ form.verified }} Verified handymen only</label></div>
+      <div class="field"><label style="display:flex;gap:8px;align-items:center;font-weight:600">{% blocktranslate trimmed with verified=form.verified %}{{ verified }} Verified handymen only{% endblocktranslate %}</label></div>
       <input type="hidden" name="sort" value="{{ form.sort.value|default:'' }}">
-      <div class="actions"><button class="btn block">Apply</button><a class="small" href="{% url 'listings:search' %}">Reset</a></div>
+      <div class="actions"><button class="btn block">{% translate "Apply" %}</button><a class="small" href="{% url 'listings:search' %}">{% translate "Reset" %}</a></div>
     </form>
     <div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap">
@@ -27,7 +27,7 @@
             {% if d.trade %}<a class="chip" href="{% qs trade='' page='' %}">{{ d.trade }} ✕</a>{% endif %}
             {% if d.governorate %}<a class="chip" href="{% qs governorate='' page='' %}">{{ d.governorate }} ✕</a>{% endif %}
             {% if d.city %}<a class="chip" href="{% qs city='' page='' %}">{{ d.city }} ✕</a>{% endif %}
-            {% if d.verified %}<a class="chip" href="{% qs verified='' page='' %}">Verified only ✕</a>{% endif %}
+            {% if d.verified %}<a class="chip" href="{% qs verified='' page='' %}">{% translate "Verified only ✕" %}</a>{% endif %}
             {% if d.rating %}<a class="chip" href="{% qs rating='' page='' %}">{{ d.rating }}★ + ✕</a>{% endif %}
             {% if d.q %}<a class="chip" href="{% qs q='' page='' %}">“{{ d.q }}” ✕</a>{% endif %}
           {% endif %}{% endwith %}
@@ -45,7 +45,7 @@
           {% if page.has_next %}<a href="{% qs page=page.next_page_number %}">→</a>{% endif %}
         </nav>{% endif %}
       {% else %}
-        <div class="empty"><h3>No listing matches</h3><p>Try another city, a wider price range, or remove the “verified only” filter.</p><a class="btn ghost" href="{% url 'listings:search' %}">Clear the filters</a></div>
+        <div class="empty"><h3>{% translate "No listing matches" %}</h3><p>{% translate "Try another city, a wider price range, or remove the “verified only” filter." %}</p><a class="btn ghost" href="{% url 'listings:search' %}">{% translate "Clear the filters" %}</a></div>
       {% endif %}
     </div>
   </div>

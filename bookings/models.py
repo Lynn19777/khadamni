@@ -7,6 +7,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext, gettext_lazy as _, gettext_noop
 
 from listings.models import Listing, PricingUnit
 
@@ -33,11 +34,12 @@ class TimeSlot(models.Model):
         unique_together = [("handyman", "date", "start_time")]
 
     def __str__(self):
-        return f"{self.date:%a %d %b} {self.start_time:%H:%M}–{self.end_time:%H:%M}"
+        # Numbers only, so the text reads the same in English and French (it goes into notifications)
+        return f"{self.date:%d/%m/%Y} {self.start_time:%H:%M}–{self.end_time:%H:%M}"
 
     def clean(self):
         if self.start_time and self.end_time and self.start_time >= self.end_time:
-            raise ValidationError("The slot must end after it starts.")
+            raise ValidationError(gettext("The slot must end after it starts."))
 
     @property
     def starts_at(self):
@@ -69,14 +71,14 @@ class Booking(models.Model):
     """A booking of a listing by a client, for one slot of the handyman's calendar."""
 
     class Status(models.TextChoices):  # BookingStatus
-        PENDING = "pending", "Pending"
-        ACCEPTED = "accepted", "Accepted"
-        AWAITING_CONFIRMATION = "awaiting_confirmation", "Awaiting confirmation"
-        IN_PROGRESS = "in_progress", "In progress"
-        COMPLETED = "completed", "Completed"
-        CANCELLED = "cancelled", "Cancelled"
-        REFUSED = "refused", "Refused"
-        EXPIRED = "expired", "Expired"
+        PENDING = "pending", _("Pending")
+        ACCEPTED = "accepted", _("Accepted")
+        AWAITING_CONFIRMATION = "awaiting_confirmation", _("Awaiting confirmation")
+        IN_PROGRESS = "in_progress", _("In progress")
+        COMPLETED = "completed", _("Completed")
+        CANCELLED = "cancelled", _("Cancelled")
+        REFUSED = "refused", _("Refused")
+        EXPIRED = "expired", _("Expired")
 
     ACTIVE_STATUSES = (Status.PENDING, Status.ACCEPTED, Status.AWAITING_CONFIRMATION, Status.IN_PROGRESS)
     CANCELLABLE_STATUSES = (Status.PENDING, Status.ACCEPTED, Status.AWAITING_CONFIRMATION)
@@ -85,8 +87,8 @@ class Booking(models.Model):
     listing = models.ForeignKey(Listing, on_delete=models.PROTECT, related_name="bookings")
     time_slot = models.ForeignKey(TimeSlot, on_delete=models.PROTECT, related_name="bookings")
     created_at = models.DateTimeField(default=timezone.now)
-    address = models.CharField("address of the job", max_length=255)
-    problem_description = models.TextField("description of the problem")
+    address = models.CharField(_("address of the job"), max_length=255)
+    problem_description = models.TextField(_("description of the problem"))
     status = models.CharField(max_length=25, choices=Status.choices, default=Status.PENDING)
     previous_status = models.CharField(max_length=25, choices=Status.choices, blank=True)
     cancellation_reason = models.TextField(blank=True)
@@ -148,14 +150,15 @@ class Booking(models.Model):
 
     def _require(self, *statuses):
         if self.status not in statuses:
-            raise ValidationError(f"This booking is “{self.get_status_display()}”, so that action isn't possible.")
+            raise ValidationError(gettext("This booking is “%(status)s”, so that action isn't possible.")
+                                  % {"status": self.get_status_display()})
 
     # --- operations of the class diagram ---------------------------------------
     def accept_booking(self):
         self._require(self.Status.PENDING)
         if self.response_deadline and timezone.now() > self.response_deadline:
             self.expire()
-            raise ValidationError("The 48-hour answer window is over: the request has expired.")
+            raise ValidationError(gettext("The 48-hour answer window is over: the request has expired."))
         self._set(self.Status.ACCEPTED, response_deadline=None)
 
     def refuse_booking(self, reason=""):
@@ -165,19 +168,19 @@ class Booking(models.Model):
     def cancel_booking(self, by, reason):
         self._require(*self.CANCELLABLE_STATUSES)
         if not reason:
-            raise ValidationError("Please give a reason for the cancellation.")
+            raise ValidationError(gettext("Please give a reason for the cancellation."))
         self._set(self.Status.CANCELLED, cancellation_reason=reason, cancelled_by=by, response_deadline=None)
 
     def start_booking(self):
         self._require(self.Status.ACCEPTED)
         if timezone.localdate() < self.time_slot.date:
-            raise ValidationError("A job can only be started on the day of the appointment.")
+            raise ValidationError(gettext("A job can only be started on the day of the appointment."))
         self._set(self.Status.IN_PROGRESS)
 
     def complete(self, final_price):
         self._require(self.Status.IN_PROGRESS)
         if final_price is None or final_price < 0:
-            raise ValidationError("Please record the final price agreed with the client.")
+            raise ValidationError(gettext("Please record the final price agreed with the client."))
         self._set(self.Status.COMPLETED, final_price=final_price)
 
     def hold_for_change(self):
@@ -200,7 +203,7 @@ class Booking(models.Model):
             self._set(back, previous_status="", response_deadline=deadline)
         else:
             self._set(self.Status.CANCELLED, previous_status="", cancelled_by=by, response_deadline=None,
-                      cancellation_reason="The client refused the new terms of the listing.")
+                      cancellation_reason=gettext_noop("The client refused the new terms of the listing."))
 
     def expire(self):
         self._require(self.Status.PENDING)
