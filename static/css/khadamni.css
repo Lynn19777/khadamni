@@ -1,12 +1,12 @@
 /* Khadamni: hand-set stylesheet.
    Palette: warm paper, workshop ink, brick red, olive and ochre. No framework. */
 
-@font-face { font-family: "Bitter"; src: url("../fonts/Bitter.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Bitter"; src: url("../fonts/Bitter-Italic.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: swap; }
-@font-face { font-family: "Source Sans 3"; src: url("../fonts/SourceSans3.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "Source Sans 3"; src: url("../fonts/SourceSans3-Italic.ttf") format("truetype"); font-weight: 200 900; font-style: italic; font-display: swap; }
-@font-face { font-family: "Anonymous Pro"; src: url("../fonts/AnonymousPro.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Anonymous Pro"; src: url("../fonts/AnonymousPro-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Bitter"; src: url("../fonts/Bitter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Bitter"; src: url("../fonts/Bitter-Italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/SourceSans3.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("../fonts/SourceSans3-Italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Anonymous Pro"; src: url("../fonts/AnonymousPro.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Anonymous Pro"; src: url("../fonts/AnonymousPro-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   --paper: #f1ece2;

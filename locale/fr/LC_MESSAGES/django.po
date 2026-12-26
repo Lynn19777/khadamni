@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Khadamni VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-24 19:53+0000\n"
+"POT-Creation-Date: 2026-12-26 19:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fr\n"
@@ -28,7 +28,7 @@ msgstr "%(city)s, %(governorate)s · +%(radius_km)s km"
 msgid "%(completed)s completed · %(volume)s"
 msgstr "%(completed)s terminées · %(volume)s"
 
-#: bookings/views.py:255
+#: bookings/views.py:258
 #, python-format
 msgid "%(day)s is now a day off (%(n)d slot removed)."
 msgid_plural "%(day)s is now a day off (%(n)d slots removed)."
@@ -65,14 +65,14 @@ msgstr "%(get_role_display)s · inscription le %(created_at)s"
 msgid "%(get_target_type_display)s reported by %(full_name)s"
 msgstr "%(get_target_type_display)s · signalement de %(full_name)s"
 
-#: bookings/views.py:259
+#: bookings/views.py:262
 #, python-format
 msgid "%(n)d booked slot stays: cancel that booking first if you can't come."
 msgid_plural "%(n)d booked slots stay: cancel those bookings first if you can't come."
 msgstr[0] "%(n)d créneau réservé reste : annulez d'abord cette réservation si vous ne pouvez pas venir."
 msgstr[1] "%(n)d créneaux réservés restent : annulez d'abord ces réservations si vous ne pouvez pas venir."
 
-#: bookings/views.py:234
+#: bookings/views.py:237
 #, python-format
 msgid "%(n)d new slot added to your calendar."
 msgid_plural "%(n)d new slots added to your calendar."
@@ -86,7 +86,7 @@ msgid_plural "%(n)d reviews"
 msgstr[0] "%(n)d avis"
 msgstr[1] "%(n)d avis"
 
-#: bookings/views.py:237
+#: bookings/views.py:240
 #, python-format
 msgid "%(n)d skipped because it overlaps a slot you already have."
 msgid_plural "%(n)d skipped because they overlap slots you already have."
@@ -142,7 +142,7 @@ msgid_plural "%(n)s suspended or banned accounts"
 msgstr[0] "%(n)s compte suspendu ou banni"
 msgstr[1] "%(n)s comptes suspendus ou bannis"
 
-#: templates/accounts/handyman_profile.html:33
+#: templates/accounts/handyman_profile.html:34
 #: templates/trades/my_trades.html:13
 #, python-format
 msgid "%(n)s year of experience"
@@ -155,12 +155,12 @@ msgstr[1] "%(n)s ans d'expérience"
 msgid "%(name)s accepted the new terms for booking %(ref)s."
 msgstr "%(name)s a accepté les nouvelles conditions pour la réservation %(ref)s."
 
-#: bookings/services.py:63 core/management/commands/seed_demo.py:403
+#: bookings/services.py:63 core/management/commands/seed_demo.py:407
 #, python-format
 msgid "%(name)s accepted your booking for %(slot)s."
 msgstr "%(name)s a accepté votre réservation du %(slot)s."
 
-#: core/management/commands/seed_demo.py:412
+#: core/management/commands/seed_demo.py:416
 #, python-format
 msgid "%(name)s accepted your booking for the kitchen ceiling lights."
 msgstr "%(name)s a accepté votre réservation pour les plafonniers de la cuisine."
@@ -185,7 +185,7 @@ msgstr "%(name)s a annulé la réservation %(ref)s (%(slot)s). Motif : %(reason
 msgid "%(name)s didn't answer within 48 hours: your request %(ref)s expired and the slot was freed."
 msgstr "%(name)s n'a pas répondu dans les 48 heures : votre demande %(ref)s a expiré et le créneau a été libéré."
 
-#: bookings/services.py:92 core/management/commands/seed_demo.py:416
+#: bookings/services.py:92 core/management/commands/seed_demo.py:420
 #, python-format
 msgid "%(name)s has started the job."
 msgstr "%(name)s a commencé l'intervention."
@@ -195,7 +195,7 @@ msgstr "%(name)s a commencé l'intervention."
 msgid "%(name)s is now %(status)s."
 msgstr "%(name)s est maintenant %(status)s."
 
-#: reviews/views.py:32
+#: reviews/views.py:33
 #, python-format
 msgid "%(name)s rated your work %(rating)s/5."
 msgstr "%(name)s a noté votre travail %(rating)s/5."
@@ -312,7 +312,7 @@ msgstr "2 heures"
 msgid "3 hours"
 msgstr "3 heures"
 
-#: listings/forms.py:101
+#: listings/forms.py:102
 msgid "3 ★ and more"
 msgstr "3 ★ et plus"
 
@@ -320,7 +320,7 @@ msgstr "3 ★ et plus"
 msgid "4 hours"
 msgstr "4 heures"
 
-#: listings/forms.py:101
+#: listings/forms.py:102
 msgid "4 ★ and more"
 msgstr "4 ★ et plus"
 
@@ -344,7 +344,7 @@ msgstr "Quelques mots sur votre travail"
 msgid "A handyman declares at least one trade, with his years of experience."
 msgstr "Un artisan déclare au moins un métier, avec ses années d'expérience."
 
-#: bookings/models.py:177
+#: bookings/models.py:179
 msgid "A job can only be started on the day of the appointment."
 msgstr "Une intervention ne peut commencer que le jour du rendez-vous."
 
@@ -352,12 +352,12 @@ msgstr "Une intervention ne peut commencer que le jour du rendez-vous."
 msgid "A listing belongs to one of your trades and can't change trade later."
 msgstr "Une annonce appartient à l'un de vos métiers et ne peut pas en changer ensuite."
 
-#: listings/forms.py:80
+#: listings/forms.py:81
 #, python-format
 msgid "A listing has at most %(max)d pictures (you would have %(total)d)."
 msgstr "Une annonce a au maximum %(max)d photos (vous en auriez %(total)d)."
 
-#: listings/forms.py:83
+#: listings/forms.py:84
 msgid "A listing needs at least one picture."
 msgstr "Une annonce a besoin d'au moins une photo."
 
@@ -488,7 +488,7 @@ msgstr "Ajouter"
 msgid "Add a trade"
 msgstr "Ajouter un métier"
 
-#: listings/models.py:123
+#: listings/models.py:128
 msgid "Add at least one picture before publishing the listing."
 msgstr "Ajoutez au moins une photo avant de publier l'annonce."
 
@@ -501,7 +501,7 @@ msgstr "Ajouter un créneau"
 msgid "Add one slot on %(day)s"
 msgstr "Ajouter un créneau le %(day)s"
 
-#: listings/forms.py:40
+#: listings/forms.py:41
 msgid "Add pictures"
 msgstr "Ajouter des photos"
 
@@ -551,7 +551,7 @@ msgstr "Tout"
 msgid "All listings →"
 msgstr "Toutes les annonces →"
 
-#: listings/forms.py:96 templates/core/home.html:16
+#: listings/forms.py:97 templates/core/home.html:16
 msgid "All of Tunisia"
 msgstr "Toute la Tunisie"
 
@@ -563,7 +563,7 @@ msgstr "Tous les rôles"
 msgid "All statuses"
 msgstr "Tous les statuts"
 
-#: listings/forms.py:95
+#: listings/forms.py:96
 msgid "All trades"
 msgstr "Tous les métiers"
 
@@ -591,19 +591,19 @@ msgstr "Répondre avant le"
 msgid "Answer to new terms"
 msgstr "Réponse aux nouvelles conditions"
 
-#: listings/forms.py:97
+#: listings/forms.py:98
 msgid "Any city"
 msgstr "N'importe quelle ville"
 
-#: listings/forms.py:101
+#: listings/forms.py:102
 msgid "Any rating"
 msgstr "Toutes les notes"
 
-#: listings/forms.py:100
+#: listings/forms.py:101
 msgid "Any unit"
 msgstr "Toutes les unités"
 
-#: templates/base.html:60
+#: templates/base.html:61
 msgid "App"
 msgstr "Application"
 
@@ -696,7 +696,7 @@ msgstr "Retour à la connexion"
 msgid "Back to the listings"
 msgstr "Retour aux annonces"
 
-#: templates/backoffice/base.html:3 templates/base.html:20
+#: templates/backoffice/base.html:3 templates/base.html:21
 msgid "Back-office"
 msgstr "Back-office"
 
@@ -708,7 +708,7 @@ msgstr "Bannir"
 msgid "Banned"
 msgstr "Banni"
 
-#: listings/forms.py:91
+#: listings/forms.py:92
 msgid "Best rated"
 msgstr "Les mieux notés"
 
@@ -745,7 +745,7 @@ msgstr "La réservation %(ref)s a été annulée automatiquement : les nouvelle
 msgid "Booking %(ref)s was cancelled: the listing was removed."
 msgstr "La réservation %(ref)s a été annulée : l'annonce a été retirée."
 
-#: bookings/services.py:185
+#: bookings/services.py:187
 #, python-format
 msgid "Booking %(ref)s was cancelled: the other party's account was suspended."
 msgstr "La réservation %(ref)s a été annulée : le compte de l'autre partie a été suspendu."
@@ -759,7 +759,7 @@ msgstr "Réservation %(reference)s"
 msgid "Booking accepted"
 msgstr "Réservation acceptée"
 
-#: bookings/views.py:103
+#: bookings/views.py:106
 msgid "Booking accepted. The client has been told, and you can now discuss the details in the chat."
 msgstr "Réservation acceptée. Le client a été prévenu, et vous pouvez maintenant régler les détails dans le chat."
 
@@ -776,7 +776,7 @@ msgid "Booking updates, messages, verification results and reminders."
 msgstr "Suivi des réservations, messages, résultats de vérification et rappels."
 
 #: templates/backoffice/dashboard.html:9 templates/backoffice/dashboard.html:32
-#: templates/base.html:23 templates/base.html:63 templates/bookings/list.html:2
+#: templates/base.html:24 templates/base.html:64 templates/bookings/list.html:2
 msgid "Bookings"
 msgstr "Réservations"
 
@@ -800,7 +800,7 @@ msgstr "Manquement aux conditions d'utilisation."
 msgid "Browse by trade"
 msgstr "Parcourir par métier"
 
-#: core/management/commands/seed_demo.py:37
+#: core/management/commands/seed_demo.py:39
 msgid "Builder"
 msgstr "Maçon"
 
@@ -838,7 +838,7 @@ msgstr "Annulée"
 msgid "Cancelled, refused, expired"
 msgstr "Annulées, refusées, expirées"
 
-#: core/management/commands/seed_demo.py:34
+#: core/management/commands/seed_demo.py:36
 msgid "Carpenter"
 msgstr "Menuisier"
 
@@ -895,11 +895,11 @@ msgstr "Choisissez un métier…"
 msgid "Choose one of the free slots."
 msgstr "Choisissez l'un des créneaux libres."
 
-#: listings/forms.py:62
+#: listings/forms.py:63
 msgid "Choose one of your trades…"
 msgstr "Choisissez l'un de vos métiers…"
 
-#: accounts/forms.py:29 listings/forms.py:63 trades/forms.py:32
+#: accounts/forms.py:29 listings/forms.py:64 trades/forms.py:32
 msgid "Choose…"
 msgstr "Choisir…"
 
@@ -955,7 +955,7 @@ msgctxt "bookings tab"
 msgid "Completed"
 msgstr "Terminées"
 
-#: backoffice/views.py:111 moderation/models.py:22
+#: backoffice/views.py:110 moderation/models.py:22
 msgid "Content removed"
 msgstr "Contenu retiré"
 
@@ -977,7 +977,7 @@ msgid "Copy of the listing's terms taken on %(taken_at)s."
 msgstr "Copie des conditions de l'annonce prise le %(taken_at)s."
 
 #: templates/accounts/sign_up.html:2 templates/accounts/sign_up.html:7
-#: templates/base.html:34
+#: templates/base.html:35
 msgid "Create an account"
 msgstr "Créer un compte"
 
@@ -1057,7 +1057,7 @@ msgstr "Supprimer mon compte…"
 msgid "Delete “%(title)s”?"
 msgstr "Supprimer « %(title)s » ?"
 
-#: listings/models.py:47
+#: listings/models.py:52
 msgid "Deleted"
 msgstr "Supprimée"
 
@@ -1083,7 +1083,7 @@ msgstr "Mode démo : aucun vrai e-mail n'est envoyé. Votre code est <b>%(code)
 msgid "Demo mode: the e-mail is printed in the server console. Link:"
 msgstr "Mode démo : l'e-mail s'affiche dans la console du serveur. Lien :"
 
-#: templates/backoffice/base.html:31 templates/base.html:44
+#: templates/backoffice/base.html:31 templates/base.html:45
 msgid "Demo version"
 msgstr "Version de démonstration"
 
@@ -1103,7 +1103,7 @@ msgstr "Détails"
 msgid "Diploma or training certificate"
 msgstr "Diplôme ou attestation de formation"
 
-#: listings/models.py:44
+#: listings/models.py:49
 msgid "Draft"
 msgstr "Brouillon"
 
@@ -1162,7 +1162,7 @@ msgstr "Modifier « %(title)s »"
 msgid "Either side can cancel before the job starts, giving a reason."
 msgstr "Chaque partie peut annuler avant le début de l'intervention, en donnant un motif."
 
-#: core/management/commands/seed_demo.py:34
+#: core/management/commands/seed_demo.py:36
 msgid "Electrician"
 msgstr "Électricien"
 
@@ -1178,7 +1178,7 @@ msgstr "Se termine à"
 msgid "Enter a Tunisian number with 8 digits, for example 22 345 678."
 msgstr "Saisissez un numéro tunisien à 8 chiffres, par exemple 22 345 678."
 
-#: bookings/views.py:133
+#: bookings/views.py:136
 msgid "Enter the final price agreed with the client."
 msgstr "Saisissez le prix final convenu avec le client."
 
@@ -1247,7 +1247,7 @@ msgstr "Prix final convenu avec le client (TND)"
 msgid "Find"
 msgstr "Trouver"
 
-#: templates/base.html:17 templates/bookings/list.html:28
+#: templates/base.html:18 templates/bookings/list.html:28
 #: templates/listings/search.html:2 templates/listings/search.html:6
 msgid "Find a handyman"
 msgstr "Trouver un artisan"
@@ -1301,11 +1301,11 @@ msgstr "Donnez un nouveau nom qui n'est pas encore utilisé."
 msgid "Give the e-mail of your account. We'll send you a link to choose a new password."
 msgstr "Indiquez l'e-mail de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe."
 
-#: backoffice/views.py:97
+#: backoffice/views.py:96
 msgid "Give the handyman a reason for the rejection."
 msgstr "Donnez à l'artisan un motif pour le rejet."
 
-#: core/management/commands/seed_demo.py:36
+#: core/management/commands/seed_demo.py:38
 msgid "Glazier"
 msgstr "Vitrier"
 
@@ -1325,11 +1325,11 @@ msgstr "Le bon travail commence avec les bonnes mains."
 msgid "Governorate"
 msgstr "Gouvernorat"
 
-#: templates/base.html:14
+#: templates/base.html:15
 msgid "HANDYMEN · TUNISIA"
 msgstr "ARTISANS · TUNISIE"
 
-#: core/management/commands/seed_demo.py:37
+#: core/management/commands/seed_demo.py:39
 msgid "HVAC technician"
 msgstr "Technicien en climatisation"
 
@@ -1363,11 +1363,11 @@ msgstr "Les artisans utilisent le même compte pour publier des annonces, gérer
 msgid "Held by a pending request"
 msgstr "Bloqué par une demande en attente"
 
-#: templates/base.html:61
+#: templates/base.html:62
 msgid "Home"
 msgstr "Accueil"
 
-#: core/management/commands/seed_demo.py:36
+#: core/management/commands/seed_demo.py:38
 msgid "House painter"
 msgstr "Peintre en bâtiment"
 
@@ -1427,7 +1427,7 @@ msgstr "Prix indicatif"
 msgid "Insulting or inappropriate"
 msgstr "Insultant ou inapproprié"
 
-#: core/management/commands/seed_demo.py:35
+#: core/management/commands/seed_demo.py:37
 msgid "Interior decorator"
 msgstr "Décorateur d'intérieur"
 
@@ -1435,7 +1435,7 @@ msgstr "Décorateur d'intérieur"
 msgid "Ironwork"
 msgstr "Ferronnerie"
 
-#: core/management/commands/seed_demo.py:35
+#: core/management/commands/seed_demo.py:37
 msgid "Ironworker"
 msgstr "Ferronnier"
 
@@ -1451,7 +1451,7 @@ msgstr "JPG, PNG ou WEBP, 5 Mo max chacune. Montrez de vrais travaux que vous av
 msgid "Job completed"
 msgstr "Intervention terminée"
 
-#: bookings/views.py:137
+#: bookings/views.py:140
 #, python-format
 msgid "Job completed. Final price recorded: %(price)s TND."
 msgstr "Intervention terminée. Prix final enregistré : %(price)s TND."
@@ -1460,7 +1460,7 @@ msgstr "Intervention terminée. Prix final enregistré : %(price)s TND."
 msgid "Job started"
 msgstr "Intervention commencée"
 
-#: bookings/views.py:125
+#: bookings/views.py:128
 msgid "Job started. Good work!"
 msgstr "Intervention commencée. Bon travail !"
 
@@ -1476,7 +1476,7 @@ msgstr "Garder mon compte"
 msgid "Keep phone numbers and addresses for the booking form. Never share bank details in the chat."
 msgstr "Gardez les numéros de téléphone et les adresses pour le formulaire de réservation. Ne partagez jamais de coordonnées bancaires dans le chat."
 
-#: listings/forms.py:93
+#: listings/forms.py:94
 msgid "Keywords"
 msgstr "Mots-clés"
 
@@ -1488,7 +1488,7 @@ msgstr "Khadamni est le prototype d'un projet universitaire. Il fonctionne sur u
 msgid "Kind of proof"
 msgstr "Type de justificatif"
 
-#: templates/backoffice/base.html:24 templates/base.html:38
+#: templates/backoffice/base.html:24 templates/base.html:39
 msgid "Language"
 msgstr "Langue"
 
@@ -1550,11 +1550,11 @@ msgstr "Annonces, utilisateurs, messages et avis signalés par des utilisateurs 
 msgid "Locks"
 msgstr "Serrurerie"
 
-#: core/management/commands/seed_demo.py:38
+#: core/management/commands/seed_demo.py:40
 msgid "Locksmith"
 msgstr "Serrurier"
 
-#: templates/base.html:16
+#: templates/base.html:17
 msgid "Main"
 msgstr "Principal"
 
@@ -1578,11 +1578,11 @@ msgstr "Marquer l'intervention comme commencée"
 msgid "Masonry"
 msgstr "Maçonnerie"
 
-#: templates/base.html:65
+#: templates/base.html:66
 msgid "Me"
 msgstr "Moi"
 
-#: core/management/commands/seed_demo.py:34
+#: core/management/commands/seed_demo.py:36
 msgid "Mechanic"
 msgstr "Mécanicien"
 
@@ -1604,7 +1604,7 @@ msgstr "Écrire à %(first_name)s"
 msgid "Message from %(full_name)s: “%(content)s”"
 msgstr "Message de %(full_name)s : « %(content)s »"
 
-#: templates/base.html:24 templates/base.html:64
+#: templates/base.html:25 templates/base.html:65
 #: templates/messaging/inbox.html:2 templates/messaging/inbox.html:5
 msgid "Messages"
 msgstr "Messages"
@@ -1655,7 +1655,7 @@ msgstr "Mes avis"
 msgid "My trades"
 msgstr "Mes métiers"
 
-#: templates/base.html:22
+#: templates/base.html:23
 msgid "My workshop"
 msgstr "Mon atelier"
 
@@ -1675,7 +1675,7 @@ msgstr "N'écrivez jamais votre adresse exacte ni votre numéro de téléphone d
 msgid "New booking request"
 msgstr "Nouvelle demande de réservation"
 
-#: bookings/services.py:53 core/management/commands/seed_demo.py:395
+#: bookings/services.py:53 core/management/commands/seed_demo.py:399
 #, python-format
 msgid "New booking request from %(name)s for “%(title)s” on %(slot)s. Please answer within 48 hours."
 msgstr "Nouvelle demande de réservation de %(name)s pour « %(title)s » le %(slot)s. Merci de répondre sous 48 heures."
@@ -1692,8 +1692,8 @@ msgstr "Nouvelle annonce"
 msgid "New message"
 msgstr "Nouveau message"
 
-#: core/management/commands/seed_demo.py:397
-#: core/management/commands/seed_demo.py:410 messaging/services.py:34
+#: core/management/commands/seed_demo.py:401
+#: core/management/commands/seed_demo.py:414 messaging/services.py:34
 #, python-format
 msgid "New message from %(name)s: %(text)s"
 msgstr "Nouveau message de %(name)s : %(text)s"
@@ -1727,9 +1727,13 @@ msgstr "Nouvel avis"
 msgid "New terms:"
 msgstr "Nouvelles conditions :"
 
-#: listings/forms.py:91
+#: listings/forms.py:92
 msgid "Newest"
 msgstr "Les plus récentes"
+
+#: templates/partials/pager.html:1
+msgid "Next page"
+msgstr "Page suivante"
 
 #: templates/bookings/availability.html:10
 msgid "Next week →"
@@ -1743,7 +1747,7 @@ msgstr "Aucun compte trouvé."
 msgid "No account yet?"
 msgstr "Pas encore de compte ?"
 
-#: backoffice/views.py:111 moderation/models.py:21
+#: backoffice/views.py:110 moderation/models.py:21
 msgid "No action"
 msgstr "Aucune action"
 
@@ -1835,7 +1839,7 @@ msgstr "Rien de nouveau."
 msgid "Nothing to process."
 msgstr "Rien à traiter."
 
-#: templates/base.html:25 templates/notifications/list.html:2
+#: templates/base.html:26 templates/notifications/list.html:2
 #: templates/notifications/list.html:5
 msgid "Notifications"
 msgstr "Notifications"
@@ -1848,7 +1852,7 @@ msgstr "Les notifications sont seulement conservées sur le site, sous l'icône 
 msgid "Offer my services"
 msgstr "Proposer mes services"
 
-#: templates/base.html:32
+#: templates/base.html:33
 msgid "Offer your services"
 msgstr "Proposez vos services"
 
@@ -1876,7 +1880,7 @@ msgstr "En cours"
 msgid "Only the client can answer the new terms."
 msgstr "Seul le client peut répondre aux nouvelles conditions."
 
-#: bookings/services.py:191
+#: bookings/services.py:193
 msgid "Only the handyman of this listing can do that."
 msgstr "Seul l'artisan de cette annonce peut faire cela."
 
@@ -1929,6 +1933,10 @@ msgstr "Propriétaire :"
 #: templates/backoffice/verification_detail.html:12
 msgid "PDF document"
 msgstr "Document PDF"
+
+#: templates/partials/pager.html:1
+msgid "Pages"
+msgstr "Pages"
 
 #: core/constants.py:40
 msgid "Painting"
@@ -1988,7 +1996,7 @@ msgstr "Photos"
 msgid "Pictures must be JPG, PNG or WEBP and under 5 MB."
 msgstr "Les images doivent être en JPG, PNG ou WEBP et faire moins de 5 Mo."
 
-#: listings/forms.py:32
+#: listings/forms.py:33
 msgid "Pictures must be JPG, PNG or WEBP."
 msgstr "Les images doivent être en JPG, PNG ou WEBP."
 
@@ -2004,11 +2012,11 @@ msgstr "Plateforme"
 msgid "Platform activity"
 msgstr "Activité de la plateforme"
 
-#: bookings/models.py:171
+#: bookings/models.py:173
 msgid "Please give a reason for the cancellation."
 msgstr "Merci de donner un motif d'annulation."
 
-#: bookings/models.py:183
+#: bookings/models.py:185
 msgid "Please record the final price agreed with the client."
 msgstr "Merci d'enregistrer le prix final convenu avec le client."
 
@@ -2020,7 +2028,7 @@ msgstr "Connectez-vous pour faire cela."
 msgid "Please sign in to your handyman account."
 msgstr "Connectez-vous à votre compte artisan."
 
-#: core/management/commands/seed_demo.py:36
+#: core/management/commands/seed_demo.py:38
 msgid "Plumber"
 msgstr "Plombier"
 
@@ -2035,6 +2043,10 @@ msgstr "Plomberie"
 #: trades/models.py:154
 msgid "Portfolio of past work"
 msgstr "Portfolio de travaux réalisés"
+
+#: templates/partials/pager.html:1
+msgid "Previous page"
+msgstr "Page précédente"
 
 #: templates/trades/request_verification.html:18
 msgid "Previous requests"
@@ -2052,11 +2064,11 @@ msgstr "Fourchette de prix"
 msgid "Price range (TND)"
 msgstr "Fourchette de prix (TND)"
 
-#: listings/forms.py:92
+#: listings/forms.py:93
 msgid "Price: high to low"
 msgstr "Prix : décroissant"
 
-#: listings/forms.py:91
+#: listings/forms.py:92
 msgid "Price: low to high"
 msgstr "Prix : croissant"
 
@@ -2086,7 +2098,7 @@ msgstr "Justificatifs"
 msgid "Proofs (%(docs)s)"
 msgstr "Justificatifs (%(docs)s)"
 
-#: templates/base.html:55
+#: templates/base.html:56
 msgid "Prototype · conception de systèmes informatiques · 2026"
 msgstr "Prototype · conception de systèmes informatiques · 2026"
 
@@ -2110,7 +2122,7 @@ msgstr "Publier mon avis"
 msgid "Publish your listings for free, manage one calendar for all of them and get your trades verified."
 msgstr "Publiez vos annonces gratuitement, gérez un seul calendrier pour toutes et faites vérifier vos métiers."
 
-#: listings/models.py:45
+#: listings/models.py:50
 msgid "Published"
 msgstr "Publiée"
 
@@ -2196,12 +2208,12 @@ msgstr "Recharger les données de démo ("
 msgid "Remember me"
 msgstr "Se souvenir de moi"
 
-#: bookings/services.py:167
+#: bookings/services.py:169
 #, python-format
 msgid "Reminder: appointment %(ref)s on %(slot)s."
 msgstr "Rappel : rendez-vous %(ref)s le %(slot)s."
 
-#: core/management/commands/seed_demo.py:414
+#: core/management/commands/seed_demo.py:418
 #, python-format
 msgid "Reminder: your appointment with %(name)s is tomorrow."
 msgstr "Rappel : votre rendez-vous avec %(name)s est demain."
@@ -2327,7 +2339,7 @@ msgstr "Demande n° %(pk)s · envoyée le %(submitted_at)s"
 msgid "Request a verification"
 msgstr "Demander une vérification"
 
-#: backoffice/views.py:92
+#: backoffice/views.py:91
 msgid "Request approved: the trade is now verified."
 msgstr "Demande approuvée : le métier est maintenant vérifié."
 
@@ -2335,11 +2347,11 @@ msgstr "Demande approuvée : le métier est maintenant vérifié."
 msgid "Request expired"
 msgstr "Demande expirée"
 
-#: bookings/views.py:111
+#: bookings/views.py:114
 msgid "Request refused. The slot is free again."
 msgstr "Demande refusée. Le créneau est de nouveau libre."
 
-#: backoffice/views.py:102
+#: backoffice/views.py:101
 msgid "Request rejected. The handyman can send a new one."
 msgstr "Demande rejetée. L'artisan peut en envoyer une nouvelle."
 
@@ -2366,7 +2378,7 @@ msgstr "Les demandes apparaissent ici quand des clients réservent vos annonces.
 msgid "Reset"
 msgstr "Réinitialiser"
 
-#: accounts/views.py:121
+#: accounts/views.py:122
 #, python-format
 msgid "Reset your Khadamni password here: %(link)s"
 msgstr "Réinitialisez votre mot de passe Khadamni ici : %(link)s"
@@ -2462,7 +2474,7 @@ msgstr "Dites bonjour et décrivez ce dont vous avez besoin."
 msgid "Say what kind of proof this file is."
 msgstr "Indiquez de quel type de justificatif il s'agit."
 
-#: templates/backoffice/content.html:6 templates/base.html:62
+#: templates/backoffice/content.html:6 templates/base.html:63
 #: templates/core/home.html:19
 msgid "Search"
 msgstr "Rechercher"
@@ -2551,15 +2563,15 @@ msgstr "Raccourcis"
 
 #: templates/accounts/sign_in.html:2 templates/accounts/sign_in.html:7
 #: templates/accounts/sign_in.html:16 templates/accounts/sign_up.html:35
-#: templates/base.html:33
+#: templates/base.html:34
 msgid "Sign in"
 msgstr "Se connecter"
 
-#: bookings/views.py:22
+#: bookings/views.py:23
 msgid "Sign in or create an account to book a handyman."
 msgstr "Connectez-vous ou créez un compte pour réserver un artisan."
 
-#: accounts/views.py:47
+#: accounts/views.py:48
 msgid "Sign in to activate your account."
 msgstr "Connectez-vous pour activer votre compte."
 
@@ -2571,7 +2583,7 @@ msgstr "Connectez-vous pour contacter un artisan."
 msgid "Sign in to report content."
 msgstr "Connectez-vous pour signaler un contenu."
 
-#: templates/backoffice/base.html:28 templates/base.html:29
+#: templates/backoffice/base.html:28 templates/base.html:30
 msgid "Sign out"
 msgstr "Se déconnecter"
 
@@ -2583,7 +2595,7 @@ msgstr "Inscription et connexion, recherche et filtres, annonces, calendrier des
 msgid "Site"
 msgstr "Site"
 
-#: bookings/views.py:205
+#: bookings/views.py:208
 #, python-format
 msgid "Slot added on %(day)s, %(start)s–%(end)s."
 msgstr "Créneau ajouté le %(day)s, %(start)s–%(end)s."
@@ -2592,7 +2604,7 @@ msgstr "Créneau ajouté le %(day)s, %(start)s–%(end)s."
 msgid "Slot no longer available. Please pick another one."
 msgstr "Ce créneau n'est plus disponible. Choisissez-en un autre."
 
-#: bookings/views.py:274
+#: bookings/views.py:277
 msgid "Slot removed."
 msgstr "Créneau supprimé."
 
@@ -2685,7 +2697,7 @@ msgstr "Conditions gardées avec cette réservation"
 msgid "Test data can be reset."
 msgstr "Les données de test peuvent être réinitialisées."
 
-#: reviews/views.py:35
+#: reviews/views.py:36
 msgid "Thank you, your review is published on the handyman's profile."
 msgstr "Merci, votre avis est publié sur le profil de l'artisan."
 
@@ -2693,7 +2705,7 @@ msgstr "Merci, votre avis est publié sur le profil de l'artisan."
 msgid "Thank you. An administrator will look at your report."
 msgstr "Merci. Un administrateur va examiner votre signalement."
 
-#: bookings/models.py:161
+#: bookings/models.py:163
 msgid "The 48-hour answer window is over: the request has expired."
 msgstr "Le délai de réponse de 48 heures est dépassé : la demande a expiré."
 
@@ -2709,7 +2721,7 @@ msgstr "Le compte a été supprimé par son propriétaire."
 msgid "The back-office is for administrators."
 msgstr "Le back-office est réservé aux administrateurs."
 
-#: bookings/views.py:119
+#: bookings/views.py:122
 msgid "The booking is cancelled and the other party has been told."
 msgstr "La réservation est annulée et l'autre partie a été prévenue."
 
@@ -2721,7 +2733,7 @@ msgstr "Le client n'a pas répondu à temps aux nouvelles conditions."
 msgid "The client has to accept your new terms before"
 msgstr "Le client doit accepter vos nouvelles conditions avant le"
 
-#: bookings/models.py:206
+#: bookings/models.py:208
 msgid "The client refused the new terms of the listing."
 msgstr "Le client a refusé les nouvelles conditions de l'annonce."
 
@@ -2758,7 +2770,7 @@ msgstr "Les artisans que vous avez réservés."
 msgid "The job"
 msgstr "L'intervention"
 
-#: bookings/services.py:100 core/management/commands/seed_demo.py:406
+#: bookings/services.py:100 core/management/commands/seed_demo.py:410
 #, python-format
 msgid "The job is completed. Final price: %(price)s TND. You can now rate %(name)s."
 msgstr "L'intervention est terminée. Prix final : %(price)s TND. Vous pouvez maintenant noter %(name)s."
@@ -2779,7 +2791,7 @@ msgstr "L'annonce a été retirée."
 msgid "The listing's terms changed"
 msgstr "Les conditions de l'annonce ont changé"
 
-#: listings/forms.py:86 listings/models.py:81
+#: listings/forms.py:87 listings/models.py:86
 msgid "The maximum price must be at least the minimum price."
 msgstr "Le prix maximum doit être au moins égal au prix minimum."
 
@@ -2821,12 +2833,12 @@ msgstr "Le créneau doit se terminer après son début."
 msgid "The terms changed: your answer is needed"
 msgstr "Les conditions ont changé : votre réponse est nécessaire"
 
-#: bookings/services.py:128 core/management/commands/seed_demo.py:400
+#: bookings/services.py:128 core/management/commands/seed_demo.py:404
 #, python-format
 msgid "The terms of “%(title)s” changed. Your booking %(ref)s is on hold until you accept or refuse the new terms."
 msgstr "Les conditions de « %(title)s » ont changé. Votre réservation %(ref)s est en attente jusqu'à ce que vous acceptiez ou refusiez les nouvelles conditions."
 
-#: listings/forms.py:68
+#: listings/forms.py:69
 msgid "The trade can't be changed after the listing is created."
 msgstr "Le métier ne peut plus être changé après la création de l'annonce."
 
@@ -2834,11 +2846,11 @@ msgstr "Le métier ne peut plus être changé après la création de l'annonce."
 msgid "The two passwords don't match."
 msgstr "Les deux mots de passe ne correspondent pas."
 
-#: accounts/views.py:86
+#: accounts/views.py:87
 msgid "This account is suspended or banned. You can't sign in. Contact support@khadamni.tn."
 msgstr "Ce compte est suspendu ou banni. Vous ne pouvez pas vous connecter. Contactez support@khadamni.tn."
 
-#: bookings/models.py:153
+#: bookings/models.py:155
 #, python-format
 msgid "This booking is “%(status)s”, so that action isn't possible."
 msgstr "Cette réservation est « %(status)s », cette action n'est donc pas possible."
@@ -2847,7 +2859,7 @@ msgstr "Cette réservation est « %(status)s », cette action n'est donc pas p
 msgid "This can't be undone. Your pending and accepted bookings will be cancelled, the other party will be told, and your listings will disappear."
 msgstr "C'est définitif. Vos réservations en attente et acceptées seront annulées, l'autre partie sera prévenue, et vos annonces disparaîtront."
 
-#: accounts/views.py:66
+#: accounts/views.py:67
 msgid "This code isn't right. Check the last message we sent you."
 msgstr "Ce code n'est pas bon. Vérifiez le dernier message que nous vous avons envoyé."
 
@@ -2855,7 +2867,7 @@ msgstr "Ce code n'est pas bon. Vérifiez le dernier message que nous vous avons 
 msgid "This content no longer exists."
 msgstr "Ce contenu n'existe plus."
 
-#: accounts/views.py:168
+#: accounts/views.py:169
 msgid "This isn't your password."
 msgstr "Ce n'est pas votre mot de passe."
 
@@ -2867,7 +2879,7 @@ msgstr "Ce lien a expiré ou a déjà été utilisé."
 msgid "This listing can't be booked from your account."
 msgstr "Cette annonce ne peut pas être réservée depuis votre compte."
 
-#: bookings/views.py:30
+#: bookings/views.py:31
 msgid "This listing can't be booked right now."
 msgstr "Cette annonce ne peut pas être réservée pour le moment."
 
@@ -2875,7 +2887,7 @@ msgstr "Cette annonce ne peut pas être réservée pour le moment."
 msgid "This listing has active bookings"
 msgstr "Cette annonce a des réservations en cours"
 
-#: listings/models.py:151
+#: listings/models.py:156
 msgid "This listing has active bookings, so it can't be deleted."
 msgstr "Cette annonce a des réservations en cours, elle ne peut donc pas être supprimée."
 
@@ -2906,7 +2918,7 @@ msgstr "Cette page n'existe pas, ou l'annonce n'est plus en ligne."
 msgid "This page was out of date because you signed in or out in another tab, or came back to an old page. It has been reloaded: please try again."
 msgstr "Cette page n'était plus à jour parce que vous vous êtes connecté ou déconnecté dans un autre onglet, ou êtes revenu sur une ancienne page. Elle a été rechargée : veuillez réessayer."
 
-#: bookings/views.py:271
+#: bookings/views.py:274
 msgid "This slot has a booking, so it stays in your calendar."
 msgstr "Ce créneau a une réservation, il reste donc dans votre calendrier."
 
@@ -2926,7 +2938,7 @@ msgstr "Jeu"
 msgid "Tick each trade you practise and give your years of experience. You will be able to get each one verified later."
 msgstr "Cochez chaque métier que vous exercez et indiquez vos années d'expérience. Vous pourrez faire vérifier chacun d'eux plus tard."
 
-#: core/management/commands/seed_demo.py:37
+#: core/management/commands/seed_demo.py:39
 msgid "Tile installer"
 msgstr "Carreleur"
 
@@ -2957,7 +2969,7 @@ msgstr "Métier"
 msgid "Trade status"
 msgstr "Statut du métier"
 
-#: templates/accounts/handyman_profile.html:30
+#: templates/accounts/handyman_profile.html:31
 #: templates/backoffice/base.html:18 templates/backoffice/trades.html:2
 #: templates/backoffice/trades.html:4 templates/backoffice/user_detail.html:10
 msgid "Trades"
@@ -2983,11 +2995,11 @@ msgstr "Saisissez votre mot de passe pour confirmer"
 msgid "Unpublish"
 msgstr "Dépublier"
 
-#: listings/models.py:46
+#: listings/models.py:51
 msgid "Unpublished"
 msgstr "Dépubliée"
 
-#: templates/accounts/handyman_profile.html:34 templates/listings/_card.html:5
+#: templates/accounts/handyman_profile.html:35 templates/listings/_card.html:5
 #: templates/listings/detail.html:18 trades/models.py:58
 msgid "Unverified"
 msgstr "Non vérifié"
@@ -3014,7 +3026,7 @@ msgstr "Utilisateur"
 msgid "User %(full_name)s"
 msgstr "Utilisateur %(full_name)s"
 
-#: backoffice/views.py:112 moderation/models.py:23
+#: backoffice/views.py:111 moderation/models.py:23
 msgid "User suspended"
 msgstr "Utilisateur suspendu"
 
@@ -3039,7 +3051,7 @@ msgstr "Résultat de vérification"
 msgid "Verified"
 msgstr "Vérifié"
 
-#: listings/forms.py:103
+#: listings/forms.py:104
 msgid "Verified handymen only"
 msgstr "Artisans vérifiés uniquement"
 
@@ -3081,7 +3093,7 @@ msgstr "Nous avons envoyé un code à 6 chiffres par SMS au <b>%(phone)s</b>. Sa
 msgid "We sent a 6-digit code to <b>%(email)s</b>. Type it below to activate your account."
 msgstr "Nous avons envoyé un code à 6 chiffres à <b>%(email)s</b>. Saisissez-le ci-dessous pour activer votre compte."
 
-#: accounts/views.py:55
+#: accounts/views.py:56
 msgid "We sent you a new code."
 msgstr "Nous vous avons envoyé un nouveau code."
 
@@ -3089,12 +3101,12 @@ msgstr "Nous vous avons envoyé un nouveau code."
 msgid "Wed"
 msgstr "Mer"
 
-#: accounts/views.py:62
+#: accounts/views.py:63
 #, python-format
 msgid "Welcome to Khadamni, %(name)s!"
 msgstr "Bienvenue sur Khadamni, %(name)s !"
 
-#: core/management/commands/seed_demo.py:35
+#: core/management/commands/seed_demo.py:37
 msgid "Welder"
 msgstr "Soudeur"
 
@@ -3115,7 +3127,7 @@ msgstr "De quoi avez-vous besoin ?"
 msgid "What does not work, or only partly"
 msgstr "Ce qui ne fonctionne pas, ou en partie"
 
-#: templates/backoffice/base.html:31 templates/base.html:44
+#: templates/backoffice/base.html:31 templates/base.html:45
 msgid "What is limited?"
 msgstr "Qu'est-ce qui est limité ?"
 
@@ -3127,7 +3139,7 @@ msgstr "Quel est le problème ?"
 msgid "What needs doing? Since when? Anything the handyman should bring?"
 msgstr "Que faut-il faire ? Depuis quand ? L'artisan doit-il apporter quelque chose ?"
 
-#: listings/forms.py:47
+#: listings/forms.py:48
 msgid "What you do, what is included, materials, how long it usually takes…"
 msgstr "Ce que vous faites, ce qui est inclus, les matériaux, la durée habituelle…"
 
@@ -3143,7 +3155,7 @@ msgstr "Quand"
 msgid "Why are you cancelling?"
 msgstr "Pourquoi annulez-vous ?"
 
-#: listings/forms.py:54 templates/listings/detail.html:20
+#: listings/forms.py:55 templates/listings/detail.html:20
 msgid "Work specification"
 msgstr "Description des travaux"
 
@@ -3151,7 +3163,7 @@ msgstr "Description des travaux"
 msgid "Working days"
 msgstr "Jours travaillés"
 
-#: templates/base.html:65 templates/partials/space_nav.html:2
+#: templates/base.html:66 templates/partials/space_nav.html:2
 msgid "Workshop"
 msgstr "Atelier"
 
@@ -3163,7 +3175,7 @@ msgstr "Écrivez un message ou joignez une image."
 msgid "Write a message…"
 msgstr "Écrire un message…"
 
-#: accounts/views.py:80
+#: accounts/views.py:81
 msgid "Wrong e-mail, phone number or password."
 msgstr "E-mail, numéro de téléphone ou mot de passe incorrect."
 
@@ -3176,7 +3188,7 @@ msgstr "Années d'expérience"
 msgid "Years of experience in %(name)s"
 msgstr "Années d'expérience comme %(name)s"
 
-#: bookings/views.py:145
+#: bookings/views.py:148
 msgid "You accepted the new terms: the booking goes on."
 msgstr "Vous avez accepté les nouvelles conditions : la réservation continue."
 
@@ -3192,7 +3204,7 @@ msgstr "Vous ne faites pas partie de cette réservation."
 msgid "You are not part of this conversation."
 msgstr "Vous ne faites pas partie de cette conversation."
 
-#: accounts/views.py:106
+#: accounts/views.py:107
 msgid "You are signed out."
 msgstr "Vous êtes déconnecté."
 
@@ -3210,11 +3222,11 @@ msgstr "Vous pourrez marquer l'intervention comme commencée le %(date)s."
 msgid "You can plan up to %(n)d weeks ahead."
 msgstr "Vous pouvez planifier jusqu'à %(n)d semaines à l'avance."
 
-#: reviews/views.py:21
+#: reviews/views.py:22
 msgid "You can review a job once it is completed."
 msgstr "Vous pourrez noter une intervention une fois qu'elle est terminée."
 
-#: bookings/views.py:27
+#: bookings/views.py:28
 msgid "You can't book your own listing."
 msgstr "Vous ne pouvez pas réserver votre propre annonce."
 
@@ -3230,7 +3242,7 @@ msgstr "Vous ne pouvez pas démarrer une conversation avec vous-même."
 msgid "You have already replied to this review."
 msgstr "Vous avez déjà répondu à cet avis."
 
-#: reviews/views.py:24
+#: reviews/views.py:25
 msgid "You have already reviewed this job."
 msgstr "Vous avez déjà noté cette intervention."
 
@@ -3238,7 +3250,7 @@ msgstr "Vous avez déjà noté cette intervention."
 msgid "You have declared every trade available."
 msgstr "Vous avez déclaré tous les métiers disponibles."
 
-#: bookings/views.py:146
+#: bookings/views.py:149
 msgid "You refused the new terms: the booking is cancelled."
 msgstr "Vous avez refusé les nouvelles conditions : la réservation est annulée."
 
@@ -3255,7 +3267,7 @@ msgstr "Vous :"
 msgid "Your Khadamni activation code: %(code)s"
 msgstr "Votre code d'activation Khadamni : %(code)s"
 
-#: accounts/views.py:173
+#: accounts/views.py:174
 msgid "Your account has been deleted. Your active bookings were cancelled."
 msgstr "Votre compte a été supprimé. Vos réservations en cours ont été annulées."
 
@@ -3263,19 +3275,19 @@ msgstr "Votre compte a été supprimé. Vos réservations en cours ont été ann
 msgid "Your account has been suspended. Contact support@khadamni.tn."
 msgstr "Votre compte a été suspendu. Contactez support@khadamni.tn."
 
-#: accounts/views.py:64
+#: accounts/views.py:65
 msgid "Your account is active. Welcome!"
 msgstr "Votre compte est actif. Bienvenue !"
 
-#: accounts/views.py:38
+#: accounts/views.py:39
 msgid "Your account is created. We sent a 6-digit code by SMS."
 msgstr "Votre compte est créé. Nous avons envoyé un code à 6 chiffres par SMS."
 
-#: accounts/views.py:36
+#: accounts/views.py:37
 msgid "Your account is created. We sent a 6-digit code by e-mail."
 msgstr "Votre compte est créé. Nous avons envoyé un code à 6 chiffres par e-mail."
 
-#: accounts/views.py:83
+#: accounts/views.py:84
 msgid "Your account isn't active yet: enter the code we sent you."
 msgstr "Votre compte n'est pas encore actif : saisissez le code que nous vous avons envoyé."
 
@@ -3309,7 +3321,7 @@ msgstr "Votre adresse e-mail est votre identifiant de connexion :"
 msgid "Your exact address and phone number are never shown on a listing."
 msgstr "Votre adresse exacte et votre numéro de téléphone ne sont jamais affichés sur une annonce."
 
-#: core/management/commands/seed_demo.py:408
+#: core/management/commands/seed_demo.py:412
 #, python-format
 msgid "Your listing change put %(n)s booking on hold."
 msgstr "Votre modification d'annonce a mis %(n)s réservation en attente."
@@ -3327,15 +3339,15 @@ msgstr "Votre annonce est enregistrée."
 msgid "Your listing “%(title)s” was removed because it breaks the rules."
 msgstr "Votre annonce « %(title)s » a été retirée car elle enfreint les règles."
 
-#: accounts/views.py:156
+#: accounts/views.py:157
 msgid "Your password has been changed."
 msgstr "Votre mot de passe a été changé."
 
-#: accounts/views.py:133
+#: accounts/views.py:134
 msgid "Your password has been changed. You can sign in."
 msgstr "Votre mot de passe a été changé. Vous pouvez vous connecter."
 
-#: accounts/views.py:144
+#: accounts/views.py:145
 msgid "Your profile is saved."
 msgstr "Votre profil est enregistré."
 
@@ -3351,7 +3363,7 @@ msgstr "Votre note"
 msgid "Your reply"
 msgstr "Votre réponse"
 
-#: reviews/views.py:56
+#: reviews/views.py:58
 msgid "Your reply is published under the review."
 msgstr "Votre réponse est publiée sous l'avis."
 
@@ -3364,7 +3376,7 @@ msgstr "Votre signalement n° %(n)s a été traité (%(decision)s). Merci."
 msgid "Your request is sent. An administrator will check your proof."
 msgstr "Votre demande est envoyée. Un administrateur va vérifier votre justificatif."
 
-#: bookings/views.py:41
+#: bookings/views.py:42
 msgid "Your request is sent. The handyman has 48 hours to answer; the slot is held for you meanwhile."
 msgstr "Votre demande est envoyée. L'artisan a 48 heures pour répondre ; le créneau vous est réservé en attendant."
 
@@ -3377,7 +3389,7 @@ msgstr "Votre métier « %(trade)s » est maintenant vérifié."
 msgid "Your trades"
 msgstr "Vos métiers"
 
-#: core/management/commands/seed_demo.py:419 trades/models.py:138
+#: core/management/commands/seed_demo.py:423 trades/models.py:138
 #, python-format
 msgid "Your verification request for “%(trade)s” was rejected: %(reason)s"
 msgstr "Votre demande de vérification pour « %(trade)s » a été rejetée : %(reason)s"
@@ -3438,7 +3450,7 @@ msgstr "de %(full_name)s sur %(full_name2)s"
 msgid "by %(short_name)s"
 msgstr "par %(short_name)s"
 
-#: accounts/models.py:68 listings/models.py:59
+#: accounts/models.py:68 listings/models.py:64
 msgid "city"
 msgstr "ville"
 
@@ -3470,7 +3482,7 @@ msgstr "ex. Le certificat n'est pas lisible. Merci d'envoyer un scan plus net."
 msgid "first name"
 msgstr "prénom"
 
-#: accounts/models.py:67 listings/models.py:58
+#: accounts/models.py:67 listings/models.py:63
 msgid "governorate"
 msgstr "gouvernorat"
 
@@ -3486,7 +3498,7 @@ msgstr "langue"
 msgid "last name"
 msgstr "nom"
 
-#: listings/models.py:74
+#: listings/models.py:79
 msgid "listing"
 msgstr "annonce"
 
@@ -3498,11 +3510,11 @@ msgstr "annonce retirée"
 msgid "listings online"
 msgstr "annonces en ligne"
 
-#: listings/forms.py:99
+#: listings/forms.py:100
 msgid "max"
 msgstr "max"
 
-#: listings/models.py:62
+#: listings/models.py:67
 msgid "maximum price (TND)"
 msgstr "prix maximum (TND)"
 
@@ -3510,11 +3522,11 @@ msgstr "prix maximum (TND)"
 msgid "message removed"
 msgstr "message retiré"
 
-#: listings/forms.py:98
+#: listings/forms.py:99
 msgid "min"
 msgstr "min"
 
-#: listings/models.py:61
+#: listings/models.py:66
 msgid "minimum price (TND)"
 msgstr "prix minimum (TND)"
 
@@ -3555,15 +3567,15 @@ msgstr "payé directement à l'artisan"
 msgid "pending"
 msgstr "en attente"
 
-#: listings/models.py:17
+#: listings/models.py:22
 msgid "per hour"
 msgstr "de l'heure"
 
-#: listings/models.py:16
+#: listings/models.py:21
 msgid "per job"
 msgstr "par intervention"
 
-#: listings/models.py:18
+#: listings/models.py:23
 msgid "per m²"
 msgstr "par m²"
 
@@ -3571,11 +3583,11 @@ msgstr "par m²"
 msgid "phone number"
 msgstr "numéro de téléphone"
 
-#: listings/models.py:63
+#: listings/models.py:68
 msgid "pricing unit"
 msgstr "unité de prix"
 
-#: listings/models.py:60
+#: listings/models.py:65
 msgid "radius (km)"
 msgstr "rayon (km)"
 
@@ -3615,11 +3627,11 @@ msgstr "statut"
 msgid "the owner"
 msgstr "le propriétaire"
 
-#: core/management/commands/seed_demo.py:420
+#: core/management/commands/seed_demo.py:424
 msgid "the photos don't show tiling work."
 msgstr "les photos ne montrent pas de travaux de carrelage."
 
-#: listings/models.py:56
+#: listings/models.py:61
 msgid "title"
 msgstr "titre"
 
@@ -3655,11 +3667,11 @@ msgstr "métiers"
 msgid "user"
 msgstr "utilisateur"
 
-#: backoffice/views.py:90
+#: backoffice/views.py:89
 msgid "verification approved"
 msgstr "vérification approuvée"
 
-#: backoffice/views.py:100
+#: backoffice/views.py:99
 msgid "verification rejected"
 msgstr "vérification rejetée"
 
@@ -3668,7 +3680,7 @@ msgstr "vérification rejetée"
 msgid "within %(radius_km)s km"
 msgstr "dans un rayon de %(radius_km)s km"
 
-#: listings/models.py:57
+#: listings/models.py:62
 msgid "work specification"
 msgstr "description des travaux"
 
@@ -3688,11 +3700,11 @@ msgstr "· Khadamni"
 msgid "· Khadamni back-office"
 msgstr "· back-office Khadamni"
 
-#: templates/base.html:54
+#: templates/base.html:55
 msgid "· book a qualified handyman near you. Payment is made directly with the handyman."
 msgstr "· réservez un artisan qualifié près de chez vous. Le paiement se fait directement avec l'artisan."
 
-#: templates/backoffice/base.html:31 templates/base.html:44
+#: templates/backoffice/base.html:31 templates/base.html:45
 msgid "· no real e-mails, SMS or phone notifications · test data can be reset"
 msgstr "· pas de vrais e-mails, SMS ou notifications sur téléphone · les données de test peuvent être réinitialisées"
 
@@ -3717,10 +3729,20 @@ msgstr "· vous pouvez répondre une fois à chaque avis."
 msgid "×"
 msgstr "×"
 
-#: listings/forms.py:34
+#: listings/forms.py:35
 #, python-format
 msgid "“%(name)s” is larger than 5 MB."
 msgstr "« %(name)s » dépasse 5 Mo."
+
+#: core/images.py:58
+#, python-format
+msgid "“%(name)s” is not a picture that can be opened."
+msgstr "« %(name)s » n'est pas une image lisible."
+
+#: core/images.py:27
+#, python-format
+msgid "“%(name)s” is too large: pictures can have at most 60 megapixels."
+msgstr "« %(name)s » dépasse 60 mégapixels, le maximum pour une photo."
 
 #: listings/views.py:171
 #, python-format
@@ -3762,7 +3784,7 @@ msgstr "« %(trade)s » est ajouté à vos métiers. Envoyez un justificatif p
 msgid "“%(trade)s” is deactivated: its listings are hidden from search."
 msgstr "« %(trade)s » est désactivé : ses annonces sont masquées dans la recherche."
 
-#: templates/accounts/handyman_profile.html:37
+#: templates/accounts/handyman_profile.html:38
 msgid "“Verified” means an administrator checked a diploma, a professional licence or a portfolio for that trade."
 msgstr "« Vérifié » signifie qu'un administrateur a contrôlé un diplôme, une licence professionnelle ou un portfolio pour ce métier."
 
@@ -3795,7 +3817,7 @@ msgstr "← Demandes de vérification"
 msgid "⏳ answer within %(hours_left)s h"
 msgstr "⏳ répondre sous %(hours_left)s h"
 
-#: templates/accounts/handyman_profile.html:34 templates/listings/_card.html:5
+#: templates/accounts/handyman_profile.html:35 templates/listings/_card.html:5
 #: templates/listings/detail.html:18
 msgid "✓ Verified"
 msgstr "✓ Vérifié"

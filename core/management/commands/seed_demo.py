@@ -12,12 +12,14 @@ from decimal import Decimal
 from pathlib import Path
 
 from django.conf import settings
+from django.core.files.storage import default_storage
 from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext_noop as noop
 
 from accounts.models import HandymanProfile, User
+from core.images import make_thumb, thumb_name
 from bookings.models import Booking, BookingPhoto, ListingDescription, TimeSlot
 from listings.models import Listing, Photo
 from messaging.models import Conversation, Message
@@ -171,6 +173,8 @@ def ensure_demo_media():
                 continue  # proof documents never go to the public folder
             if not (target / f.name).exists():
                 shutil.copyfile(f, target / f.name)
+            if public and not default_storage.exists(thumb_name(f"demo/{f.name}")):
+                make_thumb(f"demo/{f.name}")
 
 
 def img(name):

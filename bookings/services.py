@@ -141,7 +141,21 @@ class BookingManager:
     def run_scheduled_tasks(now=None):
         now = now or timezone.now()
         done = {"expired": 0, "auto_cancelled": 0, "reminders": 0}
-        for b in Booking.objects.filter(status=Booking.Status.PENDING, response_deadline__lt=now).select_related(
+        # Several runs can overlap (two web workers, or the cron job and a page view). Each run locks
+        # the bookings it handles and skips those another run has locked (PostgreSQL), so nobody gets
+        # the same notification twice. SQLite runs one writer at a time and ignores the lock.
+        claim = lambda qs: qs.select_for_update(skip_locked=True, of=("self",))  # noqa: E731
+        with transaction.atomic():
+            BookingManager._expire_unanswered(claim, now, done)
+        with transaction.atomic():
+            BookingManager._cancel_unconfirmed(claim, now, done)
+        with transaction.atomic():
+            BookingManager._send_reminders(claim, now, done)
+        return done
+
+    @staticmethod
+    def _expire_unanswered(claim, now, done):
+        for b in claim(Booking.objects.filter(status=Booking.Status.PENDING, response_deadline__lt=now)).select_related(
                 "listing__handyman", "client"):
             b.expire()
             done["expired"] += 1
@@ -150,8 +164,11 @@ class BookingManager:
                    params={"name": b.handyman.short_name, "ref": b.reference}, link=b.get_absolute_url())
             notify(b.handyman, N.BOOKING_EXPIRED, noop("The request %(ref)s expired without an answer."),
                    params={"ref": b.reference}, link=b.get_absolute_url())
-        for b in Booking.objects.filter(status=Booking.Status.AWAITING_CONFIRMATION,
-                                        response_deadline__lt=now).select_related("listing__handyman", "client"):
+
+    @staticmethod
+    def _cancel_unconfirmed(claim, now, done):
+        for b in claim(Booking.objects.filter(status=Booking.Status.AWAITING_CONFIRMATION,
+                                              response_deadline__lt=now)).select_related("listing__handyman", "client"):
             b._set(Booking.Status.CANCELLED, previous_status="", response_deadline=None,
                    cancellation_reason=noop("The client didn't answer the new terms in time."))
             done["auto_cancelled"] += 1
@@ -159,8 +176,13 @@ class BookingManager:
                 notify(u, N.BOOKING_CANCELLED,
                        noop("Booking %(ref)s was cancelled automatically: the new terms weren't accepted in time."),
                        params={"ref": b.reference}, link=b.get_absolute_url(), channels=("push", "email"))
+
+    @staticmethod
+    def _send_reminders(claim, now, done):
         soon = now + dt.timedelta(hours=settings.KHADAMNI["REMINDER_HOURS"])
-        for b in Booking.objects.filter(status=Booking.Status.ACCEPTED, reminder_sent=False).select_related(
+        window = (timezone.localdate(now) - dt.timedelta(days=1), timezone.localdate(soon) + dt.timedelta(days=1))
+        for b in claim(Booking.objects.filter(status=Booking.Status.ACCEPTED, reminder_sent=False,
+                                              time_slot__date__range=window)).select_related(
                 "time_slot", "listing__handyman", "client"):
             if now < b.appointment <= soon:
                 for u in (b.client, b.handyman):
@@ -170,7 +192,6 @@ class BookingManager:
                 b.reminder_sent = True
                 b.save(update_fields=["reminder_sent"])
                 done["reminders"] += 1
-        return done
 
     @staticmethod
     def cancel_all_for_suspended(user, reason):

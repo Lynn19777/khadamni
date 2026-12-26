@@ -28,5 +28,6 @@
     <div class="empty"><h3>{% translate "Nothing here" %}</h3>{% if side == 'mine' %}<p>{% translate "Find a handyman and book a free slot in his calendar." %}</p><a class="btn ghost" href="{% url 'listings:search' %}">{% translate "Find a handyman" %}</a>{% else %}<p>{% translate "Requests appear here when clients book your listings." %}</p>{% endif %}</div>
     {% endfor %}
   </div>
+  {% include "partials/pager.html" with page=page %}
 </div>
 {% endblock %}

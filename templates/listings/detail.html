@@ -10,7 +10,7 @@
       <h1>{{ listing.title }}</h1>
       <div class="gallery" data-gallery>
         <div class="main">{% if photos %}<img src="{{ photos.0.image.url }}" alt="" data-main>{% endif %}</div>
-        {% if photos|length > 1 %}{% for p in photos %}<button class="thumb{% if forloop.first %} on{% endif %}" type="button" data-src="{{ p.image.url }}"><img src="{{ p.image.url }}" alt="{% blocktranslate trimmed with counter=forloop.counter %}Picture {{ counter }}{% endblocktranslate %}"></button>{% endfor %}{% endif %}
+        {% if photos|length > 1 %}{% for p in photos %}<button class="thumb{% if forloop.first %} on{% endif %}" type="button" data-src="{{ p.image.url }}"><img src="{{ p.thumb_url }}" loading="lazy" alt="{% blocktranslate trimmed with counter=forloop.counter %}Picture {{ counter }}{% endblocktranslate %}"></button>{% endfor %}{% endif %}
       </div>
       <dl class="facts">
         <div><dt>{% translate "Price range" %}</dt><dd class="mono">{{ listing.price_label }}</dd></div>

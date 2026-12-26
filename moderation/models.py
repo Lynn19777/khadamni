@@ -36,6 +36,7 @@ class Report(models.Model):
     class Meta:
         db_table = "report"
         ordering = ["status", "-created_at"]
+        indexes = [models.Index(fields=["status", "-created_at"], name="report_status_created")]
 
     def __str__(self):
         return f"Report #{self.pk} ({self.get_target_type_display()})"
@@ -77,6 +78,7 @@ class AdminAction(models.Model):
     class Meta:
         db_table = "admin_action"
         ordering = ["-performed_at"]
+        indexes = [models.Index(fields=["-performed_at"], name="admin_action_performed")]
 
     def __str__(self):
         return f"{self.action_type}: {self.details[:60]}"

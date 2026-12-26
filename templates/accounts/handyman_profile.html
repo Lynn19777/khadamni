@@ -20,10 +20,11 @@
       <h2 style="margin-top:26px">{% translate "Listings" %}</h2>
       {% if listings %}<div class="cards">{% for l in listings %}{% include "listings/_card.html" %}{% endfor %}</div>
       {% else %}<p class="muted">{% translate "No listing online at the moment." %}</p>{% endif %}
-      <h2 style="margin-top:30px">{% translate "Reviews" %} <span class="muted small">({{ profile.review_count }})</span></h2>
+      <h2 id="reviews" style="margin-top:30px">{% translate "Reviews" %} <span class="muted small">({{ profile.review_count }})</span></h2>
       <div class="sheet flat" style="padding-top:6px;padding-bottom:6px">
         {% for r in reviews %}{% include "reviews/_review.html" %}{% empty %}<p class="muted" style="margin:14px 0">{% translate "No review yet." %}</p>{% endfor %}
       </div>
+      {% include "partials/pager.html" with page=reviews anchor="#reviews" %}
     </div>
     <aside class="side">
       <div class="sheet">

@@ -1,15 +1,20 @@
+import logging
 import uuid
 from pathlib import Path
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.files.storage import default_storage
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext, gettext_lazy as _
 
 from core.constants import GOVERNORATE_CHOICES
+from core.images import make_thumb, thumb_name, thumb_url
 from trades.models import Qualification, Trade
+
+logger = logging.getLogger(__name__)
 
 
 class PricingUnit(models.TextChoices):
@@ -171,3 +176,16 @@ class Photo(models.Model):
 
     def __str__(self):
         return f"Picture {self.position}: {self.listing}"
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.image and not kwargs.get("update_fields"):
+            try:
+                if not default_storage.exists(thumb_name(self.image.name)):
+                    make_thumb(self.image.name)
+            except Exception:  # the cards then show the full picture
+                logger.warning("No small copy for %s", self.image.name, exc_info=True)
+
+    @property
+    def thumb_url(self):
+        return thumb_url(self.image.name)

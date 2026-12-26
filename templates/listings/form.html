@@ -25,7 +25,7 @@
         <h3>{% translate "Pictures" %} <span class="small muted" style="font-weight:400">{% translate "(1 to 10)" %}</span></h3>
         {% if photos %}
         <div class="photo-grid" style="margin-bottom:12px">
-          {% for p in photos %}<div class="p"><img src="{{ p.image.url }}" alt=""><label><input type="checkbox" name="remove_photo" value="{{ p.pk }}"> {% translate "remove" %}</label></div>{% endfor %}
+          {% for p in photos %}<div class="p"><img src="{{ p.thumb_url }}" alt=""><label><input type="checkbox" name="remove_photo" value="{{ p.pk }}"> {% translate "remove" %}</label></div>{% endfor %}
         </div>{% endif %}
         <div class="drop">
           {{ form.new_photos }}

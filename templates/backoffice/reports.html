@@ -14,4 +14,5 @@
   {% empty %}<tr><td colspan="7" class="muted center" style="padding:30px">{% translate "No report." %}</td></tr>{% endfor %}
   </tbody>
 </table>
+{% include "partials/pager.html" with page=page %}
 {% endblock %}

@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.core.exceptions import ValidationError
+from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _, gettext_noop
 from django.views.decorators.http import require_POST
@@ -41,6 +42,7 @@ def write(request, booking_pk):
 def mine(request):
     reviews = (Review.objects.filter(booking__listing__handyman=request.user, is_removed=False)
                .select_related("booking__client", "booking__listing__trade"))
+    reviews = Paginator(reviews, 15).get_page(request.GET.get("page"))
     return render(request, "reviews/mine.html", {"reviews": reviews, "profile": request.user.handyman_profile,
                                                  "form": ReplyForm()})
 

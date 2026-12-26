@@ -17,5 +17,6 @@
     </div>
   {% empty %}<p class="muted" style="margin:16px 0">{% translate "No review yet. Reviews arrive after completed jobs." %}</p>{% endfor %}
   </div>
+  {% include "partials/pager.html" with page=reviews %}
 </div>
 {% endblock %}

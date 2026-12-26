@@ -16,10 +16,9 @@ class HousekeepingMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        now = time.time()
-        last = cache.get("khadamni:housekeeping")
-        if last is None or now - last > self.INTERVAL:
-            cache.set("khadamni:housekeeping", now, None)
+        # add() only succeeds when the key is absent, atomically: one request claims the run, and the
+        # key expires after INTERVAL so the next minute's first request claims the next one
+        if cache.add("khadamni:housekeeping", time.time(), self.INTERVAL):
             try:
                 from bookings.services import BookingManager
 

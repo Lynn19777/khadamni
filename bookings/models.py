@@ -105,6 +105,8 @@ class Booking(models.Model):
     class Meta:
         db_table = "booking"
         ordering = ["-created_at"]
+        # the once-a-minute housekeeping and every status tab filter on these
+        indexes = [models.Index(fields=["status", "response_deadline"], name="booking_status_deadline")]
 
     def __str__(self):
         return f"Booking {self.reference}: {self.listing}"

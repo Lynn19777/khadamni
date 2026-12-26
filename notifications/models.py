@@ -49,6 +49,8 @@ class Notification(models.Model):
     class Meta:
         ordering = ["-sent_at", "-id"]
         db_table = "notification"
+        # the unread badge is counted on every page a signed-in user opens
+        indexes = [models.Index(fields=["user", "channel", "is_read"], name="notification_unread")]
 
     def __str__(self):
         return f"[{self.channel}] {self.content}"

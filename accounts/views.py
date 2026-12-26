@@ -4,6 +4,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.tokens import default_token_generator
 from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils.encoding import force_bytes
@@ -181,9 +182,10 @@ def handyman_profile(request, pk):
     if handyman.status != User.Status.ACTIVE and not (request.user.is_authenticated and request.user.is_admin):
         return render(request, "core/404.html", status=404)
     listings = (Listing.objects.visible().with_verification().filter(handyman=handyman)
-                .select_related("trade").prefetch_related("photos"))
+                .select_related("trade", "handyman__handyman_profile").prefetch_related("photos"))
     reviews = (Review.objects.filter(booking__listing__handyman=handyman, is_removed=False)
-               .select_related("booking__client", "booking__listing__trade"))
+               .select_related("booking__client", "booking__listing__trade", "booking__listing__handyman"))
+    reviews = Paginator(reviews, 10).get_page(request.GET.get("page"))  # newest first, 10 a page
     return render(request, "accounts/handyman_profile.html", {
         "handyman": handyman, "profile": handyman.handyman_profile,
         "qualifications": handyman.qualifications.select_related("trade"),

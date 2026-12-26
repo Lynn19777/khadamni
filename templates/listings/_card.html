@@ -1,7 +1,7 @@
 {% load i18n kh %}
 <a class="card" href="{% url 'listings:detail' l.pk %}">
   <div class="ph">
-    {% with c=l.photos.all.0 %}{% if c %}<img src="{{ c.image.url }}" alt="" loading="lazy">{% endif %}{% endwith %}
+    {% with c=l.photos.all.0 %}{% if c %}<img src="{{ c.thumb_url }}" alt="" loading="lazy">{% endif %}{% endwith %}
     {% if l.is_verified %}<span class="stamp verified">{% translate "✓ Verified" %}</span>{% else %}<span class="stamp unverified">{% translate "Unverified" %}</span>{% endif %}
   </div>
   <div class="body">

@@ -62,7 +62,7 @@ def detail(request, pk):
     if not (visible or owner or admin):
         return render(request, "core/404.html", status=404)
     reviews = (Review.objects.filter(booking__listing__handyman=listing.handyman, is_removed=False)
-               .select_related("booking__client", "booking__listing__trade")[:6])
+               .select_related("booking__client", "booking__listing__trade", "booking__listing__handyman")[:6])
     return render(request, "listings/detail.html", {
         "listing": listing, "photos": listing.photos.all(), "owner": owner, "reviews": reviews,
         "qualification": listing.qualification, "profile": listing.handyman.handyman_profile,

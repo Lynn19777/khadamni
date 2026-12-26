@@ -129,6 +129,18 @@ class KhadamniRules(Base):
         self.assertEqual(b.status, Booking.Status.EXPIRED)
         self.assertTrue(self.slot.is_free())
 
+    def test_reminder_is_sent_once_the_day_before_only(self):
+        b = self.book()
+        BookingManager.accept_booking(self.h, b)
+        start = b.time_slot.starts_at
+        BookingManager.run_scheduled_tasks(now=start - dt.timedelta(days=2))  # too early: nothing
+        self.assertFalse(Notification.objects.filter(type=Notification.Type.REMINDER).exists())
+        BookingManager.run_scheduled_tasks(now=start - dt.timedelta(hours=5))
+        BookingManager.run_scheduled_tasks(now=start - dt.timedelta(hours=4))  # sent once, not twice
+        self.assertEqual(Notification.objects.filter(type=Notification.Type.REMINDER, user=self.c).count(), 2)  # push + sms
+        b.refresh_from_db()
+        self.assertTrue(b.reminder_sent)
+
     def test_accept_start_complete_review_reply(self):
         b = self.book()
         BookingManager.accept_booking(self.h, b)
@@ -268,6 +280,35 @@ class KhadamniScreens(Base):
         r = self.client.get(reverse("messaging:start", args=[self.l.pk]))
         self.client.post(r.url, {"text": "Hello, are you free on Monday?"})
         self.assertEqual(self.client.get(r.url).status_code, 200)
+
+    def test_uploaded_photos_are_shrunk_cleaned_and_checked(self):
+        import io
+
+        from PIL import Image
+        buf = io.BytesIO()
+        exif = Image.Exif()
+        exif[0x0112] = 6  # taken sideways: must be turned upright
+        exif[0x8825] = {1: "N", 2: (36.0, 49.0, 0.0)}  # GPS position: must be removed
+        Image.new("RGB", (4000, 3000), "#5a7d6a").save(buf, "JPEG", quality=95, exif=exif.tobytes())
+        big = SimpleUploadedFile("phone.jpg", buf.getvalue(), content_type="image/jpeg")
+        fake = SimpleUploadedFile("notes.jpg", b"<html>not a picture</html>", content_type="image/jpeg")
+        self.client.force_login(self.h)
+        url = reverse("listings:edit", args=[self.l.pk])
+        r = self.client.get(url)
+        data = {k: v for k, v in r.context["form"].initial.items() if v is not None}
+        data["trade"] = self.trade.pk
+        self.client.post(url, {**data, "new_photos": [fake]})
+        self.assertEqual(self.l.photos.count(), 1)  # the fake picture was refused
+        self.client.post(url, {**data, "new_photos": [big]})
+        p = self.l.photos.order_by("-id").first()
+        with Image.open(p.image.path) as im:
+            self.assertEqual(im.size, (1200, 1600))  # upright and at most 1600 px
+            self.assertNotIn(0x8825, im.getexif())
+        self.assertLess(p.image.size, 300 * 1024)
+        self.assertIn(".thumb.jpg", p.thumb_url)
+        with Image.open(p.image.path.replace(".jpg", ".thumb.jpg")) as t:
+            self.assertEqual(max(t.size), 640)
+        self.assertIn("max-age", self.client.get(p.thumb_url)["Cache-Control"])
 
     def test_backoffice_decisions(self):
         vr = VerificationRequest.objects.create(qualification=self.q)

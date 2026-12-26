@@ -2,6 +2,7 @@ import datetime as dt
 
 from django.contrib import messages
 from django.core.exceptions import ValidationError
+from django.core.paginator import Paginator
 from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -65,7 +66,9 @@ def my_bookings(request):
         "listing__trade", "listing__handyman", "client", "time_slot").order_by("time_slot__date", "time_slot__start_time")
     if show != "open":
         qs = qs.order_by("-time_slot__date")
-    return render(request, "bookings/list.html", {"bookings": qs, "side": side, "show": show, "counts": counts})
+    page = Paginator(qs, 20).get_page(request.GET.get("page"))
+    return render(request, "bookings/list.html", {"bookings": page, "page": page, "side": side, "show": show,
+                                                  "counts": counts})
 
 
 @signed_in()

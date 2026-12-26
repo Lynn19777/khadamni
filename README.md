@@ -204,18 +204,20 @@ locale/fr/       French translation of the interface (django.po, compiled into d
 python manage.py test core
 ```
 
-42 tests cover the main rules and the main screens (activation, unique e-mail/phone, 48 h expiry, slot holding,
+44 tests cover the main rules and the main screens (activation, unique e-mail/phone, 48 h expiry, reminders, slot holding,
 single slots without overlaps, changed terms, one review per booking, private proofs, suspension, Remember me,
-out-of-date forms, the English / French switch and notifications in each reader's language…).
+out-of-date forms, photo uploads, the English / French switch and notifications in each reader's language…).
 
 ## 8. Technical notes
 
 - Django 5.2; SQLite locally, PostgreSQL on Render (read from `DATABASE_URL`).
 - Sign-in pages are never cached, and a form sent with an out-of-date security token (CSRF), from an old tab
   or after the Back button, reloads with a message instead of Django's 403 page (`core.views.csrf_failure`).
-- In production: Gunicorn serves the app, WhiteNoise the static files (compressed, cache-busting names).
+- In production: Gunicorn serves the app with 2 workers of 4 threads (`gunicorn.conf.py`, read by Gunicorn
+  itself), WhiteNoise the static files (compressed, cache-busting names, cached for a year).
 - No CSS framework: the interface is a hand-written stylesheet, the icons and illustrations are
-  hand-drawn SVG. Fonts (Bitter, Source Sans 3, Anonymous Pro, under the SIL Open Font License) are bundled.
+  hand-drawn SVG. Fonts (Bitter, Source Sans 3, Anonymous Pro, under the SIL Open Font License) are bundled
+  as WOFF2 files cut down to the Latin characters the site uses (240 KB instead of 2 MB).
 - Sign-ins are kept in a signed cookie (Django's `signed_cookies` session engine), so they survive a
   restart of the server; nothing about the session is stored in the database.
 - E-mails are printed in the terminal and SMS are written to the log (simulated gateway).
@@ -229,5 +231,13 @@ out-of-date forms, the English / French switch and notifications in each reader'
   `python manage.py compilemessages` (both need GNU gettext installed).
 - Performance: list pages load their related rows in the same query (no query per row); the free slots of a
   listing, the inbox (last message and unread count) and the tab counts each take a single query, and opening
-  a chat marks its messages as read with one update.
+  a chat marks its messages as read with one update. No page runs more queries when there is more data
+  (checked on a database ten times the demo size), and long lists are split into pages.
+- Pictures: every uploaded photo is re-encoded once (turned upright, EXIF and GPS data removed, at most 1600 px),
+  so a 4 MB phone photo is stored as about 200 KB, and a file that is not really a picture is refused. Listing
+  photos also get a 640 px copy (`*.thumb.jpg`, see `core/images.py`) for the cards. Uploaded pictures are sent
+  with a one-week cache header.
+- Scheduled rules: each run locks the bookings it handles and skips those another run is handling, so two
+  workers, or the cron job and the once-a-minute check, never send the same notification twice. The tables they
+  read are indexed (`booking_status_deadline`, `notification_unread`, `report_status_created`).
 - The demo pictures are illustrations generated for the prototype, not real photos.

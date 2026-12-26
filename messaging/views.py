@@ -5,6 +5,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext as _, gettext_lazy
 
 from core.decorators import signed_in
+from core.images import shrink_upload
 from listings.forms import ALLOWED_IMG
 from listings.models import Listing
 
@@ -51,6 +52,8 @@ def conversation(request, pk):
             messages.error(request, _("Pictures must be JPG, PNG or WEBP and under 5 MB."))
             return redirect(conv)
         try:
+            if photo:
+                photo = shrink_upload(photo)
             ChatManager.send_message(conv, request.user, request.POST.get("text", ""), photo)
         except ValidationError as e:
             messages.error(request, " ".join(e.messages))

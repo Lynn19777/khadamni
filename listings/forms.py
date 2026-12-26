@@ -5,6 +5,7 @@ from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
 from core.constants import ALL_CITIES, GOVERNORATE_CHOICES
+from core.images import shrink_upload
 from trades.models import Qualification, Trade
 
 from .models import Listing, PricingUnit
@@ -32,7 +33,7 @@ class MultipleImageField(forms.FileField):
                 raise forms.ValidationError(_("Pictures must be JPG, PNG or WEBP."))
             if f.size > 5 * 1024 * 1024:
                 raise forms.ValidationError(_("“%(name)s” is larger than 5 MB.") % {"name": f.name})
-            out.append(f)
+            out.append(shrink_upload(f))  # rotated, EXIF (GPS) removed, at most 1600 px
         return out
 
 

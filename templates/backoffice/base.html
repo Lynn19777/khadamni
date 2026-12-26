@@ -1,7 +1,7 @@
 {% load i18n static kh %}<!doctype html>
 <html lang="{{ LANGUAGE_CODE|default:"en-gb" }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{% translate "Back-office" %}{% endblock %} {% translate "· Khadamni back-office" %}</title>
-<link rel="icon" href="{% static 'img/logo.svg' %}"><link rel="stylesheet" href="{% static 'css/khadamni.css' %}"></head>
+<link rel="icon" href="{% static 'img/logo.svg' %}"><link rel="preload" href="{% static 'fonts/SourceSans3.woff2' %}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{% static 'fonts/Bitter.woff2' %}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{% static 'css/khadamni.css' %}"></head>
 <body>
 <div class="bo">
   <aside class="bo-side">

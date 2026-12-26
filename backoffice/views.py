@@ -115,7 +115,8 @@ def reports(request):
     qs = Report.objects.select_related("reporter", "processed_by")
     if status in Report.Status.values:
         qs = qs.filter(status=status)
-    return render(request, "backoffice/reports.html", {"rows": qs, "status": status})
+    page = Paginator(qs, 15).get_page(request.GET.get("page"))
+    return render(request, "backoffice/reports.html", {"rows": page, "page": page, "status": status})
 
 
 @admin_required
