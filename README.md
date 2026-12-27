@@ -7,6 +7,9 @@ and get each trade verified. Administrators run a separate web back-office.
 This prototype implements the conception documents of the project: the use case diagram,
 the level 1 DFD, the class diagram and the two sequence diagrams.
 
+**Author:** Ahmed BelHassan, ESSTHS (École Supérieure des Sciences et de la Technologie de Hammam Sousse),
+mini-project for the course *Conception de systèmes informatiques*, academic year 2026–2027.
+
 **Live demo:** <https://khadamni-7ikr.onrender.com>. It runs in **demo mode**: see the list below.
 
 **English or French:** the EN / FR switch at the top of every page (and in the back-office menu) changes the
