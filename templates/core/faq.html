@@ -1,0 +1,145 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Frequently asked questions" %}{% endblock %}
+{% block content %}
+<div class="wrap-narrow page faq">
+  <div class="page-head"><div>
+    <div class="kicker">{% translate "Help" %}</div>
+    <h1>{% translate "Frequently asked questions" %}</h1>
+    <p>{% translate "How Khadamni works, for clients and for handymen. Open a question to read the answer." %}</p>
+  </div></div>
+
+  <nav class="faq-jump" aria-label="{% translate "Sections" %}">
+    <a href="#start">{% translate "Getting started" %}</a>
+    <a href="#clients">{% translate "Booking a handyman" %}</a>
+    <a href="#handymen">{% translate "Offering your services" %}</a>
+    <a href="#account">{% translate "Account and safety" %}</a>
+  </nav>
+
+  <section class="sheet" id="start">
+    <h2>{% translate "Getting started" %}</h2>
+    <details>
+      <summary>{% translate "What is Khadamni?" %}</summary>
+      <div class="ans"><p>{% translate "Khadamni helps you find a qualified handyman near you in Tunisia. You compare listings, see who is verified for which trade, read reviews, then book a free time slot in the handyman's calendar." %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "Do I need an account?" %}</summary>
+      <div class="ans"><p>{% url 'listings:search' as search_url %}{% blocktranslate trimmed %}No, not to look around: anyone can <a href="{{ search_url }}">search the listings</a> and open listings and handyman profiles. You need an account to book, to chat with a handyman, to leave a review or to report a problem.{% endblocktranslate %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "How do I create an account?" %}</summary>
+      <div class="ans"><p>{% translate "Sign up with your first and last name, e-mail, phone number, password, governorate and city, and choose whether you want to book handymen or offer your services. A 6-digit code is then sent to you by e-mail or SMS: enter it to activate the account. If it doesn't arrive, the activation page can send a new one." %}</p>
+      {% if SHOW_DEMO_CODES %}<p class="note">{% translate "In this demo version no e-mail or SMS is sent: the code is shown on the page instead." %}</p>{% endif %}</div>
+    </details>
+    <details>
+      <summary>{% translate "Is it free?" %}</summary>
+      <div class="ans"><p>{% translate "Yes. Searching, booking and publishing listings cost nothing. Khadamni takes no payment and no commission: you pay the handyman directly." %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "Can I use the site in French?" %}</summary>
+      <div class="ans"><p>{% translate "Yes. Use the EN / FR switch at the top of every page. When you are signed in, your choice is kept for your next visits and for your notifications." %}</p></div>
+    </details>
+  </section>
+
+  <section class="sheet" id="clients">
+    <h2>{% translate "Booking a handyman" %}</h2>
+    <details>
+      <summary>{% translate "How do I find the right handyman?" %}</summary>
+      <div class="ans"><p>{% translate "Search by trade and governorate, then narrow the results by city, price range, pricing unit, rating, or verified handymen only. You can sort by newest, best rated or price. Each listing shows the price range, the service area, the photos and the reviews of earlier clients." %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "What does “Verified” mean?" %}</summary>
+      <div class="ans"><p>{% translate "An administrator has checked a proof for that trade: a diploma or training certificate, a licence, or a portfolio of past work. Verification is trade by trade, so a handyman can be verified as a plumber and not yet as a tiler. “Not verified” only means no proof has been checked yet." %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "How do I book a slot?" %}</summary>
+      <div class="ans"><p>{% blocktranslate trimmed with days=free_days %}Open the listing and press “Book a slot”. Pick one of the free slots of the next {{ days }} days, give the address of the job and describe the problem; you can add photos. Once you send the request, the slot is kept for you while the handyman answers, and nobody else can book it.{% endblocktranslate %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "How long does the handyman have to answer?" %}</summary>
+      <div class="ans"><p>{% blocktranslate trimmed with h=response_hours %}{{ h }} hours. You get a notification when he accepts or refuses. Without an answer in time, the request expires, the slot becomes free again and you are told, so you can book someone else.{% endblocktranslate %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "Is the price on the listing final?" %}</summary>
+      <div class="ans"><p>{% translate "No, it is an indicative range, per job, per hour or per m². You agree on the final price with the handyman, and he records it when he marks the job as completed." %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "How do I pay?" %}</summary>
+      <div class="ans"><p>{% translate "Directly to the handyman, the way you agree with him. There is no online payment and no deposit on Khadamni." %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "Can I cancel a booking?" %}</summary>
+      <div class="ans"><p>{% translate "Yes, at any time before the job starts, from the booking's page, giving a reason. The handyman is notified. He can cancel in the same way, and you are notified too." %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "The handyman changed his listing. What happens to my booking?" %}</summary>
+      <div class="ans"><p>{% blocktranslate trimmed with h=change_hours cut=cutoff_hours %}Your booking keeps a copy of the terms you booked. If the handyman changes the description, the price, the pricing unit or the service area, your booking is put on hold and you choose to accept or refuse the new terms. You have {{ h }} hours, and at the latest until {{ cut }} hours before the appointment; without an answer the booking is cancelled. A new title or new pictures don't change anything for you: you are only told.{% endblocktranslate %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "Will I be reminded of the appointment?" %}</summary>
+      <div class="ans"><p>{% blocktranslate trimmed with h=reminder_hours %}Yes. You and the handyman both get a reminder {{ h }} hours before the appointment.{% endblocktranslate %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "How do I talk to the handyman?" %}</summary>
+      <div class="ans"><p>{% translate "Press the “Message” button on his listing (for example “Message Nabil”). The chat stays inside Khadamni, and you can send text and pictures. The handyman's phone number and exact address are never shown on the site." %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "When can I leave a review?" %}</summary>
+      <div class="ans"><p>{% translate "Once the handyman has marked the job as completed. You give 1 to 5 stars and a comment, one review per booking. It appears on the handyman's profile, and he can reply to it once." %}</p></div>
+    </details>
+  </section>
+
+  <section class="sheet" id="handymen">
+    <h2>{% translate "Offering your services" %}</h2>
+    <details>
+      <summary>{% translate "How do I offer my services?" %}</summary>
+      <div class="ans"><p>{% url 'accounts:sign_up' as signup_url %}{% blocktranslate trimmed %}<a href="{{ signup_url }}?as=handyman">Create an account</a> and choose “Offer my services”. A handyman account can also book other handymen, like any client.{% endblocktranslate %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "How do I get verified?" %}</summary>
+      <div class="ans"><p>{% blocktranslate trimmed with mb=proof_mb %}In “My trades”, add each trade you practise with your years of experience, then send a proof for it: a diploma or training certificate, a licence or a portfolio (PDF, JPG, PNG or WEBP, up to {{ mb }} MB per file). An administrator approves it, or rejects it with a reason; after a rejection you can send a new request. Your proofs are only visible to you and to the administrators.{% endblocktranslate %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "How do I publish a listing?" %}</summary>
+      <div class="ans"><p>{% blocktranslate trimmed with lo=min_photos hi=max_photos %}In “My workshop”, create a listing for one of your trades: a title, what you do, your service area, a price range with its unit, and {{ lo }} to {{ hi }} pictures. Save it as a draft or publish it; only published listings can be found and booked. You can change everything later except the trade, and a listing with active bookings can't be deleted.{% endblocktranslate %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "How do clients see when I'm available?" %}</summary>
+      <div class="ans"><p>{% blocktranslate trimmed with days=free_days %}You keep one calendar for all your listings: add your working hours as slots over a period, add single slots, or mark days off. Clients see your free slots of the next {{ days }} days, and a slot can only be booked once.{% endblocktranslate %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "What do I do when a request arrives?" %}</summary>
+      <div class="ans"><p>{% blocktranslate trimmed with h=response_hours %}Accept or refuse it within {{ h }} hours, from “Bookings”. On the day of the appointment, mark the job as started, then as completed with the final price you agreed with the client. The client can then review you.{% endblocktranslate %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "What if I change a listing that already has bookings?" %}</summary>
+      <div class="ans"><p>{% translate "If you change the description, the price, the pricing unit or the service area, each client with a pending or accepted booking must accept the new terms before the booking goes on. New titles and pictures are simply shown to them." %}</p></div>
+    </details>
+  </section>
+
+  <section class="sheet" id="account">
+    <h2>{% translate "Account and safety" %}</h2>
+    <details>
+      <summary>{% translate "I forgot my password." %}</summary>
+      <div class="ans"><p>{% translate "Use “Forgot password?” on the sign-in page: we send you a link by e-mail to choose a new one." %}{% if SHOW_DEMO_CODES %} {% translate "In this demo version the link is shown on the page instead." %}{% endif %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "Who can see my phone number and address?" %}</summary>
+      <div class="ans"><p>{% translate "Nobody, on listings and profiles. The address you give for a booking is only shown to the handyman of that booking, on its work order. Use the chat to agree on details." %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "How do I report a problem?" %}</summary>
+      <div class="ans"><p>{% translate "Use “Report” on a listing, a profile, a message or a review, and say what is wrong. An administrator looks at every report and can remove the content, or suspend or ban the account." %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "Why can't I sign in?" %}</summary>
+      <div class="ans"><p>{% translate "Either the account is not activated yet (enter the 6-digit code), or an administrator has suspended or banned it after a report." %}</p></div>
+    </details>
+    <details>
+      <summary>{% translate "Can I delete my account?" %}</summary>
+      <div class="ans"><p>{% translate "Yes, from your profile. Your active bookings are cancelled, your listings are removed, and your name is replaced by “Deleted account”. Past bookings stay, so the people you worked with keep their history." %}</p></div>
+    </details>
+  </section>
+
+  {% if SHOW_DEMO_CODES %}<p class="small muted faq-foot">{% url 'core:demo' as demo_url %}{% blocktranslate trimmed %}This is a demo version: some features are simulated. <a href="{{ demo_url }}">What is limited?</a>{% endblocktranslate %}</p>{% endif %}
+</div>
+{% endblock %}

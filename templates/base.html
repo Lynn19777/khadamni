@@ -16,6 +16,7 @@
     {% with p=request.path %}
     <nav class="nav" aria-label="{% translate "Main" %}">
       <a href="{% url 'listings:search' %}" class="{% if p == '/listings/' %}on{% endif %}">{% translate "Find a handyman" %}</a>
+      <a href="{% url 'core:faq' %}" class="{% if p == '/faq/' %}on{% endif %}">{% translate "FAQ" %}</a>
       {% if user.is_authenticated %}
         {% if user.is_admin %}
           <a href="{% url 'backoffice:dashboard' %}">{% translate "Back-office" %}</a>
@@ -36,6 +37,7 @@
       {% endif %}
     </nav>
     {% endwith %}
+    <a class="faq-m" href="{% url 'core:faq' %}">{% translate "FAQ" %}</a>
     <form class="lang" method="post" action="{% url 'core:set_language' %}" aria-label="{% translate "Language" %}">{% csrf_token %}
       <input type="hidden" name="next" value="{{ request.get_full_path }}">
       {% get_available_languages as langs %}{% for code, name in langs %}<button name="language" value="{{ code }}" lang="{{ code }}" title="{{ name }}"{% if code == LANGUAGE_CODE %} class="on" aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>{% if code == "fr" %}FR{% else %}EN{% endif %}</button>{% endfor %}

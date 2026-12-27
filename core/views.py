@@ -11,8 +11,10 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from accounts.models import User
+from bookings.services import FREE_SLOT_DAYS
 from core.constants import GOVERNORATES
 from listings.models import Listing
+from trades.forms import MAX_PROOF_MB
 from trades.models import Trade
 
 
@@ -29,6 +31,18 @@ def home(request):
     return render(request, "core/home.html", {
         "trades": trades, "recent": recent, "top": top, "governorates": GOVERNORATES,
         "listing_count": Listing.objects.visible().count(),
+    })
+
+
+def faq(request):
+    """Questions people ask about how the site works. The time limits come from the settings, so the
+    answers stay true if a rule changes."""
+    conf = settings.KHADAMNI
+    return render(request, "core/faq.html", {
+        "response_hours": conf["RESPONSE_DELAY_HOURS"], "change_hours": conf["CHANGE_DELAY_HOURS"],
+        "cutoff_hours": conf["CHANGE_CUTOFF_HOURS"], "reminder_hours": conf["REMINDER_HOURS"],
+        "min_photos": conf["MIN_LISTING_PHOTOS"], "max_photos": conf["MAX_LISTING_PHOTOS"],
+        "free_days": FREE_SLOT_DAYS, "proof_mb": MAX_PROOF_MB,
     })
 
 

@@ -517,6 +517,28 @@ details.inline[open] summary { display: none; }
 .kv dt { color: var(--muted); font-size: .9rem; }
 .kv dd { margin: 0; font-weight: 550; }
 
+/* ---------- FAQ ---------- */
+.faq-m { display: none; }
+.faq-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 22px; }
+.faq-jump a { font: 600 .86rem/1 var(--sans); padding: 8px 12px; border: 1px solid var(--rule); border-radius: 20px;
+  background: var(--sheet); text-decoration: none; color: var(--ink-2); }
+.faq-jump a:hover { border-color: var(--brick); color: var(--brick-deep); }
+.faq .sheet { scroll-margin-top: 90px; }
+.faq h2 { font-size: 1.3rem; margin: 0 0 6px; }
+.faq details { border-top: 1px dashed var(--rule); }
+.faq details:first-of-type { border-top: 0; }
+.faq summary { cursor: pointer; list-style: none; padding: 13px 30px 13px 0; font-weight: 650; color: var(--ink); position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 4px; top: 9px; font: 400 1.4rem/1 var(--mono); color: var(--brick); }
+.faq details[open] > summary::after { content: "\2212"; }
+.faq summary:hover { color: var(--brick-deep); }
+.faq summary:focus-visible { outline: 2px solid var(--brick); outline-offset: 2px; }
+.faq .ans { padding: 0 0 14px; color: var(--ink-2); }
+.faq .ans p { margin: 0 0 8px; }
+.faq .ans p:last-child { margin-bottom: 0; }
+.faq .ans .note { font-size: .9rem; color: var(--muted); border-left: 3px solid var(--brick-wash); padding-left: 10px; }
+.faq-foot { margin-top: 22px; text-align: center; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   .hero .wrap, .detail-layout, .search-layout, .chat, .grid2 { grid-template-columns: 1fr; }
@@ -536,7 +558,9 @@ details.inline[open] summary { display: none; }
   body { font-size: 16px; padding-bottom: 64px; }
   .wrap, .wrap-narrow { width: calc(100% - 28px); }
   .topbar .nav { display: none; }
-  .topbar .lang { margin-left: auto; }
+  .topbar .faq-m { display: inline-block; margin-left: auto; padding: 6px 10px; font-weight: 650; font-size: .9rem;
+    color: var(--ink-2); text-decoration: none; border: 1px solid var(--rule); border-radius: var(--r); }
+  .topbar .lang { margin-left: 8px; }
   .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
     background: var(--sheet); border-top: 3px double var(--rule); padding: 6px 4px 8px; }
   .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .7rem; color: var(--muted); text-decoration: none; font-weight: 600; position: relative; }

@@ -13,6 +13,13 @@ the level 1 DFD, the class diagram and the two sequence diagrams.
 language of the whole app. A visitor first gets the language of the browser; the choice is then kept in a
 cookie, and on the account once signed in, so it follows the user to other devices.
 
+## Help for users: the FAQ
+
+The **FAQ** button in the nav bar (beside the language switch on phones) opens `/faq/`: 27 questions in
+four groups (getting started, booking a handyman, offering your services, account and safety), in English
+and French. The time limits it quotes (48 h to answer, 24 h reminder…) are read from the settings, so the
+answers stay true if a rule changes.
+
 ## Demo mode: what does not work
 
 The site runs in demo mode (`KHADAMNI_DEMO_MODE=1`, the default). A banner on every page says so
@@ -204,7 +211,7 @@ locale/fr/       French translation of the interface (django.po, compiled into d
 python manage.py test core
 ```
 
-44 tests cover the main rules and the main screens (activation, unique e-mail/phone, 48 h expiry, reminders, slot holding,
+45 tests cover the main rules and the main screens (activation, unique e-mail/phone, 48 h expiry, reminders, slot holding, the FAQ page,
 single slots without overlaps, changed terms, one review per booking, private proofs, suspension, Remember me,
 out-of-date forms, photo uploads, the English / French switch and notifications in each reader's language…).
 

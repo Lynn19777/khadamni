@@ -281,6 +281,20 @@ class KhadamniScreens(Base):
         self.client.post(r.url, {"text": "Hello, are you free on Monday?"})
         self.assertEqual(self.client.get(r.url).status_code, 200)
 
+    def test_faq_page_in_both_languages_with_the_real_rules(self):
+        home = self.client.get("/").content.decode()
+        self.assertIn('href="/faq/"', home)  # in the nav bar
+        r = self.client.get("/faq/")
+        self.assertEqual(r.status_code, 200)
+        html = r.content.decode()
+        self.assertEqual(html.count("<details>"), 27)
+        self.assertIn(f"{settings.KHADAMNI['RESPONSE_DELAY_HOURS']} hours", html)
+        self.assertIn(f"{settings.KHADAMNI['REMINDER_HOURS']} hours before the appointment", html)
+        self.client.post("/language/", {"language": "fr", "next": "/faq/"})
+        fr = self.client.get("/faq/").content.decode()
+        self.assertIn("Questions fréquentes", fr)
+        self.assertIn("Réserver un créneau", fr)
+
     def test_uploaded_photos_are_shrunk_cleaned_and_checked(self):
         import io
 

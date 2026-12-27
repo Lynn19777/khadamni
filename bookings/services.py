@@ -20,11 +20,15 @@ from .models import Booking, BookingPhoto, ListingDescription, TimeSlot
 N = Notification.Type
 
 
+FREE_SLOT_DAYS = 14  # how far ahead clients see a handyman's free slots
+
+
 class BookingManager:
     # --- Book a listing (sequence diagram « Book a listing ») ---------------
     @staticmethod
-    def get_free_slots(listing, days=14):
+    def get_free_slots(listing, days=None):
         # One query: future slots of the next two weeks that no active booking holds
+        days = FREE_SLOT_DAYS if days is None else days
         now = timezone.localtime()
         today = now.date()
         slots = (TimeSlot.objects.filter(handyman=listing.handyman, date__gte=today,
