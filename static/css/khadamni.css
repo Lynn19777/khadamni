@@ -465,7 +465,12 @@ details.inline[open] summary { display: none; }
 .foot .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 
 /* bottom bar on phones (the client app) */
-.tabbar { display: none; }
+.tabbar { display: none; grid-template-columns: repeat(5, 1fr); position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+  background: var(--sheet); border-top: 3px double var(--rule); padding: 6px 4px 8px; }
+.tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .7rem; color: var(--muted); text-decoration: none; font-weight: 600; position: relative; }
+.tabbar a.on { color: var(--brick-deep); }
+.tabbar svg { width: 22px; height: 22px; }
+.tabbar .count { position: absolute; top: -4px; right: 18%; }
 
 /* ---------- back-office ---------- */
 .bo { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; background: linear-gradient(to right, #2a2621 236px, transparent 236px); }
@@ -517,8 +522,54 @@ details.inline[open] summary { display: none; }
 .kv dt { color: var(--muted); font-size: .9rem; }
 .kv dd { margin: 0; font-weight: 550; }
 
+/* ---------- header on medium screens: always one line ---------- */
+.nav { flex-wrap: nowrap; }
+.nav a, .nav .linkbtn { white-space: nowrap; }
+@media (max-width: 1200px) {
+  .topbar .wrap { gap: 12px; }
+  .nav { gap: 0; }
+  .nav a { padding: 7px 8px; }
+  .nav a.on::after { left: 8px; right: 8px; }
+  .nav .who { padding-left: 8px; margin-left: 4px; }
+  .nav .who .who-name { display: none; }
+}
+
+/* Menus that still don't fit (measured at each width, in English and French): visitors lose
+   "Offer your services" (it is on the home and sign-up pages); signed-in users get the tab bar
+   layout of phones a little earlier, at the width where their menu stops fitting. */
+@media (max-width: 860px) { body.nav-visitor .nav .offer { display: none; } }
+@media (min-width: 641px) and (max-width: 700px) {
+  body.nav-visitor { padding-bottom: 64px; }
+  body.nav-visitor .topbar .nav { display: none; }
+  body.nav-visitor .topbar .faq-m { display: inline-block; }
+  body.nav-visitor .topbar .lang { margin-left: 8px; }
+  body.nav-visitor .tabbar { display: grid; }
+}
+@media (min-width: 641px) and (max-width: 980px) {
+  body.nav-handyman { padding-bottom: 64px; }
+  body.nav-handyman .topbar .nav { display: none; }
+  body.nav-handyman .topbar .faq-m { display: inline-block; }
+  body.nav-handyman .topbar .lang { margin-left: 8px; }
+  body.nav-handyman .tabbar { display: grid; }
+}
+@media (min-width: 641px) and (max-width: 860px) {
+  body.nav-client { padding-bottom: 64px; }
+  body.nav-client .topbar .nav { display: none; }
+  body.nav-client .topbar .faq-m { display: inline-block; }
+  body.nav-client .topbar .lang { margin-left: 8px; }
+  body.nav-client .tabbar { display: grid; }
+}
+@media (min-width: 641px) and (max-width: 720px) {
+  body.nav-admin { padding-bottom: 64px; }
+  body.nav-admin .topbar .nav { display: none; }
+  body.nav-admin .topbar .faq-m { display: inline-block; }
+  body.nav-admin .topbar .lang { margin-left: 8px; }
+  body.nav-admin .tabbar { display: grid; }
+}
+
 /* ---------- FAQ ---------- */
-.faq-m { display: none; }
+.faq-m { display: none; margin-left: auto; padding: 6px 10px; font-weight: 650; font-size: .9rem;
+  color: var(--ink-2); text-decoration: none; border: 1px solid var(--rule); border-radius: var(--r); }
 .faq-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 22px; }
 .faq-jump a { font: 600 .86rem/1 var(--sans); padding: 8px 12px; border: 1px solid var(--rule); border-radius: 20px;
   background: var(--sheet); text-decoration: none; color: var(--ink-2); }
@@ -558,15 +609,9 @@ details.inline[open] summary { display: none; }
   body { font-size: 16px; padding-bottom: 64px; }
   .wrap, .wrap-narrow { width: calc(100% - 28px); }
   .topbar .nav { display: none; }
-  .topbar .faq-m { display: inline-block; margin-left: auto; padding: 6px 10px; font-weight: 650; font-size: .9rem;
-    color: var(--ink-2); text-decoration: none; border: 1px solid var(--rule); border-radius: var(--r); }
+  .topbar .faq-m { display: inline-block; }
   .topbar .lang { margin-left: 8px; }
-  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-    background: var(--sheet); border-top: 3px double var(--rule); padding: 6px 4px 8px; }
-  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .7rem; color: var(--muted); text-decoration: none; font-weight: 600; position: relative; }
-  .tabbar a.on { color: var(--brick-deep); }
-  .tabbar svg { width: 22px; height: 22px; }
-  .tabbar .count { position: absolute; top: -4px; right: 18%; }
+  .tabbar { display: grid; }
   h1 { font-size: 1.6rem; }
   .row, .row.c3, .row.c4, .facts, .order-grid, .steps, .statline, .kpis { grid-template-columns: 1fr; }
   .facts div, .order-grid > div { border-right: 0 !important; border-bottom: 1px dashed var(--rule); }
